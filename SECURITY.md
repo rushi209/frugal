@@ -26,7 +26,7 @@ frugal's release-blocking requirements (from the v0.1 spec, §7):
 | S4 | 0700/0600 permissions, symlinks refused | `src/paths.ts`: `O_NOFOLLOW`, `lstat` checks, atomic writes. Covered by tests. |
 | S5 | Fail open | Hooks and the status line run in `failOpen()`: any error or timeout exits 0 with no output, so Claude Code keeps the original prompt or tool result. Covered by fault-injection tests. |
 | S6 | Supply chain | Zero runtime dependencies. Exact-pinned dev dependencies, committed lockfile, `npm ci --ignore-scripts`, `npm audit --audit-level=high` in CI, GitHub Actions pinned by commit SHA. |
-| S7 | Release integrity | Built in GitHub Actions from the tag, `npm publish --provenance`, CycloneDX SBOM and SHA256SUMS attached to the release. |
+| S7 | Release integrity | Built in GitHub Actions from the tag behind an approval-gated `release` environment. Published with npm trusted publishing (OIDC, no long-lived npm token) and provenance. CycloneDX SBOM and SHA256SUMS attached to the release. |
 | S8 | No telemetry, analytics or update checks | Code review plus the S1 controls. |
 | S9 | Never modifies Claude Code config or repo files | `init` only prints and `doctor` only reads (tested). All writes stay inside frugal's data dir. |
 

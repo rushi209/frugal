@@ -167,7 +167,7 @@ Secret patterns (AWS keys, GitHub/GitLab/Slack tokens, Google API keys, JWTs, `B
 
 ## Verifying a release
 
-Releases are built by GitHub Actions from the tag, published to npm with [provenance](https://docs.npmjs.com/generating-provenance-statements), and the GitHub release includes a CycloneDX SBOM and `SHA256SUMS`.
+Releases are built by GitHub Actions from the tag, published to npm through trusted publishing (OIDC, so there is no stored npm token) with [provenance](https://docs.npmjs.com/generating-provenance-statements), and the GitHub release includes a CycloneDX SBOM and `SHA256SUMS`.
 
 ```bash
 npm audit signatures                          # verifies npm provenance and registry signatures

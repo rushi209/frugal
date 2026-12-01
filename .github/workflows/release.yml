@@ -10,7 +10,7 @@ jobs:
     environment: release # require manual approval in repo settings
     permissions:
       contents: write # create the GitHub release
-      id-token: write # npm provenance (OIDC)
+      id-token: write # npm trusted publishing (OIDC) + provenance
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -19,6 +19,8 @@ jobs:
         with:
           node-version: 24
           registry-url: https://registry.npmjs.org
+      - name: npm CLI with trusted publishing support (>= 11.5.1)
+        run: npm install -g npm@11.21.3 && npm --version
       - name: tag matches package.json
         run: test "v$(node -p 'require("./package.json").version')" = "${GITHUB_REF_NAME}"
       - run: npm ci --ignore-scripts
@@ -33,10 +35,8 @@ jobs:
         run: npx --yes @cyclonedx/cyclonedx-npm@7.0.1 --omit dev --output-format JSON --output-file out/frugal-${GITHUB_REF_NAME}.cdx.json
       - name: checksums
         run: cd out && sha256sum * > SHA256SUMS && cat SHA256SUMS
-      - name: publish to npm with provenance
+      - name: publish to npm (trusted publishing via OIDC, no token; provenance is automatic)
         run: npm publish out/*.tgz --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
       - uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         with:
           files: out/*
