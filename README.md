@@ -28,7 +28,7 @@ frugal doctor    # checks config, permissions, Ollama and your Claude Code setup
 {
   "hooks": {
     "PostToolUse": [
-      { "matcher": "mcp__.*", "hooks": [{ "type": "command", "command": "frugal hook tool-output", "timeout": 30 }] }
+      { "matcher": "mcp__.*|Bash", "hooks": [{ "type": "command", "command": "frugal hook tool-output", "timeout": 30 }] }
     ],
     "UserPromptSubmit": [
       { "hooks": [{ "type": "command", "command": "frugal hook prompt", "timeout": 5 }] }
@@ -87,6 +87,15 @@ When frugal changes an output, it adds one line:
 `frugal_fetch` is served by `frugal mcp`, a tiny stdio MCP server. It returns the original output, paged for large outputs. Originals are kept for 24 h (`cache.ttlHours`), up to 200 MB.
 
 Secrets are redacted before anything is cached, so `frugal_fetch` returns the original with secrets replaced by `[REDACTED:…]`. The compressed view the model sees is redacted too.
+
+### Bash output (same hook)
+
+Bash is where most tool output comes from (72% of tool-output volume in one developer's history of 1,169 sessions; MCP was 7%). Most of it is content Claude asked for, so frugal does only two things:
+
+1. **Repeat-skip.** If a command produces exactly the same output as an earlier one in the session (tests re-run with the same result, `git status`, listings, re-reading an unchanged file), Claude gets one line instead: `[frugal: identical to the output of an earlier command in this session (`npm test`, 16.0KB). That result is still above; refer to it.]`. frugal only does this when the earlier copy is still in context. It checks the transcript and won't point back past a `/compact`, an automatic compaction, or Claude Code clearing old tool results, and it gives up after `bash.maxAgeMinutes` (60). Only hashes and a redacted command line are stored, never the output.
+2. **Light cleanup** of terminal noise: progress-bar redraws (`\r`) resolved the way a terminal shows them, ANSI codes, trailing spaces, and runs of 3+ identical lines folded into one line with a count. This never applies to file contents (`cat`, `sed`, `head`, `tail`, `git show rev:path`, …), because Claude copies exact text from those into edits.
+
+Replayed over that same history (1,020 sessions, 15.9 MB of Bash output): repeat-skip saved **13.0%** and cleanup 0.2%. Claude Code already strips most terminal noise itself. Limitation: two identical commands run *in parallel* in one step are not deduplicated.
 
 ### Spend meter (`frugal statusline`)
 
@@ -160,7 +169,8 @@ Many companies launch Claude Code through a wrapper that injects settings and cr
     "minBytes": 2048, "maxBytes": 0, "maxArrayItems": 0, "summarize": false, "denyKeys": [],
     "tools": { "mcp__jira__*": { "keepFields": ["key", "summary", "status", "name", "assignee", "displayName", "updated"] } }
   },
-  "cache": { "ttlHours": 24, "maxMB": 200 }
+  "cache": { "ttlHours": 24, "maxMB": 200 },
+  "bash": { "enabled": true, "dedupe": true, "cleanup": true, "minBytes": 1024, "maxAgeMinutes": 60 }
 }
 ```
 

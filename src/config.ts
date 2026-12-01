@@ -31,6 +31,8 @@ export type Config = {
     tools: Record<string, ToolRule>;
   };
   cache: { ttlHours: number; maxMB: number };
+  /** Bash output: repeat-skip + light terminal cleanup. File contents are never rewritten. */
+  bash: { enabled: boolean; dedupe: boolean; cleanup: boolean; minBytes: number; maxAgeMinutes: number };
 };
 
 export const DEFAULTS: Config = {
@@ -44,7 +46,8 @@ export const DEFAULTS: Config = {
   ollama: { url: "http://127.0.0.1:11434", chatModel: "qwen3:4b", embedModel: "nomic-embed-text", enabled: true },
   // Lossless-by-default: no caps. Set maxBytes / maxArrayItems > 0 to opt in to shortening.
   compress: { minBytes: 2048, maxBytes: 0, maxArrayItems: 0, summarize: false, denyKeys: [], tools: {} },
-  cache: { ttlHours: 24, maxMB: 200 }
+  cache: { ttlHours: 24, maxMB: 200 },
+  bash: { enabled: true, dedupe: true, cleanup: true, minBytes: 1024, maxAgeMinutes: 60 }
 };
 
 export class ConfigError extends Error {}
@@ -70,7 +73,8 @@ const SCHEMA: Shape = {
     denyKeys: "string[]",
     tools: ["record", { keepFields: "string[]", skip: "boolean" }]
   },
-  cache: { ttlHours: "number", maxMB: "number" }
+  cache: { ttlHours: "number", maxMB: "number" },
+  bash: { enabled: "boolean", dedupe: "boolean", cleanup: "boolean", minBytes: "number", maxAgeMinutes: "number" }
 };
 
 function check(v: unknown, shape: Shape, at: string): void {

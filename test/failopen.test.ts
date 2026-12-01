@@ -9,7 +9,15 @@ const toolInput = JSON.stringify({
   tool_response: [{ type: "text", text: fixture("jira-search.json") }]
 });
 
+const bashInput = JSON.stringify({
+  session_id: "fb1",
+  tool_name: "Bash",
+  tool_input: { command: "npm install" },
+  tool_response: { stdout: "same\n".repeat(900), stderr: "", interrupted: false, isImage: false }
+});
+
 const CASES: [string, string[], string][] = [
+  ["bash", ["hook", "tool-output"], bashInput],
   ["prompt", ["hook", "prompt"], fixture("prompt-hook.json")],
   ["compress", ["hook", "tool-output"], toolInput],
   ["statusline", ["statusline"], fixture("statusline-full.json")]

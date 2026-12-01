@@ -8,7 +8,7 @@ export const CHAIN =
 export function initText(): string {
   const settings = {
     hooks: {
-      PostToolUse: [{ matcher: "mcp__.*", hooks: [{ type: "command", command: "frugal hook tool-output", timeout: 30 }] }],
+      PostToolUse: [{ matcher: "mcp__.*|Bash", hooks: [{ type: "command", command: "frugal hook tool-output", timeout: 30 }] }],
       UserPromptSubmit: [{ hooks: [{ type: "command", command: "frugal hook prompt", timeout: 5 }] }]
     },
     statusLine: { type: "command", command: "frugal statusline", padding: 0 }
