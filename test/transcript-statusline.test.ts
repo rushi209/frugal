@@ -97,3 +97,23 @@ describe("statusline", () => {
     expect(r.stdout).toBe("frugal ▸ $1.25 today · $1.25 month · ctx 88k\n");
   });
 });
+
+describe("subagent spend", () => {
+  it("adds subagent transcripts to the session cost (transcript fallback)", () => {
+    const env2 = tmpEnv();
+    const proj = path.join(env2.claude, "projects", "-work");
+    fs.mkdirSync(path.join(proj, "s9", "subagents"), { recursive: true });
+    const main = path.join(proj, "s9.jsonl");
+    fs.copyFileSync(T, main);
+    const sub = { type: "assistant", isSidechain: true, message: { id: "sub_1", model: "claude-opus-5-5", usage: { input_tokens: 100000, output_tokens: 0 } } };
+    fs.writeFileSync(path.join(proj, "s9", "subagents", "agent-1.jsonl"), JSON.stringify(sub) + "\n");
+    const now = Date.now();
+    renderStatus({ session_id: "s9", transcript_path: main }, cfg, now, false);
+    const withSub = totals(loadLedger(), now).today;
+    fs.rmSync(path.join(env2.data, "frugal", "spend.json"));
+    fs.rmSync(path.join(proj, "s9", "subagents"), { recursive: true });
+    renderStatus({ session_id: "s9", transcript_path: main }, cfg, now, false);
+    const mainOnly = totals(loadLedger(), now).today;
+    expect(withSub - mainOnly).toBeCloseTo(1.0); // 100k input tokens × $10/MTok
+  });
+});

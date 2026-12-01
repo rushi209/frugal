@@ -1,0 +1,173 @@
+{
+  "results": [
+    {
+      "id": "3000",
+      "type": "page",
+      "status": "current",
+      "title": "checkout-api runbook",
+      "spaceId": "98304",
+      "parentId": "2900",
+      "parentType": "page",
+      "position": 0,
+      "authorId": "5b10ac8d82e05b22cc7d40",
+      "ownerId": "5b10ac8d82e05b22cc7d40",
+      "lastOwnerId": null,
+      "createdAt": "2026-06-01T10:00:00.000Z",
+      "version": {
+        "createdAt": "2026-11-20T10:00:00.000Z",
+        "message": "",
+        "number": 17,
+        "minorEdit": false,
+        "authorId": "5b10ac8d82e05b22cc7d40"
+      },
+      "body": {
+        "storage": {
+          "representation": "storage",
+          "value": "<ac:layout><ac:layout-section ac:type=\"two_equal\"><ac:layout-cell><h1>checkout-api runbook</h1><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">Owner: <ac:link><ri:user ri:account-id=\"5b10ac8d82e05b22cc7d40\" ri:local-id=\"699031263\" /></ac:link> <ac:structured-macro ac:name=\"status\" ac:schema-version=\"1\" ac:macro-id=\"103028535\"><ac:parameter ac:name=\"colour\">Green</ac:parameter><ac:parameter ac:name=\"title\">PRODUCTION</ac:parameter></ac:structured-macro></span></p><ac:structured-macro ac:name=\"info\" ac:schema-version=\"1\" ac:macro-id=\"m0\"><ac:rich-text-body><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">This runbook covers incidents for <code>checkout-api</code>. Max client retries: <strong>3</strong>.</span></p></ac:rich-text-body></ac:structured-macro><h2>Rollback</h2><ac:structured-macro ac:name=\"code\" ac:schema-version=\"1\" ac:macro-id=\"c0\"><ac:parameter ac:name=\"language\">bash</ac:parameter><ac:parameter ac:name=\"theme\">Midnight</ac:parameter><ac:plain-text-body><![CDATA[kubectl -n payments rollout undo deploy/checkout-api --to-revision=40]]></ac:plain-text-body></ac:structured-macro><h2>Escalation</h2><table data-layout=\"default\" ac:local-id=\"t0\"><colgroup><col style=\"width: 226.0px;\" /><col style=\"width: 226.0px;\" /></colgroup><tbody><tr><th><p><strong>Level</strong></p></th><th><p><strong>Contact</strong></p></th></tr><tr><td><p>L1</p></td><td><p>#pay-oncall (ext. 4100)</p></td></tr><tr><td><p>L2</p></td><td><p><ac:link><ri:user ri:account-id=\"5b10ac8d82e05b22cc7d41\" ri:local-id=\"972669869\" /></ac:link> (ext. 4200)</p></td></tr></tbody></table><h2>Checks</h2><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">Step 1: verify the dashboard panel <strong>checkout-api / ledger timeouts</strong> and record the value in the incident channel. See <a href=\"https://example.atlassian.net/wiki/spaces/PAY/pages/2000\">related runbook 1</a>.</span></p><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">Step 2: verify the dashboard panel <strong>checkout-api / ledger timeouts</strong> and record the value in the incident channel. See <a href=\"https://example.atlassian.net/wiki/spaces/PAY/pages/2001\">related runbook 2</a>.</span></p><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">Step 3: verify the dashboard panel <strong>checkout-api / error rate</strong> and record the value in the incident channel. See <a href=\"https://example.atlassian.net/wiki/spaces/PAY/pages/2002\">related runbook 3</a>.</span></p><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">Step 4: verify the dashboard panel <strong>checkout-api / ledger timeouts</strong> and record the value in the incident channel. See <a href=\"https://example.atlassian.net/wiki/spaces/PAY/pages/2003\">related runbook 4</a>.</span></p><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">Step 5: verify the dashboard panel <strong>checkout-api / ledger timeouts</strong> and record the value in the incident channel. See <a href=\"https://example.atlassian.net/wiki/spaces/PAY/pages/2004\">related runbook 5</a>.</span></p><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">Step 6: verify the dashboard panel <strong>checkout-api / queue depth</strong> and record the value in the incident channel. See <a href=\"https://example.atlassian.net/wiki/spaces/PAY/pages/2005\">related runbook 6</a>.</span></p><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">Step 7: verify the dashboard panel <strong>checkout-api / p95 latency</strong> and record the value in the incident channel. See <a href=\"https://example.atlassian.net/wiki/spaces/PAY/pages/2006\">related runbook 7</a>.</span></p><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">Step 8: verify the dashboard panel <strong>checkout-api / p95 latency</strong> and record the value in the incident channel. See <a href=\"https://example.atlassian.net/wiki/spaces/PAY/pages/2007\">related runbook 8</a>.</span></p><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">Step 9: verify the dashboard panel <strong>checkout-api / ledger timeouts</strong> and record the value in the incident channel. See <a href=\"https://example.atlassian.net/wiki/spaces/PAY/pages/2008\">related runbook 9</a>.</span></p><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">Step 10: verify the dashboard panel <strong>checkout-api / error rate</strong> and record the value in the incident channel. See <a href=\"https://example.atlassian.net/wiki/spaces/PAY/pages/2009\">related runbook 10</a>.</span></p><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">Step 11: verify the dashboard panel <strong>checkout-api / error rate</strong> and record the value in the incident channel. See <a href=\"https://example.atlassian.net/wiki/spaces/PAY/pages/2010\">related runbook 11</a>.</span></p><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">Step 12: verify the dashboard panel <strong>checkout-api / p95 latency</strong> and record the value in the incident channel. See <a href=\"https://example.atlassian.net/wiki/spaces/PAY/pages/2011\">related runbook 12</a>.</span></p></ac:layout-cell></ac:layout-section></ac:layout>"
+        }
+      },
+      "_links": {
+        "editui": "/pages/resumedraft.action?draftId=3000",
+        "webui": "/spaces/PAY/pages/3000",
+        "edituiv2": "/spaces/PAY/pages/edit-v2/3000",
+        "tinyui": "/x/0AbC"
+      }
+    },
+    {
+      "id": "3001",
+      "type": "page",
+      "status": "current",
+      "title": "ledger-service runbook",
+      "spaceId": "98304",
+      "parentId": "2900",
+      "parentType": "page",
+      "position": 1,
+      "authorId": "5b10ac8d82e05b22cc7d41",
+      "ownerId": "5b10ac8d82e05b22cc7d41",
+      "lastOwnerId": null,
+      "createdAt": "2026-06-01T10:00:00.000Z",
+      "version": {
+        "createdAt": "2026-11-20T10:00:00.000Z",
+        "message": "",
+        "number": 18,
+        "minorEdit": false,
+        "authorId": "5b10ac8d82e05b22cc7d41"
+      },
+      "body": {
+        "storage": {
+          "representation": "storage",
+          "value": "<ac:layout><ac:layout-section ac:type=\"two_equal\"><ac:layout-cell><h1>ledger-service runbook</h1><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">Owner: <ac:link><ri:user ri:account-id=\"5b10ac8d82e05b22cc7d41\" ri:local-id=\"622024327\" /></ac:link> <ac:structured-macro ac:name=\"status\" ac:schema-version=\"1\" ac:macro-id=\"175397992\"><ac:parameter ac:name=\"colour\">Green</ac:parameter><ac:parameter ac:name=\"title\">PRODUCTION</ac:parameter></ac:structured-macro></span></p><ac:structured-macro ac:name=\"info\" ac:schema-version=\"1\" ac:macro-id=\"m1\"><ac:rich-text-body><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">This runbook covers incidents for <code>ledger-service</code>. Max client retries: <strong>4</strong>.</span></p></ac:rich-text-body></ac:structured-macro><h2>Rollback</h2><ac:structured-macro ac:name=\"code\" ac:schema-version=\"1\" ac:macro-id=\"c1\"><ac:parameter ac:name=\"language\">bash</ac:parameter><ac:parameter ac:name=\"theme\">Midnight</ac:parameter><ac:plain-text-body><![CDATA[kubectl -n payments rollout undo deploy/ledger-service --to-revision=41]]></ac:plain-text-body></ac:structured-macro><h2>Escalation</h2><table data-layout=\"default\" ac:local-id=\"t1\"><colgroup><col style=\"width: 226.0px;\" /><col style=\"width: 226.0px;\" /></colgroup><tbody><tr><th><p><strong>Level</strong></p></th><th><p><strong>Contact</strong></p></th></tr><tr><td><p>L1</p></td><td><p>#pay-oncall (ext. 4101)</p></td></tr><tr><td><p>L2</p></td><td><p><ac:link><ri:user ri:account-id=\"5b10ac8d82e05b22cc7d42\" ri:local-id=\"262368828\" /></ac:link> (ext. 4201)</p></td></tr></tbody></table><h2>Checks</h2><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">Step 1: verify the dashboard panel <strong>checkout-api / ledger timeouts</strong> and record the value in the incident channel. See <a href=\"https://example.atlassian.net/wiki/spaces/PAY/pages/2000\">related runbook 1</a>.</span></p><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">Step 2: verify the dashboard panel <strong>checkout-api / error rate</strong> and record the value in the incident channel. See <a href=\"https://example.atlassian.net/wiki/spaces/PAY/pages/2001\">related runbook 2</a>.</span></p><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">Step 3: verify the dashboard panel <strong>checkout-api / p95 latency</strong> and record the value in the incident channel. See <a href=\"https://example.atlassian.net/wiki/spaces/PAY/pages/2002\">related runbook 3</a>.</span></p><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">Step 4: verify the dashboard panel <strong>checkout-api / error rate</strong> and record the value in the incident channel. See <a href=\"https://example.atlassian.net/wiki/spaces/PAY/pages/2003\">related runbook 4</a>.</span></p><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">Step 5: verify the dashboard panel <strong>checkout-api / error rate</strong> and record the value in the incident channel. See <a href=\"https://example.atlassian.net/wiki/spaces/PAY/pages/2004\">related runbook 5</a>.</span></p><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">Step 6: verify the dashboard panel <strong>checkout-api / p95 latency</strong> and record the value in the incident channel. See <a href=\"https://example.atlassian.net/wiki/spaces/PAY/pages/2005\">related runbook 6</a>.</span></p><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">Step 7: verify the dashboard panel <strong>checkout-api / ledger timeouts</strong> and record the value in the incident channel. See <a href=\"https://example.atlassian.net/wiki/spaces/PAY/pages/2006\">related runbook 7</a>.</span></p><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">Step 8: verify the dashboard panel <strong>checkout-api / ledger timeouts</strong> and record the value in the incident channel. See <a href=\"https://example.atlassian.net/wiki/spaces/PAY/pages/2007\">related runbook 8</a>.</span></p><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">Step 9: verify the dashboard panel <strong>checkout-api / queue depth</strong> and record the value in the incident channel. See <a href=\"https://example.atlassian.net/wiki/spaces/PAY/pages/2008\">related runbook 9</a>.</span></p><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">Step 10: verify the dashboard panel <strong>checkout-api / p95 latency</strong> and record the value in the incident channel. See <a href=\"https://example.atlassian.net/wiki/spaces/PAY/pages/2009\">related runbook 10</a>.</span></p><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">Step 11: verify the dashboard panel <strong>checkout-api / queue depth</strong> and record the value in the incident channel. See <a href=\"https://example.atlassian.net/wiki/spaces/PAY/pages/2010\">related runbook 11</a>.</span></p><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">Step 12: verify the dashboard panel <strong>checkout-api / queue depth</strong> and record the value in the incident channel. See <a href=\"https://example.atlassian.net/wiki/spaces/PAY/pages/2011\">related runbook 12</a>.</span></p></ac:layout-cell></ac:layout-section></ac:layout>"
+        }
+      },
+      "_links": {
+        "editui": "/pages/resumedraft.action?draftId=3001",
+        "webui": "/spaces/PAY/pages/3001",
+        "edituiv2": "/spaces/PAY/pages/edit-v2/3001",
+        "tinyui": "/x/1AbC"
+      }
+    },
+    {
+      "id": "3002",
+      "type": "page",
+      "status": "current",
+      "title": "refund-worker runbook",
+      "spaceId": "98304",
+      "parentId": "2900",
+      "parentType": "page",
+      "position": 2,
+      "authorId": "5b10ac8d82e05b22cc7d42",
+      "ownerId": "5b10ac8d82e05b22cc7d42",
+      "lastOwnerId": null,
+      "createdAt": "2026-06-01T10:00:00.000Z",
+      "version": {
+        "createdAt": "2026-11-20T10:00:00.000Z",
+        "message": "",
+        "number": 19,
+        "minorEdit": false,
+        "authorId": "5b10ac8d82e05b22cc7d42"
+      },
+      "body": {
+        "storage": {
+          "representation": "storage",
+          "value": "<ac:layout><ac:layout-section ac:type=\"two_equal\"><ac:layout-cell><h1>refund-worker runbook</h1><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">Owner: <ac:link><ri:user ri:account-id=\"5b10ac8d82e05b22cc7d42\" ri:local-id=\"734038949\" /></ac:link> <ac:structured-macro ac:name=\"status\" ac:schema-version=\"1\" ac:macro-id=\"659360051\"><ac:parameter ac:name=\"colour\">Green</ac:parameter><ac:parameter ac:name=\"title\">PRODUCTION</ac:parameter></ac:structured-macro></span></p><ac:structured-macro ac:name=\"info\" ac:schema-version=\"1\" ac:macro-id=\"m2\"><ac:rich-text-body><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">This runbook covers incidents for <code>refund-worker</code>. Max client retries: <strong>5</strong>.</span></p></ac:rich-text-body></ac:structured-macro><h2>Rollback</h2><ac:structured-macro ac:name=\"code\" ac:schema-version=\"1\" ac:macro-id=\"c2\"><ac:parameter ac:name=\"language\">bash</ac:parameter><ac:parameter ac:name=\"theme\">Midnight</ac:parameter><ac:plain-text-body><![CDATA[kubectl -n payments rollout undo deploy/refund-worker --to-revision=42]]></ac:plain-text-body></ac:structured-macro><h2>Escalation</h2><table data-layout=\"default\" ac:local-id=\"t2\"><colgroup><col style=\"width: 226.0px;\" /><col style=\"width: 226.0px;\" /></colgroup><tbody><tr><th><p><strong>Level</strong></p></th><th><p><strong>Contact</strong></p></th></tr><tr><td><p>L1</p></td><td><p>#pay-oncall (ext. 4102)</p></td></tr><tr><td><p>L2</p></td><td><p><ac:link><ri:user ri:account-id=\"5b10ac8d82e05b22cc7d43\" ri:local-id=\"393627762\" /></ac:link> (ext. 4202)</p></td></tr></tbody></table><h2>Checks</h2><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">Step 1: verify the dashboard panel <strong>checkout-api / p95 latency</strong> and record the value in the incident channel. See <a href=\"https://example.atlassian.net/wiki/spaces/PAY/pages/2000\">related runbook 1</a>.</span></p><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">Step 2: verify the dashboard panel <strong>checkout-api / queue depth</strong> and record the value in the incident channel. See <a href=\"https://example.atlassian.net/wiki/spaces/PAY/pages/2001\">related runbook 2</a>.</span></p><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">Step 3: verify the dashboard panel <strong>checkout-api / ledger timeouts</strong> and record the value in the incident channel. See <a href=\"https://example.atlassian.net/wiki/spaces/PAY/pages/2002\">related runbook 3</a>.</span></p><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">Step 4: verify the dashboard panel <strong>checkout-api / queue depth</strong> and record the value in the incident channel. See <a href=\"https://example.atlassian.net/wiki/spaces/PAY/pages/2003\">related runbook 4</a>.</span></p><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">Step 5: verify the dashboard panel <strong>checkout-api / error rate</strong> and record the value in the incident channel. See <a href=\"https://example.atlassian.net/wiki/spaces/PAY/pages/2004\">related runbook 5</a>.</span></p><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">Step 6: verify the dashboard panel <strong>checkout-api / ledger timeouts</strong> and record the value in the incident channel. See <a href=\"https://example.atlassian.net/wiki/spaces/PAY/pages/2005\">related runbook 6</a>.</span></p><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">Step 7: verify the dashboard panel <strong>checkout-api / error rate</strong> and record the value in the incident channel. See <a href=\"https://example.atlassian.net/wiki/spaces/PAY/pages/2006\">related runbook 7</a>.</span></p><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">Step 8: verify the dashboard panel <strong>checkout-api / queue depth</strong> and record the value in the incident channel. See <a href=\"https://example.atlassian.net/wiki/spaces/PAY/pages/2007\">related runbook 8</a>.</span></p><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">Step 9: verify the dashboard panel <strong>checkout-api / queue depth</strong> and record the value in the incident channel. See <a href=\"https://example.atlassian.net/wiki/spaces/PAY/pages/2008\">related runbook 9</a>.</span></p><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">Step 10: verify the dashboard panel <strong>checkout-api / ledger timeouts</strong> and record the value in the incident channel. See <a href=\"https://example.atlassian.net/wiki/spaces/PAY/pages/2009\">related runbook 10</a>.</span></p><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">Step 11: verify the dashboard panel <strong>checkout-api / p95 latency</strong> and record the value in the incident channel. See <a href=\"https://example.atlassian.net/wiki/spaces/PAY/pages/2010\">related runbook 11</a>.</span></p><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">Step 12: verify the dashboard panel <strong>checkout-api / ledger timeouts</strong> and record the value in the incident channel. See <a href=\"https://example.atlassian.net/wiki/spaces/PAY/pages/2011\">related runbook 12</a>.</span></p></ac:layout-cell></ac:layout-section></ac:layout>"
+        }
+      },
+      "_links": {
+        "editui": "/pages/resumedraft.action?draftId=3002",
+        "webui": "/spaces/PAY/pages/3002",
+        "edituiv2": "/spaces/PAY/pages/edit-v2/3002",
+        "tinyui": "/x/2AbC"
+      }
+    },
+    {
+      "id": "3003",
+      "type": "page",
+      "status": "current",
+      "title": "card-bin-lookup runbook",
+      "spaceId": "98304",
+      "parentId": "2900",
+      "parentType": "page",
+      "position": 3,
+      "authorId": "5b10ac8d82e05b22cc7d43",
+      "ownerId": "5b10ac8d82e05b22cc7d43",
+      "lastOwnerId": null,
+      "createdAt": "2026-06-01T10:00:00.000Z",
+      "version": {
+        "createdAt": "2026-11-20T10:00:00.000Z",
+        "message": "",
+        "number": 20,
+        "minorEdit": false,
+        "authorId": "5b10ac8d82e05b22cc7d43"
+      },
+      "body": {
+        "storage": {
+          "representation": "storage",
+          "value": "<ac:layout><ac:layout-section ac:type=\"two_equal\"><ac:layout-cell><h1>card-bin-lookup runbook</h1><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">Owner: <ac:link><ri:user ri:account-id=\"5b10ac8d82e05b22cc7d43\" ri:local-id=\"968587756\" /></ac:link> <ac:structured-macro ac:name=\"status\" ac:schema-version=\"1\" ac:macro-id=\"39511084\"><ac:parameter ac:name=\"colour\">Green</ac:parameter><ac:parameter ac:name=\"title\">PRODUCTION</ac:parameter></ac:structured-macro></span></p><ac:structured-macro ac:name=\"info\" ac:schema-version=\"1\" ac:macro-id=\"m3\"><ac:rich-text-body><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">This runbook covers incidents for <code>card-bin-lookup</code>. Max client retries: <strong>6</strong>.</span></p></ac:rich-text-body></ac:structured-macro><h2>Rollback</h2><ac:structured-macro ac:name=\"code\" ac:schema-version=\"1\" ac:macro-id=\"c3\"><ac:parameter ac:name=\"language\">bash</ac:parameter><ac:parameter ac:name=\"theme\">Midnight</ac:parameter><ac:plain-text-body><![CDATA[kubectl -n payments rollout undo deploy/card-bin-lookup --to-revision=43]]></ac:plain-text-body></ac:structured-macro><h2>Escalation</h2><table data-layout=\"default\" ac:local-id=\"t3\"><colgroup><col style=\"width: 226.0px;\" /><col style=\"width: 226.0px;\" /></colgroup><tbody><tr><th><p><strong>Level</strong></p></th><th><p><strong>Contact</strong></p></th></tr><tr><td><p>L1</p></td><td><p>#pay-oncall (ext. 4103)</p></td></tr><tr><td><p>L2</p></td><td><p><ac:link><ri:user ri:account-id=\"5b10ac8d82e05b22cc7d40\" ri:local-id=\"154675394\" /></ac:link> (ext. 4203)</p></td></tr></tbody></table><h2>Checks</h2><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">Step 1: verify the dashboard panel <strong>checkout-api / ledger timeouts</strong> and record the value in the incident channel. See <a href=\"https://example.atlassian.net/wiki/spaces/PAY/pages/2000\">related runbook 1</a>.</span></p><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">Step 2: verify the dashboard panel <strong>checkout-api / p95 latency</strong> and record the value in the incident channel. See <a href=\"https://example.atlassian.net/wiki/spaces/PAY/pages/2001\">related runbook 2</a>.</span></p><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">Step 3: verify the dashboard panel <strong>checkout-api / queue depth</strong> and record the value in the incident channel. See <a href=\"https://example.atlassian.net/wiki/spaces/PAY/pages/2002\">related runbook 3</a>.</span></p><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">Step 4: verify the dashboard panel <strong>checkout-api / error rate</strong> and record the value in the incident channel. See <a href=\"https://example.atlassian.net/wiki/spaces/PAY/pages/2003\">related runbook 4</a>.</span></p><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">Step 5: verify the dashboard panel <strong>checkout-api / ledger timeouts</strong> and record the value in the incident channel. See <a href=\"https://example.atlassian.net/wiki/spaces/PAY/pages/2004\">related runbook 5</a>.</span></p><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">Step 6: verify the dashboard panel <strong>checkout-api / ledger timeouts</strong> and record the value in the incident channel. See <a href=\"https://example.atlassian.net/wiki/spaces/PAY/pages/2005\">related runbook 6</a>.</span></p><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">Step 7: verify the dashboard panel <strong>checkout-api / ledger timeouts</strong> and record the value in the incident channel. See <a href=\"https://example.atlassian.net/wiki/spaces/PAY/pages/2006\">related runbook 7</a>.</span></p><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">Step 8: verify the dashboard panel <strong>checkout-api / ledger timeouts</strong> and record the value in the incident channel. See <a href=\"https://example.atlassian.net/wiki/spaces/PAY/pages/2007\">related runbook 8</a>.</span></p><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">Step 9: verify the dashboard panel <strong>checkout-api / p95 latency</strong> and record the value in the incident channel. See <a href=\"https://example.atlassian.net/wiki/spaces/PAY/pages/2008\">related runbook 9</a>.</span></p><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">Step 10: verify the dashboard panel <strong>checkout-api / p95 latency</strong> and record the value in the incident channel. See <a href=\"https://example.atlassian.net/wiki/spaces/PAY/pages/2009\">related runbook 10</a>.</span></p><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">Step 11: verify the dashboard panel <strong>checkout-api / ledger timeouts</strong> and record the value in the incident channel. See <a href=\"https://example.atlassian.net/wiki/spaces/PAY/pages/2010\">related runbook 11</a>.</span></p><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">Step 12: verify the dashboard panel <strong>checkout-api / ledger timeouts</strong> and record the value in the incident channel. See <a href=\"https://example.atlassian.net/wiki/spaces/PAY/pages/2011\">related runbook 12</a>.</span></p></ac:layout-cell></ac:layout-section></ac:layout>"
+        }
+      },
+      "_links": {
+        "editui": "/pages/resumedraft.action?draftId=3003",
+        "webui": "/spaces/PAY/pages/3003",
+        "edituiv2": "/spaces/PAY/pages/edit-v2/3003",
+        "tinyui": "/x/3AbC"
+      }
+    },
+    {
+      "id": "3004",
+      "type": "page",
+      "status": "current",
+      "title": "payout-scheduler runbook",
+      "spaceId": "98304",
+      "parentId": "2900",
+      "parentType": "page",
+      "position": 4,
+      "authorId": "5b10ac8d82e05b22cc7d44",
+      "ownerId": "5b10ac8d82e05b22cc7d44",
+      "lastOwnerId": null,
+      "createdAt": "2026-06-01T10:00:00.000Z",
+      "version": {
+        "createdAt": "2026-11-20T10:00:00.000Z",
+        "message": "",
+        "number": 21,
+        "minorEdit": false,
+        "authorId": "5b10ac8d82e05b22cc7d44"
+      },
+      "body": {
+        "storage": {
+          "representation": "storage",
+          "value": "<ac:layout><ac:layout-section ac:type=\"two_equal\"><ac:layout-cell><h1>payout-scheduler runbook</h1><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">Owner: <ac:link><ri:user ri:account-id=\"5b10ac8d82e05b22cc7d44\" ri:local-id=\"619717121\" /></ac:link> <ac:structured-macro ac:name=\"status\" ac:schema-version=\"1\" ac:macro-id=\"748146533\"><ac:parameter ac:name=\"colour\">Green</ac:parameter><ac:parameter ac:name=\"title\">PRODUCTION</ac:parameter></ac:structured-macro></span></p><ac:structured-macro ac:name=\"info\" ac:schema-version=\"1\" ac:macro-id=\"m4\"><ac:rich-text-body><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">This runbook covers incidents for <code>payout-scheduler</code>. Max client retries: <strong>7</strong>.</span></p></ac:rich-text-body></ac:structured-macro><h2>Rollback</h2><ac:structured-macro ac:name=\"code\" ac:schema-version=\"1\" ac:macro-id=\"c4\"><ac:parameter ac:name=\"language\">bash</ac:parameter><ac:parameter ac:name=\"theme\">Midnight</ac:parameter><ac:plain-text-body><![CDATA[kubectl -n payments rollout undo deploy/payout-scheduler --to-revision=44]]></ac:plain-text-body></ac:structured-macro><h2>Escalation</h2><table data-layout=\"default\" ac:local-id=\"t4\"><colgroup><col style=\"width: 226.0px;\" /><col style=\"width: 226.0px;\" /></colgroup><tbody><tr><th><p><strong>Level</strong></p></th><th><p><strong>Contact</strong></p></th></tr><tr><td><p>L1</p></td><td><p>#pay-oncall (ext. 4104)</p></td></tr><tr><td><p>L2</p></td><td><p><ac:link><ri:user ri:account-id=\"5b10ac8d82e05b22cc7d41\" ri:local-id=\"725468158\" /></ac:link> (ext. 4204)</p></td></tr></tbody></table><h2>Checks</h2><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">Step 1: verify the dashboard panel <strong>checkout-api / queue depth</strong> and record the value in the incident channel. See <a href=\"https://example.atlassian.net/wiki/spaces/PAY/pages/2000\">related runbook 1</a>.</span></p><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">Step 2: verify the dashboard panel <strong>checkout-api / queue depth</strong> and record the value in the incident channel. See <a href=\"https://example.atlassian.net/wiki/spaces/PAY/pages/2001\">related runbook 2</a>.</span></p><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">Step 3: verify the dashboard panel <strong>checkout-api / p95 latency</strong> and record the value in the incident channel. See <a href=\"https://example.atlassian.net/wiki/spaces/PAY/pages/2002\">related runbook 3</a>.</span></p><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">Step 4: verify the dashboard panel <strong>checkout-api / queue depth</strong> and record the value in the incident channel. See <a href=\"https://example.atlassian.net/wiki/spaces/PAY/pages/2003\">related runbook 4</a>.</span></p><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">Step 5: verify the dashboard panel <strong>checkout-api / p95 latency</strong> and record the value in the incident channel. See <a href=\"https://example.atlassian.net/wiki/spaces/PAY/pages/2004\">related runbook 5</a>.</span></p><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">Step 6: verify the dashboard panel <strong>checkout-api / queue depth</strong> and record the value in the incident channel. See <a href=\"https://example.atlassian.net/wiki/spaces/PAY/pages/2005\">related runbook 6</a>.</span></p><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">Step 7: verify the dashboard panel <strong>checkout-api / p95 latency</strong> and record the value in the incident channel. See <a href=\"https://example.atlassian.net/wiki/spaces/PAY/pages/2006\">related runbook 7</a>.</span></p><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">Step 8: verify the dashboard panel <strong>checkout-api / queue depth</strong> and record the value in the incident channel. See <a href=\"https://example.atlassian.net/wiki/spaces/PAY/pages/2007\">related runbook 8</a>.</span></p><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">Step 9: verify the dashboard panel <strong>checkout-api / error rate</strong> and record the value in the incident channel. See <a href=\"https://example.atlassian.net/wiki/spaces/PAY/pages/2008\">related runbook 9</a>.</span></p><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">Step 10: verify the dashboard panel <strong>checkout-api / error rate</strong> and record the value in the incident channel. See <a href=\"https://example.atlassian.net/wiki/spaces/PAY/pages/2009\">related runbook 10</a>.</span></p><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">Step 11: verify the dashboard panel <strong>checkout-api / p95 latency</strong> and record the value in the incident channel. See <a href=\"https://example.atlassian.net/wiki/spaces/PAY/pages/2010\">related runbook 11</a>.</span></p><p style=\"margin-left: 0.0px;\"><span style=\"color: rgb(23,43,77);\">Step 12: verify the dashboard panel <strong>checkout-api / error rate</strong> and record the value in the incident channel. See <a href=\"https://example.atlassian.net/wiki/spaces/PAY/pages/2011\">related runbook 12</a>.</span></p></ac:layout-cell></ac:layout-section></ac:layout>"
+        }
+      },
+      "_links": {
+        "editui": "/pages/resumedraft.action?draftId=3004",
+        "webui": "/spaces/PAY/pages/3004",
+        "edituiv2": "/spaces/PAY/pages/edit-v2/3004",
+        "tinyui": "/x/4AbC"
+      }
+    }
+  ],
+  "_links": {
+    "next": null,
+    "base": "https://example.atlassian.net/wiki"
+  }
+}

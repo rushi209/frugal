@@ -4,7 +4,8 @@ import { dataPath, readPrivateJson, writePrivateFile } from "./paths.js";
 import { record } from "./metrics.js";
 import type { CostState } from "./transcript.js";
 
-export type SessionSpend = { usd: number; updated: number; transcript?: CostState };
+/** transcripts: per-file incremental state (main transcript + subagent transcripts). */
+export type SessionSpend = { usd: number; updated: number; transcripts?: Record<string, CostState> };
 export type Ledger = { v: 1; sessions: Record<string, SessionSpend>; days: Record<string, number> };
 
 const KEEP_SESSION_MS = 45 * 24 * 3600_000;

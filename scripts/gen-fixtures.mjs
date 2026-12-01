@@ -79,3 +79,44 @@ const msgs = Array.from({ length: 40 }, (_, i) => ({
 }));
 writeFileSync("test/fixtures/slack-history.json", JSON.stringify({ ok: true, messages: msgs, has_more: true, pin_count: 0, channel_actions_ts: null, channel_actions_count: 0, response_metadata: { next_cursor: "bmV4dF90czoxNzMz" } }, null, 2));
 console.log("fixtures written");
+
+// ---- Confluence (storage-format HTML bodies), synthetic ----
+const cbase = "https://example.atlassian.net/wiki";
+const status = (c, t) => `<ac:structured-macro ac:name="status" ac:schema-version="1" ac:macro-id="${Math.floor(rnd() * 1e9)}"><ac:parameter ac:name="colour">${c}</ac:parameter><ac:parameter ac:name="title">${t}</ac:parameter></ac:structured-macro>`;
+const cuser = (id) => `<ac:link><ri:user ri:account-id="5b10ac8d82e05b22cc7d4${id}" ri:local-id="${Math.floor(rnd() * 1e9)}" /></ac:link>`;
+const para = (t) => `<p style="margin-left: 0.0px;"><span style="color: rgb(23,43,77);">${t}</span></p>`;
+const filler = (n) => Array.from({ length: n }, (_, i) => para(`Step ${i + 1}: verify the dashboard panel <strong>checkout-api / ${pick(["p95 latency", "error rate", "ledger timeouts", "queue depth"])}</strong> and record the value in the incident channel. See <a href="${cbase}/spaces/PAY/pages/${2000 + i}">related runbook ${i + 1}</a>.`)).join("");
+function runbook(i) {
+  const svc = ["checkout-api", "ledger-service", "refund-worker", "card-bin-lookup", "payout-scheduler"][i];
+  const html =
+    `<ac:layout><ac:layout-section ac:type="two_equal"><ac:layout-cell>` +
+    `<h1>${svc} runbook</h1>${para(`Owner: ${cuser(i)} ${status("Green", "PRODUCTION")}`)}` +
+    `<ac:structured-macro ac:name="info" ac:schema-version="1" ac:macro-id="m${i}"><ac:rich-text-body>${para(`This runbook covers incidents for <code>${svc}</code>. Max client retries: <strong>${3 + i}</strong>.`)}</ac:rich-text-body></ac:structured-macro>` +
+    `<h2>Rollback</h2>` +
+    `<ac:structured-macro ac:name="code" ac:schema-version="1" ac:macro-id="c${i}"><ac:parameter ac:name="language">bash</ac:parameter><ac:parameter ac:name="theme">Midnight</ac:parameter><ac:plain-text-body><![CDATA[kubectl -n payments rollout undo deploy/${svc} --to-revision=${40 + i}]]></ac:plain-text-body></ac:structured-macro>` +
+    `<h2>Escalation</h2><table data-layout="default" ac:local-id="t${i}"><colgroup><col style="width: 226.0px;" /><col style="width: 226.0px;" /></colgroup><tbody>` +
+    `<tr><th><p><strong>Level</strong></p></th><th><p><strong>Contact</strong></p></th></tr>` +
+    `<tr><td><p>L1</p></td><td><p>#pay-oncall (ext. ${4100 + i})</p></td></tr>` +
+    `<tr><td><p>L2</p></td><td><p>${cuser((i + 1) % 4)} (ext. ${4200 + i})</p></td></tr></tbody></table>` +
+    `<h2>Checks</h2>${filler(12)}` +
+    `</ac:layout-cell></ac:layout-section></ac:layout>`;
+  return {
+    id: String(3000 + i),
+    type: "page",
+    status: "current",
+    title: `${svc} runbook`,
+    spaceId: "98304",
+    parentId: "2900",
+    parentType: "page",
+    position: i,
+    authorId: `5b10ac8d82e05b22cc7d4${i}`,
+    ownerId: `5b10ac8d82e05b22cc7d4${i}`,
+    lastOwnerId: null,
+    createdAt: "2026-06-01T10:00:00.000Z",
+    version: { createdAt: "2026-11-20T10:00:00.000Z", message: "", number: 17 + i, minorEdit: false, authorId: `5b10ac8d82e05b22cc7d4${i}` },
+    body: { storage: { representation: "storage", value: html } },
+    _links: { editui: `/pages/resumedraft.action?draftId=${3000 + i}`, webui: `/spaces/PAY/pages/${3000 + i}`, edituiv2: `/spaces/PAY/pages/edit-v2/${3000 + i}`, tinyui: `/x/${i}AbC` }
+  };
+}
+writeFileSync("test/fixtures/confluence-pages.json", JSON.stringify({ results: Array.from({ length: 5 }, (_, i) => runbook(i)), _links: { next: null, base: cbase } }, null, 2));
+console.log("confluence fixture written");

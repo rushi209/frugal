@@ -1,4 +1,5 @@
 // Deterministic pruning pipeline for MCP tool output (spec §4.1 steps 1-7).
+import { htmlToText, looksLikeHtml } from "./html.js";
 
 export type CompressOptions = {
   /** 0 = no size cap (default): output is only pruned of noise, never shortened. */
@@ -60,7 +61,7 @@ function prune(v: unknown, o: CompressOptions, deny: Set<string>, keep: Set<stri
     }
     return out;
   }
-  if (typeof v === "string") return cleanText(v);
+  if (typeof v === "string") return cleanText(looksLikeHtml(v) ? htmlToText(v) : v);
   return v;
 }
 
@@ -98,7 +99,7 @@ export function pruneText(text: string, o: CompressOptions): string {
       // not JSON, fall through
     }
   }
-  return cleanText(text);
+  return cleanText(looksLikeHtml(text) ? htmlToText(text) : text);
 }
 
 function shrink(v: unknown, maxStr: number, maxItems: number): unknown {

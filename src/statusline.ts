@@ -5,7 +5,21 @@
 import type { Config } from "./config.js";
 import { priceFor } from "./config.js";
 import { applySessionTotal, loadLedger, saveLedger, totals } from "./spend.js";
-import { accumulateCost, contextTokens, emptyCostState, lastContextTokens, type Usage } from "./transcript.js";
+import * as fs from "node:fs";
+import * as path from "node:path";
+import { accumulateCost, contextTokens, emptyCostState, lastContextTokens, type CostState, type Usage } from "./transcript.js";
+
+/** The session transcript plus any subagent transcripts Claude Code wrote next to it. */
+export function transcriptFiles(transcript: string, session: string): string[] {
+  const files = [transcript];
+  const subDir = path.join(path.dirname(transcript), session, "subagents");
+  try {
+    for (const n of fs.readdirSync(subDir)) if (n.endsWith(".jsonl")) files.push(path.join(subDir, n));
+  } catch {
+    // no subagents
+  }
+  return files;
+}
 import { faultPoint, num, obj, str } from "./io.js";
 
 const SESSION_RE = /^[A-Za-z0-9_-]{1,128}$/;
@@ -70,11 +84,22 @@ export function renderStatus(input: Record<string, unknown>, cfg: Config, now = 
       applySessionTotal(ledger, session, costField, now);
       costKnown = true;
     } else if (transcript && cfg.costSource !== "statusline") {
-      const prev = ledger.sessions[session]?.transcript ?? emptyCostState();
-      const next = accumulateCost(transcript, prev, priceUsage(cfg));
-      applySessionTotal(ledger, session, next.total, now, next.tokens - prev.tokens);
-      ledger.sessions[session]!.transcript = next;
-      costKnown = next.total > 0;
+      // Main transcript plus subagent transcripts (<session>/subagents/*.jsonl): subagents cost money too.
+      const prevStates = ledger.sessions[session]?.transcripts ?? {};
+      const nextStates: Record<string, CostState> = {};
+      let total = 0;
+      let tokenDelta = 0;
+      for (const f of transcriptFiles(transcript, session)) {
+        const key = path.basename(f);
+        const prev = prevStates[key] ?? emptyCostState();
+        const next = accumulateCost(f, prev, priceUsage(cfg));
+        nextStates[key] = next;
+        total += next.total;
+        tokenDelta += next.tokens - prev.tokens;
+      }
+      applySessionTotal(ledger, session, total, now, tokenDelta);
+      ledger.sessions[session]!.transcripts = nextStates;
+      costKnown = total > 0;
     }
     saveLedger(ledger, now);
   }
