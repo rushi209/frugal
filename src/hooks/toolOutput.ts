@@ -28,6 +28,12 @@ function unpack(resp: unknown): { blocks: unknown[]; rebuild: (b: unknown[]) => 
   return undefined;
 }
 
+/** Claude Code's MCP output limit (env MAX_MCP_OUTPUT_TOKENS, documented default 25,000). */
+export function mcpOutputTokenLimit(): number {
+  const n = Number.parseInt(process.env.MAX_MCP_OUTPUT_TOKENS ?? "", 10);
+  return Number.isFinite(n) && n > 0 ? n : 25_000;
+}
+
 const SPILL_RE = /^Error: result \([\d,]+ characters[^)]*\) exceeds maximum allowed tokens\. Output has been saved to (\/.+?)\.?\n/;
 const MAX_SPILL_BYTES = 64 * 1024 * 1024;
 
@@ -111,6 +117,9 @@ export async function handleToolOutput(input: Record<string, unknown>, cfg: Conf
   }
   const finalText = capBytes(joined, cfg.compress.maxBytes);
   const bytesOut = byteLen(finalText);
+  // Never inline more than Claude Code itself would: if a spilled result is still over the
+  // MCP output limit after cleanup, keep Claude Code's file pointer instead.
+  if (spilled !== undefined && bytesOut / 3.5 > mcpOutputTokenLimit()) return undefined;
   if (bytesOut >= bytesIn * 0.9) return undefined; // not worth it; leave untouched
 
   const id = putOriginal(tool, safeOriginal);

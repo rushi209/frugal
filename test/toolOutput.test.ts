@@ -134,6 +134,18 @@ describe("oversized results spilled to a file by Claude Code", () => {
     expect(out.hookSpecificOutput.updatedMCPToolOutput).toMatch(/\[frugal: compressed 116\.6KB → /);
   });
 
+  it("keeps Claude Code's pointer when the cleaned output would still be over the MCP limit", () => {
+    const { tr, f } = setup(env);
+    // ~300KB JSON that prunes to ~150KB: well compressed, but still over 25k tokens
+    const rows = Array.from({ length: 300 }, (_, i) => ({ i, text: "x".repeat(480), a: null, b: "", c: [], d: {}, self: "https://x/" + "y".repeat(400) }));
+    fs.writeFileSync(f, JSON.stringify(rows));
+    const input = JSON.stringify({ session_id: "sess-1", transcript_path: tr, tool_name: "mcp__docs__read", tool_response: pointer(f) });
+    expect(run(["hook", "tool-output"], input, env).stdout).toBe("");
+    // a higher limit lets it through
+    const r = run(["hook", "tool-output"], input, env, { MAX_MCP_OUTPUT_TOKENS: "200000" });
+    expect(r.stdout).toContain("updatedMCPToolOutput");
+  });
+
   it("refuses files outside the session's tool-results dir", () => {
     const { tr } = setup(env);
     const outside = path.join(env.home, "secret.txt");

@@ -9,7 +9,8 @@ const load = (f) => JSON.stringify(JSON.parse(readFileSync(join(FIX, f), "utf8")
 const TOOLS = {
   jira_search: { file: "jira-search.json", description: "Search Jira issues with JQL" },
   datadog_logs: { file: "datadog-logs.json", description: "Query Datadog logs" },
-  slack_history: { file: "slack-history.json", description: "Read Slack channel history" }
+  slack_history: { file: "slack-history.json", description: "Read Slack channel history" },
+  confluence_search: { file: "confluence-pages.json", description: "Search Confluence pages (returns storage-format bodies)" }
 };
 const send = (o) => process.stdout.write(JSON.stringify(o) + "\n");
 createInterface({ input: process.stdin }).on("line", (l) => {

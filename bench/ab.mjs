@@ -13,7 +13,7 @@ const { values } = parseArgs({
   options: {
     reps: { type: "string", default: "3" },
     model: { type: "string", default: "sonnet" },
-    scenarios: { type: "string", default: "incident,github" },
+    scenarios: { type: "string", default: "incident,confluence,github,deepwiki,research" },
     budget: { type: "string", default: "2" }
   }
 });
@@ -37,16 +37,17 @@ function incidentTruth() {
   };
 }
 
-async function githubTruth() {
-  // Ground truth from the same server, via the MCP SDK client (no model involved).
-  const out = path.join(os.tmpdir(), `frugal-gh-truth-${process.pid}.json`);
-  execFileSync(process.execPath, [path.join(ROOT, "bench", "dump.mjs"), out, "search_issues", JSON.stringify(GH_ARGS), path.join(ROOT, "bench", "github-mcp.sh")], {
+function dumpGithub(args) {
+  const out = path.join(os.tmpdir(), `frugal-gh-truth-${process.pid}-${Date.now()}.json`);
+  execFileSync(process.execPath, [path.join(ROOT, "bench", "dump.mjs"), out, "search_issues", JSON.stringify(args), path.join(ROOT, "bench", "github-mcp.sh")], {
     env: process.env,
     stdio: "ignore"
   });
-  const blocks = JSON.parse(fs.readFileSync(out, "utf8"));
-  const j = JSON.parse(blocks.map((b) => b.text).join(""));
-  const items = j.items ?? j;
+  const j = JSON.parse(JSON.parse(fs.readFileSync(out, "utf8")).map((b) => b.text).join(""));
+  return j.items ?? j;
+}
+
+function issueStats(items) {
   const max = Math.max(...items.map((i) => i.comments ?? 0));
   return {
     open: items.filter((i) => i.state === "open").length,
@@ -55,6 +56,34 @@ async function githubTruth() {
   };
 }
 
+async function githubTruth() {
+  return issueStats(dumpGithub(GH_ARGS));
+}
+
+function confluenceTruth() {
+  const pages = fx("confluence-pages.json").results;
+  const t = {};
+  for (const p of pages) {
+    const svc = p.title.replace(/ runbook$/, "");
+    const html = p.body.storage.value;
+    t[svc] = {
+      rollback: /<!\[CDATA\[(.*?)\]\]>/.exec(html)[1],
+      l1Ext: Number(/ext\. (\d+)/.exec(html)[1]),
+      maxRetries: Number(/Max client retries: <strong>(\d+)<\/strong>/.exec(html)[1])
+    };
+  }
+  return t;
+}
+
+async function deepwikiTitles() {
+  const out = path.join(os.tmpdir(), `frugal-dw-${process.pid}.json`);
+  execFileSync(process.execPath, [path.join(ROOT, "bench", "http-save.mjs"), out, DEEPWIKI, "read_wiki_contents", JSON.stringify({ repoName: "expressjs/express" })], { stdio: "ignore" });
+  const text = JSON.parse(fs.readFileSync(out, "utf8")).map((b) => b.text).join("\n");
+  return { pageCount: [...text.matchAll(/^# Page: (.+)$/gm)].length };
+}
+
+const DEEPWIKI = "https://mcp.deepwiki.com/mcp";
+const RESEARCH_GH = { query: "repo:expressjs/express is:issue label:bug", perPage: 30 };
 const GH_ARGS = { query: "repo:nodejs/node is:issue label:flaky-test", perPage: 30 };
 
 const SCENARIOS = {
@@ -72,6 +101,39 @@ const SCENARIOS = {
       a.datadogErrors === t.datadogErrors,
       a.slackPay112Mentions === t.slackPay112Mentions
     ]
+  },
+  confluence: {
+    servers: { incident: { command: process.execPath, args: [path.join(ROOT, "bench", "fake-mcp.mjs")] } },
+    tools: ["mcp__incident__confluence_search"],
+    prompt:
+      "Call confluence_search once to get the payments runbooks. Then answer with ONLY a JSON object keyed by service name (e.g. \"checkout-api\"), " +
+      'each value {"rollback": <the exact rollback command>, "l1Ext": <L1 escalation extension number>, "maxRetries": <max client retries>}',
+    truth: async () => confluenceTruth(),
+    score: (a, t) =>
+      Object.entries(t).flatMap(([svc, v]) => [
+        a[svc]?.rollback?.trim() === v.rollback,
+        Number(a[svc]?.l1Ext) === v.l1Ext,
+        Number(a[svc]?.maxRetries) === v.maxRetries
+      ])
+  },
+  deepwiki: {
+    servers: { deepwiki: { type: "http", url: DEEPWIKI } },
+    tools: ["mcp__deepwiki__read_wiki_contents"],
+    prompt:
+      'Call read_wiki_contents once for repoName "expressjs/express". Each wiki page starts with a line "# Page: <title>". ' +
+      'Answer with ONLY a JSON object: {"pageCount": <number of wiki pages>}',
+    truth: deepwikiTitles,
+    score: (a, t) => [Number(a.pageCount) === t.pageCount]
+  },
+  research: {
+    servers: { deepwiki: { type: "http", url: DEEPWIKI }, github: { command: path.join(ROOT, "bench", "github-mcp.sh"), args: [] } },
+    tools: ["mcp__deepwiki__ask_question", "mcp__deepwiki__ask_wiki_question", "mcp__github__search_issues"],
+    prompt:
+      'Research task. (1) Ask DeepWiki (ask_wiki_question, repoName "expressjs/express") how Express decides the order in which middleware runs. ' +
+      `(2) Call GitHub search_issues once with query "${RESEARCH_GH.query}" and perPage ${RESEARCH_GH.perPage}. ` +
+      'Answer with ONLY a JSON object: {"middlewareOrder": <one sentence>, "open": <open issues among the returned ones>, "closed": <closed ones>, "mostComments": <issue number with most comments>}',
+    truth: async () => issueStats(dumpGithub(RESEARCH_GH)),
+    score: (a, t) => [a.open === t.open, a.closed === t.closed, t.mostComments.includes(a.mostComments), typeof a.middlewareOrder === "string" && a.middlewareOrder.length > 20]
   },
   github: {
     servers: { github: { command: path.join(ROOT, "bench", "github-mcp.sh"), args: [] } },
