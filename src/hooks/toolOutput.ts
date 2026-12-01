@@ -1,7 +1,10 @@
 // PostToolUse hook: shrink MCP tool output before the paid model reads it.
 // Works for every MCP transport (stdio, HTTP, wrapper-injected) because Claude Code
 // hands us the result after the call. Any failure => no output => original result kept.
+import * as fs from "node:fs";
+import * as path from "node:path";
 import type { Config } from "../config.js";
+import { claudeConfigDir } from "../paths.js";
 import { byteLen, capBytes, fmtKB, pruneText } from "../compress.js";
 import { putOriginal, pruneStore } from "../cache.js";
 import { record } from "../metrics.js";
@@ -25,6 +28,34 @@ function unpack(resp: unknown): { blocks: unknown[]; rebuild: (b: unknown[]) => 
   return undefined;
 }
 
+const SPILL_RE = /^Error: result \([\d,]+ characters[^)]*\) exceeds maximum allowed tokens\. Output has been saved to (\/.+?)\.?\n/;
+const MAX_SPILL_BYTES = 64 * 1024 * 1024;
+
+/**
+ * Claude Code (observed on 2.1.x) replaces MCP results above its token limit with
+ * "Error: result (N characters …) exceeds maximum allowed tokens. Output has been saved to <path>."
+ * Read that file back, but only from this session's own tool-results dir, never via symlink.
+ */
+export function readSpilledOutput(resp: string, input: Record<string, unknown>): string | undefined {
+  const m = SPILL_RE.exec(resp);
+  if (!m) return undefined;
+  const file = path.resolve(m[1]!);
+  const tp = str(input.transcript_path);
+  const sid = str(input.session_id);
+  const anchors = [path.join(claudeConfigDir(), "projects")];
+  if (tp && sid && /^[A-Za-z0-9_-]{1,128}$/.test(sid)) anchors.unshift(path.join(path.dirname(path.resolve(tp)), sid, "tool-results"));
+  const inside = (dir: string) => file.startsWith(dir + path.sep) && file.split(path.sep).includes("tool-results");
+  if (!anchors.some(inside)) return undefined;
+  const st = fs.lstatSync(file);
+  if (!st.isFile() || st.size > MAX_SPILL_BYTES) return undefined;
+  const fd = fs.openSync(file, fs.constants.O_RDONLY | (fs.constants.O_NOFOLLOW ?? 0));
+  try {
+    return fs.readFileSync(fd, "utf8");
+  } finally {
+    fs.closeSync(fd);
+  }
+}
+
 function matchRule(cfg: Config, tool: string) {
   if (cfg.compress.tools[tool]) return cfg.compress.tools[tool];
   for (const [pat, rule] of Object.entries(cfg.compress.tools)) {
@@ -41,7 +72,10 @@ export async function handleToolOutput(input: Record<string, unknown>, cfg: Conf
   const rule = matchRule(cfg, tool);
   if (rule?.skip) return undefined;
 
-  const resp = input.tool_response ?? input.tool_result;
+  let resp = input.tool_response ?? input.tool_result;
+  // Oversized results: Claude Code saves them to a file first and hands the hook a pointer.
+  const spilled = typeof resp === "string" ? readSpilledOutput(resp, input) : undefined;
+  if (spilled !== undefined) resp = spilled;
   const u = unpack(resp);
   if (!u) return undefined;
   const texts = u.blocks.filter(isTextBlock).map((b) => b.text);

@@ -108,3 +108,53 @@ describe("PostToolUse hook: tool-output", () => {
     expect(r.stdout).toBe("");
   });
 });
+
+describe("oversized results spilled to a file by Claude Code", () => {
+  // Pointer format observed from Claude Code 2.1.168 (see fixtures/spill-pointer.txt).
+  const pointer = (p: string) => fixture("spill-pointer.txt").replaceAll("{PATH}", p);
+
+  function setup(env: Env) {
+    const proj = path.join(env.claude, "projects", "-work");
+    const tr = path.join(proj, "sess-1.jsonl");
+    const dir = path.join(proj, "sess-1", "tool-results");
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(tr, "");
+    const f = path.join(dir, "mcp-jira-search-1.txt");
+    fs.writeFileSync(f, fixture("jira-search.json"));
+    return { tr, f };
+  }
+
+  it("reads the spilled file and returns compressed content instead of the pointer", () => {
+    const { tr, f } = setup(env);
+    const input = JSON.stringify({ session_id: "sess-1", transcript_path: tr, tool_name: "mcp__jira__search", tool_response: pointer(f) });
+    const r = run(["hook", "tool-output"], input, env);
+    const out = JSON.parse(r.stdout) as { hookSpecificOutput: { updatedMCPToolOutput: string } };
+    expect(typeof out.hookSpecificOutput.updatedMCPToolOutput).toBe("string");
+    expect(out.hookSpecificOutput.updatedMCPToolOutput).toContain("PAY-100");
+    expect(out.hookSpecificOutput.updatedMCPToolOutput).toMatch(/\[frugal: compressed 116\.6KB → /);
+  });
+
+  it("refuses files outside the session's tool-results dir", () => {
+    const { tr } = setup(env);
+    const outside = path.join(env.home, "secret.txt");
+    fs.writeFileSync(outside, "x".repeat(10000));
+    for (const p of [outside, path.join(env.claude, "projects", "-work", "sess-1", "tool-results", "..", "..", "..", "..", "secret.txt")]) {
+      const input = JSON.stringify({ session_id: "sess-1", transcript_path: tr, tool_name: "mcp__jira__search", tool_response: pointer(p) });
+      const r = run(["hook", "tool-output"], input, env);
+      expect(r.status).toBe(0);
+      expect(r.stdout).toBe("");
+    }
+  });
+
+  it("refuses a symlinked spill file", () => {
+    const { tr, f } = setup(env);
+    const outside = path.join(env.home, "secret.txt");
+    fs.writeFileSync(outside, "x".repeat(10000));
+    fs.rmSync(f);
+    fs.symlinkSync(outside, f);
+    const input = JSON.stringify({ session_id: "sess-1", transcript_path: tr, tool_name: "mcp__jira__search", tool_response: pointer(f) });
+    const r = run(["hook", "tool-output"], input, env);
+    expect(r.status).toBe(0);
+    expect(r.stdout).toBe("");
+  });
+});

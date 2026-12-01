@@ -15,7 +15,7 @@
     "CHANGELOG.md"
   ],
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
@@ -23,10 +23,6 @@
     "lint": "eslint . && npm run typecheck && node scripts/check-urls.mjs",
     "test": "npm run build && vitest run",
     "prepublishOnly": "npm run build"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/OWNER/frugal.git"
   },
   "keywords": [
     "claude-code",

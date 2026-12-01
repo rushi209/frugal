@@ -1,0 +1,5 @@
+Error: result (119,436 characters across 3,188 lines) exceeds maximum allowed tokens. Output has been saved to {PATH}.
+Format: Plain text
+Use offset and limit parameters to read specific portions of the file, search within it for specific content, and jq to make structured queries.
+REQUIREMENTS FOR SUMMARIZATION/ANALYSIS/REVIEW:
+- You MUST read the content from the file at {PATH} in sequential chunks until 100% of the content has been read.

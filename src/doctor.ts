@@ -38,7 +38,7 @@ function hookCommands(settings: Record<string, unknown> | undefined, event: stri
 export async function doctor(cwd = process.cwd()): Promise<{ text: string; ok: boolean }> {
   const L: Line[] = [];
   const major = Number(process.versions.node.split(".")[0]);
-  L.push(major >= 20 ? { level: "ok", msg: `Node ${process.versions.node}` } : { level: "fail", msg: `Node ${process.versions.node}: need 20+` });
+  L.push(major >= 22 ? { level: "ok", msg: `Node ${process.versions.node}` } : { level: "fail", msg: `Node ${process.versions.node}: need 22+ (Node 20 is end-of-life)` });
 
   let cfg: Config | undefined;
   try {

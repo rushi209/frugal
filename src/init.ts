@@ -2,6 +2,9 @@
 import { claudeConfigDir, configPath } from "./paths.js";
 import * as path from "node:path";
 
+export const CHAIN =
+  "sh -c 'in=$(cat); a=$(printf %s \"$in\" | YOUR_EXISTING_COMMAND); b=$(printf %s \"$in\" | frugal statusline); printf \"%s  %s\\n\" \"$a\" \"$b\"'";
+
 export function initText(): string {
   const settings = {
     hooks: {
@@ -29,7 +32,7 @@ export function initText(): string {
     "",
     "3) Already have a status line? Chain both (stdin is passed to each):",
     "",
-    `   "command": "sh -c 'in=$(cat); printf %s \\"$in\\" | YOUR_EXISTING_COMMAND; printf \\" \\"; printf %s \\"$in\\" | frugal statusline'"`,
+    `   "command": ${JSON.stringify(CHAIN)}`,
     "",
     `4) Optional config: ${configPath()}`,
     "",
