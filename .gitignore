@@ -5,3 +5,4 @@ coverage/
 .DS_Store
 bench/.cache/
 bench/results/raw/
+bench/harbor/frugal.tgz

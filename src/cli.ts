@@ -39,6 +39,10 @@ async function main(argv: string[]): Promise<number> {
         return failOpen(25_000, async () => {
           const input = parseJsonObject(await readStdin());
           if (!input) return undefined;
+          if (input.tool_name === "Bash") {
+            const { handleBashOutput } = await import("./hooks/bashOutput.js");
+            return handleBashOutput(input, loadConfig());
+          }
           const { handleToolOutput } = await import("./hooks/toolOutput.js");
           return handleToolOutput(input, loadConfig());
         });
