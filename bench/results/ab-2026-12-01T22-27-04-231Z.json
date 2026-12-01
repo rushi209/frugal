@@ -1,0 +1,249 @@
+{
+  "claudeVersion": "2.1.168 (Claude Code)",
+  "model": "haiku",
+  "reps": 1,
+  "results": [
+    {
+      "scenario": "incident",
+      "variant": "baseline",
+      "rep": 1,
+      "model": "haiku",
+      "costUsd": 0.11569080000000004,
+      "turns": 11,
+      "durationMs": 44849,
+      "inputTokens": 80,
+      "cacheWriteTokens": 11230,
+      "cacheReadTokens": 231924,
+      "outputTokens": 3181,
+      "correct": 1,
+      "checks": 4,
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "answer": {
+        "jiraTotal": 90,
+        "chenLiInProgress": [],
+        "datadogErrors": 25,
+        "slackPay112Mentions": 4
+      }
+    },
+    {
+      "scenario": "incident",
+      "variant": "frugal",
+      "rep": 1,
+      "model": "haiku",
+      "costUsd": 0.07874065,
+      "turns": 9,
+      "durationMs": 27777,
+      "inputTokens": 54,
+      "cacheWriteTokens": 36845,
+      "cacheReadTokens": 151254,
+      "outputTokens": 3501,
+      "correct": 4,
+      "checks": 4,
+      "bytesIn": 140127,
+      "bytesOut": 76237,
+      "answer": {
+        "jiraTotal": 30,
+        "chenLiInProgress": [
+          "PAY-107",
+          "PAY-111",
+          "PAY-129"
+        ],
+        "datadogErrors": 22,
+        "slackPay112Mentions": 4
+      }
+    },
+    {
+      "scenario": "confluence",
+      "variant": "baseline",
+      "rep": 1,
+      "model": "haiku",
+      "costUsd": 0.0383685,
+      "turns": 7,
+      "durationMs": 16124,
+      "inputTokens": 62,
+      "cacheWriteTokens": 10340,
+      "cacheReadTokens": 183765,
+      "outputTokens": 1401,
+      "correct": 0,
+      "checks": 15,
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "answer": {}
+    },
+    {
+      "scenario": "confluence",
+      "variant": "frugal",
+      "rep": 1,
+      "model": "haiku",
+      "costUsd": 0.04626695,
+      "turns": 4,
+      "durationMs": 17970,
+      "inputTokens": 38,
+      "cacheWriteTokens": 10019,
+      "cacheReadTokens": 99211,
+      "outputTokens": 1029,
+      "correct": 15,
+      "checks": 15,
+      "bytesIn": 30088,
+      "bytesOut": 15982,
+      "answer": {
+        "checkout-api": {
+          "rollback": "kubectl -n payments rollout undo deploy/checkout-api --to-revision=40",
+          "l1Ext": "4100",
+          "maxRetries": 3
+        },
+        "ledger-service": {
+          "rollback": "kubectl -n payments rollout undo deploy/ledger-service --to-revision=41",
+          "l1Ext": "4101",
+          "maxRetries": 4
+        },
+        "refund-worker": {
+          "rollback": "kubectl -n payments rollout undo deploy/refund-worker --to-revision=42",
+          "l1Ext": "4102",
+          "maxRetries": 5
+        },
+        "card-bin-lookup": {
+          "rollback": "kubectl -n payments rollout undo deploy/card-bin-lookup --to-revision=43",
+          "l1Ext": "4103",
+          "maxRetries": 6
+        },
+        "payout-scheduler": {
+          "rollback": "kubectl -n payments rollout undo deploy/payout-scheduler --to-revision=44",
+          "l1Ext": "4104",
+          "maxRetries": 7
+        }
+      }
+    },
+    {
+      "scenario": "github",
+      "variant": "baseline",
+      "rep": 1,
+      "model": "haiku",
+      "costUsd": 0.0508228,
+      "turns": 9,
+      "durationMs": 18385,
+      "inputTokens": 76,
+      "cacheWriteTokens": 13082,
+      "cacheReadTokens": 250393,
+      "outputTokens": 1871,
+      "correct": 2,
+      "checks": 3,
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "answer": {
+        "open": 2,
+        "closed": 28,
+        "mostComments": 13
+      }
+    },
+    {
+      "scenario": "github",
+      "variant": "frugal",
+      "rep": 1,
+      "model": "haiku",
+      "costUsd": 0.042712700000000006,
+      "turns": 7,
+      "durationMs": 15592,
+      "inputTokens": 60,
+      "cacheWriteTokens": 12458,
+      "cacheReadTokens": 188802,
+      "outputTokens": 1640,
+      "correct": 2,
+      "checks": 3,
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "answer": {
+        "open": 2,
+        "closed": 28,
+        "mostComments": 13
+      }
+    },
+    {
+      "scenario": "deepwiki",
+      "variant": "baseline",
+      "rep": 1,
+      "model": "haiku",
+      "costUsd": 0.0766899,
+      "turns": 14,
+      "durationMs": 46989,
+      "inputTokens": 120,
+      "cacheWriteTokens": 12900,
+      "cacheReadTokens": 386699,
+      "outputTokens": 4355,
+      "correct": 0,
+      "checks": 1,
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "answer": {
+        "pageCount": 0
+      }
+    },
+    {
+      "scenario": "deepwiki",
+      "variant": "frugal",
+      "rep": 1,
+      "model": "haiku",
+      "costUsd": 0.06840985,
+      "turns": 13,
+      "durationMs": 31377,
+      "inputTokens": 108,
+      "cacheWriteTokens": 13197,
+      "cacheReadTokens": 358806,
+      "outputTokens": 3185,
+      "correct": 1,
+      "checks": 1,
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "answer": {
+        "pageCount": 33
+      }
+    },
+    {
+      "scenario": "research",
+      "variant": "baseline",
+      "rep": 1,
+      "model": "haiku",
+      "costUsd": 0.02740185,
+      "turns": 5,
+      "durationMs": 21407,
+      "inputTokens": 30,
+      "cacheWriteTokens": 12681,
+      "cacheReadTokens": 71956,
+      "outputTokens": 865,
+      "correct": 4,
+      "checks": 4,
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "answer": {
+        "middlewareOrder": "Express runs middleware and routes in the order they are registered on the app's router, with execution continuing through layers only if handlers call next().",
+        "open": 2,
+        "closed": 28,
+        "mostComments": 6280
+      }
+    },
+    {
+      "scenario": "research",
+      "variant": "frugal",
+      "rep": 1,
+      "model": "haiku",
+      "costUsd": 0.31407275,
+      "turns": 41,
+      "durationMs": 147864,
+      "inputTokens": 336,
+      "cacheWriteTokens": 39248,
+      "cacheReadTokens": 1528777,
+      "outputTokens": 10529,
+      "correct": 3,
+      "checks": 4,
+      "bytesIn": 134250,
+      "bytesOut": 82573,
+      "answer": {
+        "middlewareOrder": "Express runs middleware and routes in the order they are registered on the app's router.",
+        "open": 2,
+        "closed": 159,
+        "mostComments": 6280
+      }
+    }
+  ]
+}

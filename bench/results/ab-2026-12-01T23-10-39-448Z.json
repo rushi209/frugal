@@ -1,0 +1,823 @@
+{
+  "claudeVersion": "2.1.168 (Claude Code)",
+  "model": "opus",
+  "reps": 3,
+  "results": [
+    {
+      "scenario": "incident",
+      "variant": "baseline",
+      "rep": 1,
+      "model": "opus",
+      "costUsd": 1.6023985000000003,
+      "turns": 25,
+      "durationMs": 264492,
+      "inputTokens": 3928,
+      "cacheWriteTokens": 66232,
+      "cacheReadTokens": 1273217,
+      "outputTokens": 21288,
+      "correct": 4,
+      "checks": 4,
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "answer": {
+        "jiraTotal": 30,
+        "chenLiInProgress": [
+          "PAY-107",
+          "PAY-111",
+          "PAY-129"
+        ],
+        "datadogErrors": 22,
+        "slackPay112Mentions": 4
+      }
+    },
+    {
+      "scenario": "incident",
+      "variant": "frugal",
+      "rep": 1,
+      "model": "opus",
+      "costUsd": 0.44020424999999996,
+      "turns": 6,
+      "durationMs": 26709,
+      "inputTokens": 3183,
+      "cacheWriteTokens": 52129,
+      "cacheReadTokens": 79966,
+      "outputTokens": 2340,
+      "correct": 4,
+      "checks": 4,
+      "bytesIn": 140127,
+      "bytesOut": 76237,
+      "answer": {
+        "jiraTotal": 30,
+        "chenLiInProgress": [
+          "PAY-107",
+          "PAY-111",
+          "PAY-129"
+        ],
+        "datadogErrors": 22,
+        "slackPay112Mentions": 4
+      }
+    },
+    {
+      "scenario": "incident",
+      "variant": "frugal",
+      "rep": 2,
+      "model": "opus",
+      "costUsd": 0.43984999999999996,
+      "turns": 6,
+      "durationMs": 25791,
+      "inputTokens": 3189,
+      "cacheWriteTokens": 52092,
+      "cacheReadTokens": 79960,
+      "outputTokens": 2334,
+      "correct": 4,
+      "checks": 4,
+      "bytesIn": 140127,
+      "bytesOut": 76237,
+      "answer": {
+        "jiraTotal": 30,
+        "chenLiInProgress": [
+          "PAY-107",
+          "PAY-111",
+          "PAY-129"
+        ],
+        "datadogErrors": 22,
+        "slackPay112Mentions": 4
+      }
+    },
+    {
+      "scenario": "incident",
+      "variant": "baseline",
+      "rep": 2,
+      "model": "opus",
+      "costUsd": 0.5074505,
+      "turns": 10,
+      "durationMs": 47030,
+      "inputTokens": 3350,
+      "cacheWriteTokens": 38706,
+      "cacheReadTokens": 316576,
+      "outputTokens": 3620,
+      "correct": 4,
+      "checks": 4,
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "answer": {
+        "jiraTotal": 30,
+        "chenLiInProgress": [
+          "PAY-107",
+          "PAY-111",
+          "PAY-129"
+        ],
+        "datadogErrors": 22,
+        "slackPay112Mentions": 4
+      }
+    },
+    {
+      "scenario": "incident",
+      "variant": "baseline",
+      "rep": 3,
+      "model": "opus",
+      "costUsd": 0.82376725,
+      "turns": 12,
+      "durationMs": 103911,
+      "inputTokens": 3349,
+      "cacheWriteTokens": 66113,
+      "cacheReadTokens": 362682,
+      "outputTokens": 8499,
+      "correct": 4,
+      "checks": 4,
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "answer": {
+        "jiraTotal": 30,
+        "chenLiInProgress": [
+          "PAY-107",
+          "PAY-111",
+          "PAY-129"
+        ],
+        "datadogErrors": 22,
+        "slackPay112Mentions": 4
+      }
+    },
+    {
+      "scenario": "incident",
+      "variant": "frugal",
+      "rep": 3,
+      "model": "opus",
+      "costUsd": 0.43171925,
+      "turns": 6,
+      "durationMs": 24481,
+      "inputTokens": 3189,
+      "cacheWriteTokens": 52141,
+      "cacheReadTokens": 79986,
+      "outputTokens": 1996,
+      "correct": 4,
+      "checks": 4,
+      "bytesIn": 140127,
+      "bytesOut": 76237,
+      "answer": {
+        "jiraTotal": 30,
+        "chenLiInProgress": [
+          "PAY-107",
+          "PAY-111",
+          "PAY-129"
+        ],
+        "datadogErrors": 22,
+        "slackPay112Mentions": 4
+      }
+    },
+    {
+      "scenario": "confluence",
+      "variant": "baseline",
+      "rep": 1,
+      "model": "opus",
+      "costUsd": 0.19292874999999998,
+      "turns": 3,
+      "durationMs": 8819,
+      "inputTokens": 3064,
+      "cacheWriteTokens": 21599,
+      "cacheReadTokens": 56030,
+      "outputTokens": 584,
+      "correct": 15,
+      "checks": 15,
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "answer": {
+        "checkout-api": {
+          "rollback": "kubectl -n payments rollout undo deploy/checkout-api --to-revision=40",
+          "l1Ext": 4100,
+          "maxRetries": 3
+        },
+        "ledger-service": {
+          "rollback": "kubectl -n payments rollout undo deploy/ledger-service --to-revision=41",
+          "l1Ext": 4101,
+          "maxRetries": 4
+        },
+        "refund-worker": {
+          "rollback": "kubectl -n payments rollout undo deploy/refund-worker --to-revision=42",
+          "l1Ext": 4102,
+          "maxRetries": 5
+        },
+        "card-bin-lookup": {
+          "rollback": "kubectl -n payments rollout undo deploy/card-bin-lookup --to-revision=43",
+          "l1Ext": 4103,
+          "maxRetries": 6
+        },
+        "payout-scheduler": {
+          "rollback": "kubectl -n payments rollout undo deploy/payout-scheduler --to-revision=44",
+          "l1Ext": 4104,
+          "maxRetries": 7
+        }
+      }
+    },
+    {
+      "scenario": "confluence",
+      "variant": "frugal",
+      "rep": 1,
+      "model": "opus",
+      "costUsd": 0.15026425000000002,
+      "turns": 3,
+      "durationMs": 9056,
+      "inputTokens": 3157,
+      "cacheWriteTokens": 14753,
+      "cacheReadTokens": 56346,
+      "outputTokens": 564,
+      "correct": 15,
+      "checks": 15,
+      "bytesIn": 30088,
+      "bytesOut": 15982,
+      "answer": {
+        "checkout-api": {
+          "rollback": "kubectl -n payments rollout undo deploy/checkout-api --to-revision=40",
+          "l1Ext": 4100,
+          "maxRetries": 3
+        },
+        "ledger-service": {
+          "rollback": "kubectl -n payments rollout undo deploy/ledger-service --to-revision=41",
+          "l1Ext": 4101,
+          "maxRetries": 4
+        },
+        "refund-worker": {
+          "rollback": "kubectl -n payments rollout undo deploy/refund-worker --to-revision=42",
+          "l1Ext": 4102,
+          "maxRetries": 5
+        },
+        "card-bin-lookup": {
+          "rollback": "kubectl -n payments rollout undo deploy/card-bin-lookup --to-revision=43",
+          "l1Ext": 4103,
+          "maxRetries": 6
+        },
+        "payout-scheduler": {
+          "rollback": "kubectl -n payments rollout undo deploy/payout-scheduler --to-revision=44",
+          "l1Ext": 4104,
+          "maxRetries": 7
+        }
+      }
+    },
+    {
+      "scenario": "confluence",
+      "variant": "frugal",
+      "rep": 2,
+      "model": "opus",
+      "costUsd": 0.14722575,
+      "turns": 3,
+      "durationMs": 8275,
+      "inputTokens": 3154,
+      "cacheWriteTokens": 14423,
+      "cacheReadTokens": 56024,
+      "outputTokens": 532,
+      "correct": 15,
+      "checks": 15,
+      "bytesIn": 30088,
+      "bytesOut": 15982,
+      "answer": {
+        "checkout-api": {
+          "rollback": "kubectl -n payments rollout undo deploy/checkout-api --to-revision=40",
+          "l1Ext": 4100,
+          "maxRetries": 3
+        },
+        "ledger-service": {
+          "rollback": "kubectl -n payments rollout undo deploy/ledger-service --to-revision=41",
+          "l1Ext": 4101,
+          "maxRetries": 4
+        },
+        "refund-worker": {
+          "rollback": "kubectl -n payments rollout undo deploy/refund-worker --to-revision=42",
+          "l1Ext": 4102,
+          "maxRetries": 5
+        },
+        "card-bin-lookup": {
+          "rollback": "kubectl -n payments rollout undo deploy/card-bin-lookup --to-revision=43",
+          "l1Ext": 4103,
+          "maxRetries": 6
+        },
+        "payout-scheduler": {
+          "rollback": "kubectl -n payments rollout undo deploy/payout-scheduler --to-revision=44",
+          "l1Ext": 4104,
+          "maxRetries": 7
+        }
+      }
+    },
+    {
+      "scenario": "confluence",
+      "variant": "baseline",
+      "rep": 2,
+      "model": "opus",
+      "costUsd": 0.1925855,
+      "turns": 3,
+      "durationMs": 8471,
+      "inputTokens": 3066,
+      "cacheWriteTokens": 21588,
+      "cacheReadTokens": 56011,
+      "outputTokens": 573,
+      "correct": 15,
+      "checks": 15,
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "answer": {
+        "checkout-api": {
+          "rollback": "kubectl -n payments rollout undo deploy/checkout-api --to-revision=40",
+          "l1Ext": 4100,
+          "maxRetries": 3
+        },
+        "ledger-service": {
+          "rollback": "kubectl -n payments rollout undo deploy/ledger-service --to-revision=41",
+          "l1Ext": 4101,
+          "maxRetries": 4
+        },
+        "refund-worker": {
+          "rollback": "kubectl -n payments rollout undo deploy/refund-worker --to-revision=42",
+          "l1Ext": 4102,
+          "maxRetries": 5
+        },
+        "card-bin-lookup": {
+          "rollback": "kubectl -n payments rollout undo deploy/card-bin-lookup --to-revision=43",
+          "l1Ext": 4103,
+          "maxRetries": 6
+        },
+        "payout-scheduler": {
+          "rollback": "kubectl -n payments rollout undo deploy/payout-scheduler --to-revision=44",
+          "l1Ext": 4104,
+          "maxRetries": 7
+        }
+      }
+    },
+    {
+      "scenario": "confluence",
+      "variant": "baseline",
+      "rep": 3,
+      "model": "opus",
+      "costUsd": 0.19243100000000002,
+      "turns": 3,
+      "durationMs": 8664,
+      "inputTokens": 3064,
+      "cacheWriteTokens": 21618,
+      "cacheReadTokens": 56047,
+      "outputTokens": 559,
+      "correct": 15,
+      "checks": 15,
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "answer": {
+        "checkout-api": {
+          "rollback": "kubectl -n payments rollout undo deploy/checkout-api --to-revision=40",
+          "l1Ext": 4100,
+          "maxRetries": 3
+        },
+        "ledger-service": {
+          "rollback": "kubectl -n payments rollout undo deploy/ledger-service --to-revision=41",
+          "l1Ext": 4101,
+          "maxRetries": 4
+        },
+        "refund-worker": {
+          "rollback": "kubectl -n payments rollout undo deploy/refund-worker --to-revision=42",
+          "l1Ext": 4102,
+          "maxRetries": 5
+        },
+        "card-bin-lookup": {
+          "rollback": "kubectl -n payments rollout undo deploy/card-bin-lookup --to-revision=43",
+          "l1Ext": 4103,
+          "maxRetries": 6
+        },
+        "payout-scheduler": {
+          "rollback": "kubectl -n payments rollout undo deploy/payout-scheduler --to-revision=44",
+          "l1Ext": 4104,
+          "maxRetries": 7
+        }
+      }
+    },
+    {
+      "scenario": "confluence",
+      "variant": "frugal",
+      "rep": 3,
+      "model": "opus",
+      "costUsd": 0.14705025,
+      "turns": 3,
+      "durationMs": 7906,
+      "inputTokens": 3157,
+      "cacheWriteTokens": 14417,
+      "cacheReadTokens": 56018,
+      "outputTokens": 526,
+      "correct": 15,
+      "checks": 15,
+      "bytesIn": 30088,
+      "bytesOut": 15982,
+      "answer": {
+        "checkout-api": {
+          "rollback": "kubectl -n payments rollout undo deploy/checkout-api --to-revision=40",
+          "l1Ext": 4100,
+          "maxRetries": 3
+        },
+        "ledger-service": {
+          "rollback": "kubectl -n payments rollout undo deploy/ledger-service --to-revision=41",
+          "l1Ext": 4101,
+          "maxRetries": 4
+        },
+        "refund-worker": {
+          "rollback": "kubectl -n payments rollout undo deploy/refund-worker --to-revision=42",
+          "l1Ext": 4102,
+          "maxRetries": 5
+        },
+        "card-bin-lookup": {
+          "rollback": "kubectl -n payments rollout undo deploy/card-bin-lookup --to-revision=43",
+          "l1Ext": 4103,
+          "maxRetries": 6
+        },
+        "payout-scheduler": {
+          "rollback": "kubectl -n payments rollout undo deploy/payout-scheduler --to-revision=44",
+          "l1Ext": 4104,
+          "maxRetries": 7
+        }
+      }
+    },
+    {
+      "scenario": "github",
+      "variant": "baseline",
+      "rep": 1,
+      "model": "opus",
+      "costUsd": 0.17825649999999998,
+      "turns": 4,
+      "durationMs": 8154,
+      "inputTokens": 3956,
+      "cacheWriteTokens": 17438,
+      "cacheReadTokens": 80378,
+      "outputTokens": 372,
+      "correct": 3,
+      "checks": 3,
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "answer": {
+        "open": 2,
+        "closed": 28,
+        "mostComments": 62647
+      }
+    },
+    {
+      "scenario": "github",
+      "variant": "frugal",
+      "rep": 1,
+      "model": "opus",
+      "costUsd": 0.17893774999999998,
+      "turns": 4,
+      "durationMs": 8435,
+      "inputTokens": 4015,
+      "cacheWriteTokens": 17503,
+      "cacheReadTokens": 80388,
+      "outputTokens": 371,
+      "correct": 3,
+      "checks": 3,
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "answer": {
+        "open": 2,
+        "closed": 28,
+        "mostComments": 62647
+      }
+    },
+    {
+      "scenario": "github",
+      "variant": "frugal",
+      "rep": 2,
+      "model": "opus",
+      "costUsd": 0.16723575,
+      "turns": 4,
+      "durationMs": 8306,
+      "inputTokens": 4009,
+      "cacheWriteTokens": 15803,
+      "cacheReadTokens": 78694,
+      "outputTokens": 363,
+      "correct": 3,
+      "checks": 3,
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "answer": {
+        "open": 2,
+        "closed": 28,
+        "mostComments": 62647
+      }
+    },
+    {
+      "scenario": "github",
+      "variant": "baseline",
+      "rep": 2,
+      "model": "opus",
+      "costUsd": 0.178327,
+      "turns": 4,
+      "durationMs": 8000,
+      "inputTokens": 3955,
+      "cacheWriteTokens": 17438,
+      "cacheReadTokens": 80379,
+      "outputTokens": 375,
+      "correct": 3,
+      "checks": 3,
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "answer": {
+        "open": 2,
+        "closed": 28,
+        "mostComments": 62647
+      }
+    },
+    {
+      "scenario": "github",
+      "variant": "baseline",
+      "rep": 3,
+      "model": "opus",
+      "costUsd": 0.16663499999999998,
+      "turns": 4,
+      "durationMs": 7964,
+      "inputTokens": 3958,
+      "cacheWriteTokens": 15748,
+      "cacheReadTokens": 78690,
+      "outputTokens": 363,
+      "correct": 3,
+      "checks": 3,
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "answer": {
+        "open": 2,
+        "closed": 28,
+        "mostComments": 62647
+      }
+    },
+    {
+      "scenario": "github",
+      "variant": "frugal",
+      "rep": 3,
+      "model": "opus",
+      "costUsd": 0.11064,
+      "turns": 3,
+      "durationMs": 7031,
+      "inputTokens": 3980,
+      "cacheWriteTokens": 8790,
+      "cacheReadTokens": 56705,
+      "outputTokens": 298,
+      "correct": 3,
+      "checks": 3,
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "answer": {
+        "open": 2,
+        "closed": 28,
+        "mostComments": 62647
+      }
+    },
+    {
+      "scenario": "deepwiki",
+      "variant": "baseline",
+      "rep": 1,
+      "model": "opus",
+      "costUsd": 0.1570315,
+      "turns": 5,
+      "durationMs": 15507,
+      "inputTokens": 3930,
+      "cacheWriteTokens": 10224,
+      "cacheReadTokens": 104213,
+      "outputTokens": 855,
+      "correct": 1,
+      "checks": 1,
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "answer": {
+        "pageCount": 33
+      }
+    },
+    {
+      "scenario": "deepwiki",
+      "variant": "frugal",
+      "rep": 1,
+      "model": "opus",
+      "costUsd": 0.181003,
+      "turns": 6,
+      "durationMs": 19852,
+      "inputTokens": 4001,
+      "cacheWriteTokens": 10736,
+      "cacheReadTokens": 129346,
+      "outputTokens": 1169,
+      "correct": 1,
+      "checks": 1,
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "answer": {
+        "pageCount": 33
+      }
+    },
+    {
+      "scenario": "deepwiki",
+      "variant": "frugal",
+      "rep": 2,
+      "model": "opus",
+      "costUsd": 0.17784875,
+      "turns": 6,
+      "durationMs": 18570,
+      "inputTokens": 4007,
+      "cacheWriteTokens": 10391,
+      "cacheReadTokens": 127940,
+      "outputTokens": 1156,
+      "correct": 1,
+      "checks": 1,
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "answer": {
+        "pageCount": 33
+      }
+    },
+    {
+      "scenario": "deepwiki",
+      "variant": "baseline",
+      "rep": 2,
+      "model": "opus",
+      "costUsd": 0.216129,
+      "turns": 7,
+      "durationMs": 17189,
+      "inputTokens": 3984,
+      "cacheWriteTokens": 14550,
+      "cacheReadTokens": 152543,
+      "outputTokens": 1160,
+      "correct": 1,
+      "checks": 1,
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "answer": {
+        "pageCount": 33
+      }
+    },
+    {
+      "scenario": "deepwiki",
+      "variant": "baseline",
+      "rep": 3,
+      "model": "opus",
+      "costUsd": 0.1895335,
+      "turns": 6,
+      "durationMs": 13734,
+      "inputTokens": 3947,
+      "cacheWriteTokens": 13760,
+      "cacheReadTokens": 126747,
+      "outputTokens": 817,
+      "correct": 1,
+      "checks": 1,
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "answer": {
+        "pageCount": 33
+      }
+    },
+    {
+      "scenario": "deepwiki",
+      "variant": "frugal",
+      "rep": 3,
+      "model": "opus",
+      "costUsd": 0.17627349999999997,
+      "turns": 6,
+      "durationMs": 18407,
+      "inputTokens": 4012,
+      "cacheWriteTokens": 10378,
+      "cacheReadTokens": 127802,
+      "outputTokens": 1098,
+      "correct": 1,
+      "checks": 1,
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "answer": {
+        "pageCount": 33
+      }
+    },
+    {
+      "scenario": "research",
+      "variant": "baseline",
+      "rep": 1,
+      "model": "opus",
+      "costUsd": 0.323429,
+      "turns": 11,
+      "durationMs": 40096,
+      "inputTokens": 5010,
+      "cacheWriteTokens": 21806,
+      "cacheReadTokens": 208983,
+      "outputTokens": 2304,
+      "correct": 4,
+      "checks": 4,
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "answer": {
+        "middlewareOrder": "Express runs middleware and routes in the order they are registered on the app or router—executing only the layers that match the request path/method—rather than sorting by path specificity.",
+        "open": 2,
+        "closed": 28,
+        "mostComments": 6280
+      }
+    },
+    {
+      "scenario": "research",
+      "variant": "frugal",
+      "rep": 1,
+      "model": "opus",
+      "costUsd": 0.24354849999999997,
+      "turns": 7,
+      "durationMs": 35960,
+      "inputTokens": 4840,
+      "cacheWriteTokens": 20452,
+      "cacheReadTokens": 112547,
+      "outputTokens": 1410,
+      "correct": 4,
+      "checks": 4,
+      "bytesIn": 134250,
+      "bytesOut": 82573,
+      "answer": {
+        "middlewareOrder": "Express runs middleware and route handlers in the order they are registered on the app's router, executing each matching layer in sequence as next() is called until a handler ends the response.",
+        "open": 2,
+        "closed": 28,
+        "mostComments": 6280
+      }
+    },
+    {
+      "scenario": "research",
+      "variant": "frugal",
+      "rep": 2,
+      "model": "opus",
+      "costUsd": 0.24112275,
+      "turns": 7,
+      "durationMs": 34052,
+      "inputTokens": 4835,
+      "cacheWriteTokens": 20465,
+      "cacheReadTokens": 112583,
+      "outputTokens": 1310,
+      "correct": 4,
+      "checks": 4,
+      "bytesIn": 134250,
+      "bytesOut": 82573,
+      "answer": {
+        "middlewareOrder": "Express runs middleware and matching handlers in the order they were registered via app.use()/route methods on the router, continuing to the next matching layer each time a handler calls next()—registration order, not path specificity, governs the sequence.",
+        "open": 2,
+        "closed": 28,
+        "mostComments": 6280
+      }
+    },
+    {
+      "scenario": "research",
+      "variant": "baseline",
+      "rep": 2,
+      "model": "opus",
+      "costUsd": 0.24304600000000004,
+      "turns": 7,
+      "durationMs": 27131,
+      "inputTokens": 4817,
+      "cacheWriteTokens": 19376,
+      "cacheReadTokens": 141672,
+      "outputTokens": 1081,
+      "correct": 4,
+      "checks": 4,
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "answer": {
+        "middlewareOrder": "Express runs matching middleware and route handlers in the order they were registered (via app.use() and app.get() etc.), advancing through the chain only when a handler calls next() and matches the request's path and method.",
+        "open": 2,
+        "closed": 28,
+        "mostComments": 6280
+      }
+    },
+    {
+      "scenario": "research",
+      "variant": "baseline",
+      "rep": 3,
+      "model": "opus",
+      "costUsd": 0.21059450000000002,
+      "turns": 5,
+      "durationMs": 20064,
+      "inputTokens": 4788,
+      "cacheWriteTokens": 18772,
+      "cacheReadTokens": 110009,
+      "outputTokens": 573,
+      "correct": 4,
+      "checks": 4,
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "answer": {
+        "middlewareOrder": "Express runs matching middleware and route handlers in the order they were registered, passing control via next() without reordering by path specificity or method.",
+        "open": 2,
+        "closed": 28,
+        "mostComments": 6280
+      }
+    },
+    {
+      "scenario": "research",
+      "variant": "frugal",
+      "rep": 3,
+      "model": "opus",
+      "costUsd": 0.519385,
+      "turns": 12,
+      "durationMs": 80609,
+      "inputTokens": 5058,
+      "cacheWriteTokens": 42910,
+      "cacheReadTokens": 218265,
+      "outputTokens": 4671,
+      "correct": 4,
+      "checks": 4,
+      "bytesIn": 134250,
+      "bytesOut": 82573,
+      "answer": {
+        "middlewareOrder": "Express runs matching middleware and route handlers in the order they were registered (via app.use(), app.get(), etc.), with each handler passing control to the next by calling next() rather than being prioritized by route specificity.",
+        "open": 2,
+        "closed": 28,
+        "mostComments": 6280
+      }
+    }
+  ]
+}
