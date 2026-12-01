@@ -1,0 +1,8 @@
+{
+  "session_id": "sess-prompt-1",
+  "transcript_path": "/nonexistent/transcript.jsonl",
+  "cwd": "/work/payments",
+  "permission_mode": "default",
+  "hook_event_name": "UserPromptSubmit",
+  "prompt": "Investigate the checkout timeout errors in the payments ledger service and fix the retry logic"
+}

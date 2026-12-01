@@ -1,0 +1,3188 @@
+{
+  "expand": "names,schema",
+  "startAt": 0,
+  "maxResults": 50,
+  "total": 30,
+  "issues": [
+    {
+      "expand": "operations,versionedRepresentations,editmeta,changelog,renderedFields",
+      "id": "10000",
+      "self": "https://example.atlassian.net/rest/api/3/issue/10000",
+      "key": "PAY-100",
+      "fields": {
+        "summary": "Refund webhook duplicated",
+        "status": {
+          "self": "https://example.atlassian.net/rest/api/3/status/3",
+          "description": "",
+          "iconUrl": "https://example.atlassian.net/images/icons/statuses/inprogress.png",
+          "name": "To Do",
+          "id": "3",
+          "statusCategory": {
+            "self": "https://example.atlassian.net/rest/api/3/statuscategory/4",
+            "id": 4,
+            "key": "indeterminate",
+            "colorName": "yellow",
+            "name": "In Progress"
+          }
+        },
+        "priority": {
+          "self": "https://example.atlassian.net/rest/api/3/priority/2",
+          "iconUrl": "https://example.atlassian.net/images/icons/priorities/high.svg",
+          "name": "Low",
+          "id": "2"
+        },
+        "assignee": {
+          "self": "https://example.atlassian.net/rest/api/3/user?accountId=5b10ac8d82e05b22cc7d40",
+          "accountId": "5b10ac8d82e05b22cc7d40",
+          "emailAddress": null,
+          "avatarUrls": {
+            "48x48": "https://avatar.example.com/0/48x48.png",
+            "24x24": "https://avatar.example.com/0/24x24.png",
+            "16x16": "https://avatar.example.com/0/16x16.png",
+            "32x32": "https://avatar.example.com/0/32x32.png"
+          },
+          "displayName": "Chen Li",
+          "active": true,
+          "timeZone": "UTC",
+          "accountType": "atlassian"
+        },
+        "reporter": {
+          "self": "https://example.atlassian.net/rest/api/3/user?accountId=5b10ac8d82e05b22cc7d41",
+          "accountId": "5b10ac8d82e05b22cc7d41",
+          "emailAddress": null,
+          "avatarUrls": {
+            "48x48": "https://avatar.example.com/1/48x48.png",
+            "24x24": "https://avatar.example.com/1/24x24.png",
+            "16x16": "https://avatar.example.com/1/16x16.png",
+            "32x32": "https://avatar.example.com/1/32x32.png"
+          },
+          "displayName": "Dana Weiss",
+          "active": true,
+          "timeZone": "UTC",
+          "accountType": "atlassian"
+        },
+        "labels": [],
+        "components": [],
+        "fixVersions": [],
+        "customfield_10010": null,
+        "customfield_10020": null,
+        "customfield_10021": null,
+        "customfield_10030": "",
+        "environment": null,
+        "duedate": null,
+        "created": "2026-11-01T10:00:00.000+0000",
+        "updated": "2026-11-01T12:30:00.000+0000",
+        "issuetype": {
+          "self": "https://example.atlassian.net/rest/api/3/issuetype/10001",
+          "id": "10001",
+          "description": "A problem.",
+          "iconUrl": "https://example.atlassian.net/images/icons/issuetypes/bug.svg",
+          "name": "Bug",
+          "subtask": false,
+          "avatarId": 10303,
+          "hierarchyLevel": 0
+        },
+        "project": {
+          "self": "https://example.atlassian.net/rest/api/3/project/10000",
+          "id": "10000",
+          "key": "PAY",
+          "name": "Payments",
+          "projectTypeKey": "software",
+          "simplified": false,
+          "avatarUrls": {
+            "48x48": "https://example.atlassian.net/a/48.png",
+            "24x24": "https://example.atlassian.net/a/24.png",
+            "16x16": "https://example.atlassian.net/a/16.png",
+            "32x32": "https://example.atlassian.net/a/32.png"
+          }
+        },
+        "watches": {
+          "self": "https://example.atlassian.net/rest/api/3/issue/PAY-100/watchers",
+          "watchCount": 2,
+          "isWatching": false
+        },
+        "votes": {
+          "self": "https://example.atlassian.net/rest/api/3/issue/PAY-100/votes",
+          "votes": 0,
+          "hasVoted": false
+        }
+      }
+    },
+    {
+      "expand": "operations,versionedRepresentations,editmeta,changelog,renderedFields",
+      "id": "10001",
+      "self": "https://example.atlassian.net/rest/api/3/issue/10001",
+      "key": "PAY-101",
+      "fields": {
+        "summary": "Refund webhook duplicated",
+        "status": {
+          "self": "https://example.atlassian.net/rest/api/3/status/3",
+          "description": "",
+          "iconUrl": "https://example.atlassian.net/images/icons/statuses/inprogress.png",
+          "name": "To Do",
+          "id": "3",
+          "statusCategory": {
+            "self": "https://example.atlassian.net/rest/api/3/statuscategory/4",
+            "id": 4,
+            "key": "indeterminate",
+            "colorName": "yellow",
+            "name": "In Progress"
+          }
+        },
+        "priority": {
+          "self": "https://example.atlassian.net/rest/api/3/priority/2",
+          "iconUrl": "https://example.atlassian.net/images/icons/priorities/high.svg",
+          "name": "High",
+          "id": "2"
+        },
+        "assignee": {
+          "self": "https://example.atlassian.net/rest/api/3/user?accountId=5b10ac8d82e05b22cc7d41",
+          "accountId": "5b10ac8d82e05b22cc7d41",
+          "emailAddress": null,
+          "avatarUrls": {
+            "48x48": "https://avatar.example.com/1/48x48.png",
+            "24x24": "https://avatar.example.com/1/24x24.png",
+            "16x16": "https://avatar.example.com/1/16x16.png",
+            "32x32": "https://avatar.example.com/1/32x32.png"
+          },
+          "displayName": "Ana Ruiz",
+          "active": true,
+          "timeZone": "UTC",
+          "accountType": "atlassian"
+        },
+        "reporter": {
+          "self": "https://example.atlassian.net/rest/api/3/user?accountId=5b10ac8d82e05b22cc7d42",
+          "accountId": "5b10ac8d82e05b22cc7d42",
+          "emailAddress": null,
+          "avatarUrls": {
+            "48x48": "https://avatar.example.com/2/48x48.png",
+            "24x24": "https://avatar.example.com/2/24x24.png",
+            "16x16": "https://avatar.example.com/2/16x16.png",
+            "32x32": "https://avatar.example.com/2/32x32.png"
+          },
+          "displayName": "Ana Ruiz",
+          "active": true,
+          "timeZone": "UTC",
+          "accountType": "atlassian"
+        },
+        "labels": [
+          "payments",
+          "backend"
+        ],
+        "components": [],
+        "fixVersions": [],
+        "customfield_10010": null,
+        "customfield_10020": null,
+        "customfield_10021": null,
+        "customfield_10030": "",
+        "environment": null,
+        "duedate": null,
+        "created": "2026-11-02T10:00:00.000+0000",
+        "updated": "2026-11-02T12:30:00.000+0000",
+        "issuetype": {
+          "self": "https://example.atlassian.net/rest/api/3/issuetype/10001",
+          "id": "10001",
+          "description": "A problem.",
+          "iconUrl": "https://example.atlassian.net/images/icons/issuetypes/bug.svg",
+          "name": "Bug",
+          "subtask": false,
+          "avatarId": 10303,
+          "hierarchyLevel": 0
+        },
+        "project": {
+          "self": "https://example.atlassian.net/rest/api/3/project/10000",
+          "id": "10000",
+          "key": "PAY",
+          "name": "Payments",
+          "projectTypeKey": "software",
+          "simplified": false,
+          "avatarUrls": {
+            "48x48": "https://example.atlassian.net/a/48.png",
+            "24x24": "https://example.atlassian.net/a/24.png",
+            "16x16": "https://example.atlassian.net/a/16.png",
+            "32x32": "https://example.atlassian.net/a/32.png"
+          }
+        },
+        "watches": {
+          "self": "https://example.atlassian.net/rest/api/3/issue/PAY-101/watchers",
+          "watchCount": 2,
+          "isWatching": false
+        },
+        "votes": {
+          "self": "https://example.atlassian.net/rest/api/3/issue/PAY-101/votes",
+          "votes": 0,
+          "hasVoted": false
+        }
+      }
+    },
+    {
+      "expand": "operations,versionedRepresentations,editmeta,changelog,renderedFields",
+      "id": "10002",
+      "self": "https://example.atlassian.net/rest/api/3/issue/10002",
+      "key": "PAY-102",
+      "fields": {
+        "summary": "Timeout calling ledger service",
+        "status": {
+          "self": "https://example.atlassian.net/rest/api/3/status/3",
+          "description": "",
+          "iconUrl": "https://example.atlassian.net/images/icons/statuses/inprogress.png",
+          "name": "Done",
+          "id": "3",
+          "statusCategory": {
+            "self": "https://example.atlassian.net/rest/api/3/statuscategory/4",
+            "id": 4,
+            "key": "indeterminate",
+            "colorName": "yellow",
+            "name": "In Progress"
+          }
+        },
+        "priority": {
+          "self": "https://example.atlassian.net/rest/api/3/priority/2",
+          "iconUrl": "https://example.atlassian.net/images/icons/priorities/high.svg",
+          "name": "Low",
+          "id": "2"
+        },
+        "assignee": {
+          "self": "https://example.atlassian.net/rest/api/3/user?accountId=5b10ac8d82e05b22cc7d42",
+          "accountId": "5b10ac8d82e05b22cc7d42",
+          "emailAddress": null,
+          "avatarUrls": {
+            "48x48": "https://avatar.example.com/2/48x48.png",
+            "24x24": "https://avatar.example.com/2/24x24.png",
+            "16x16": "https://avatar.example.com/2/16x16.png",
+            "32x32": "https://avatar.example.com/2/32x32.png"
+          },
+          "displayName": "Chen Li",
+          "active": true,
+          "timeZone": "UTC",
+          "accountType": "atlassian"
+        },
+        "reporter": {
+          "self": "https://example.atlassian.net/rest/api/3/user?accountId=5b10ac8d82e05b22cc7d43",
+          "accountId": "5b10ac8d82e05b22cc7d43",
+          "emailAddress": null,
+          "avatarUrls": {
+            "48x48": "https://avatar.example.com/3/48x48.png",
+            "24x24": "https://avatar.example.com/3/24x24.png",
+            "16x16": "https://avatar.example.com/3/16x16.png",
+            "32x32": "https://avatar.example.com/3/32x32.png"
+          },
+          "displayName": "Ben Okafor",
+          "active": true,
+          "timeZone": "UTC",
+          "accountType": "atlassian"
+        },
+        "labels": [
+          "payments",
+          "backend"
+        ],
+        "components": [],
+        "fixVersions": [],
+        "customfield_10010": null,
+        "customfield_10020": null,
+        "customfield_10021": null,
+        "customfield_10030": "",
+        "environment": null,
+        "duedate": null,
+        "created": "2026-11-03T10:00:00.000+0000",
+        "updated": "2026-11-03T12:30:00.000+0000",
+        "issuetype": {
+          "self": "https://example.atlassian.net/rest/api/3/issuetype/10001",
+          "id": "10001",
+          "description": "A problem.",
+          "iconUrl": "https://example.atlassian.net/images/icons/issuetypes/bug.svg",
+          "name": "Bug",
+          "subtask": false,
+          "avatarId": 10303,
+          "hierarchyLevel": 0
+        },
+        "project": {
+          "self": "https://example.atlassian.net/rest/api/3/project/10000",
+          "id": "10000",
+          "key": "PAY",
+          "name": "Payments",
+          "projectTypeKey": "software",
+          "simplified": false,
+          "avatarUrls": {
+            "48x48": "https://example.atlassian.net/a/48.png",
+            "24x24": "https://example.atlassian.net/a/24.png",
+            "16x16": "https://example.atlassian.net/a/16.png",
+            "32x32": "https://example.atlassian.net/a/32.png"
+          }
+        },
+        "watches": {
+          "self": "https://example.atlassian.net/rest/api/3/issue/PAY-102/watchers",
+          "watchCount": 2,
+          "isWatching": false
+        },
+        "votes": {
+          "self": "https://example.atlassian.net/rest/api/3/issue/PAY-102/votes",
+          "votes": 0,
+          "hasVoted": false
+        }
+      }
+    },
+    {
+      "expand": "operations,versionedRepresentations,editmeta,changelog,renderedFields",
+      "id": "10003",
+      "self": "https://example.atlassian.net/rest/api/3/issue/10003",
+      "key": "PAY-103",
+      "fields": {
+        "summary": "Timeout calling ledger service",
+        "status": {
+          "self": "https://example.atlassian.net/rest/api/3/status/3",
+          "description": "",
+          "iconUrl": "https://example.atlassian.net/images/icons/statuses/inprogress.png",
+          "name": "In Progress",
+          "id": "3",
+          "statusCategory": {
+            "self": "https://example.atlassian.net/rest/api/3/statuscategory/4",
+            "id": 4,
+            "key": "indeterminate",
+            "colorName": "yellow",
+            "name": "In Progress"
+          }
+        },
+        "priority": {
+          "self": "https://example.atlassian.net/rest/api/3/priority/2",
+          "iconUrl": "https://example.atlassian.net/images/icons/priorities/high.svg",
+          "name": "Low",
+          "id": "2"
+        },
+        "assignee": {
+          "self": "https://example.atlassian.net/rest/api/3/user?accountId=5b10ac8d82e05b22cc7d43",
+          "accountId": "5b10ac8d82e05b22cc7d43",
+          "emailAddress": null,
+          "avatarUrls": {
+            "48x48": "https://avatar.example.com/3/48x48.png",
+            "24x24": "https://avatar.example.com/3/24x24.png",
+            "16x16": "https://avatar.example.com/3/16x16.png",
+            "32x32": "https://avatar.example.com/3/32x32.png"
+          },
+          "displayName": "Dana Weiss",
+          "active": true,
+          "timeZone": "UTC",
+          "accountType": "atlassian"
+        },
+        "reporter": {
+          "self": "https://example.atlassian.net/rest/api/3/user?accountId=5b10ac8d82e05b22cc7d40",
+          "accountId": "5b10ac8d82e05b22cc7d40",
+          "emailAddress": null,
+          "avatarUrls": {
+            "48x48": "https://avatar.example.com/0/48x48.png",
+            "24x24": "https://avatar.example.com/0/24x24.png",
+            "16x16": "https://avatar.example.com/0/16x16.png",
+            "32x32": "https://avatar.example.com/0/32x32.png"
+          },
+          "displayName": "Dana Weiss",
+          "active": true,
+          "timeZone": "UTC",
+          "accountType": "atlassian"
+        },
+        "labels": [],
+        "components": [],
+        "fixVersions": [],
+        "customfield_10010": null,
+        "customfield_10020": null,
+        "customfield_10021": null,
+        "customfield_10030": "",
+        "environment": null,
+        "duedate": null,
+        "created": "2026-11-04T10:00:00.000+0000",
+        "updated": "2026-11-04T12:30:00.000+0000",
+        "issuetype": {
+          "self": "https://example.atlassian.net/rest/api/3/issuetype/10001",
+          "id": "10001",
+          "description": "A problem.",
+          "iconUrl": "https://example.atlassian.net/images/icons/issuetypes/bug.svg",
+          "name": "Bug",
+          "subtask": false,
+          "avatarId": 10303,
+          "hierarchyLevel": 0
+        },
+        "project": {
+          "self": "https://example.atlassian.net/rest/api/3/project/10000",
+          "id": "10000",
+          "key": "PAY",
+          "name": "Payments",
+          "projectTypeKey": "software",
+          "simplified": false,
+          "avatarUrls": {
+            "48x48": "https://example.atlassian.net/a/48.png",
+            "24x24": "https://example.atlassian.net/a/24.png",
+            "16x16": "https://example.atlassian.net/a/16.png",
+            "32x32": "https://example.atlassian.net/a/32.png"
+          }
+        },
+        "watches": {
+          "self": "https://example.atlassian.net/rest/api/3/issue/PAY-103/watchers",
+          "watchCount": 2,
+          "isWatching": false
+        },
+        "votes": {
+          "self": "https://example.atlassian.net/rest/api/3/issue/PAY-103/votes",
+          "votes": 0,
+          "hasVoted": false
+        }
+      }
+    },
+    {
+      "expand": "operations,versionedRepresentations,editmeta,changelog,renderedFields",
+      "id": "10004",
+      "self": "https://example.atlassian.net/rest/api/3/issue/10004",
+      "key": "PAY-104",
+      "fields": {
+        "summary": "Timeout calling ledger service",
+        "status": {
+          "self": "https://example.atlassian.net/rest/api/3/status/3",
+          "description": "",
+          "iconUrl": "https://example.atlassian.net/images/icons/statuses/inprogress.png",
+          "name": "In Progress",
+          "id": "3",
+          "statusCategory": {
+            "self": "https://example.atlassian.net/rest/api/3/statuscategory/4",
+            "id": 4,
+            "key": "indeterminate",
+            "colorName": "yellow",
+            "name": "In Progress"
+          }
+        },
+        "priority": {
+          "self": "https://example.atlassian.net/rest/api/3/priority/2",
+          "iconUrl": "https://example.atlassian.net/images/icons/priorities/high.svg",
+          "name": "Low",
+          "id": "2"
+        },
+        "assignee": {
+          "self": "https://example.atlassian.net/rest/api/3/user?accountId=5b10ac8d82e05b22cc7d40",
+          "accountId": "5b10ac8d82e05b22cc7d40",
+          "emailAddress": null,
+          "avatarUrls": {
+            "48x48": "https://avatar.example.com/0/48x48.png",
+            "24x24": "https://avatar.example.com/0/24x24.png",
+            "16x16": "https://avatar.example.com/0/16x16.png",
+            "32x32": "https://avatar.example.com/0/32x32.png"
+          },
+          "displayName": "Ana Ruiz",
+          "active": true,
+          "timeZone": "UTC",
+          "accountType": "atlassian"
+        },
+        "reporter": {
+          "self": "https://example.atlassian.net/rest/api/3/user?accountId=5b10ac8d82e05b22cc7d41",
+          "accountId": "5b10ac8d82e05b22cc7d41",
+          "emailAddress": null,
+          "avatarUrls": {
+            "48x48": "https://avatar.example.com/1/48x48.png",
+            "24x24": "https://avatar.example.com/1/24x24.png",
+            "16x16": "https://avatar.example.com/1/16x16.png",
+            "32x32": "https://avatar.example.com/1/32x32.png"
+          },
+          "displayName": "Dana Weiss",
+          "active": true,
+          "timeZone": "UTC",
+          "accountType": "atlassian"
+        },
+        "labels": [
+          "payments",
+          "backend"
+        ],
+        "components": [],
+        "fixVersions": [],
+        "customfield_10010": null,
+        "customfield_10020": null,
+        "customfield_10021": null,
+        "customfield_10030": "",
+        "environment": null,
+        "duedate": null,
+        "created": "2026-11-05T10:00:00.000+0000",
+        "updated": "2026-11-05T12:30:00.000+0000",
+        "issuetype": {
+          "self": "https://example.atlassian.net/rest/api/3/issuetype/10001",
+          "id": "10001",
+          "description": "A problem.",
+          "iconUrl": "https://example.atlassian.net/images/icons/issuetypes/bug.svg",
+          "name": "Bug",
+          "subtask": false,
+          "avatarId": 10303,
+          "hierarchyLevel": 0
+        },
+        "project": {
+          "self": "https://example.atlassian.net/rest/api/3/project/10000",
+          "id": "10000",
+          "key": "PAY",
+          "name": "Payments",
+          "projectTypeKey": "software",
+          "simplified": false,
+          "avatarUrls": {
+            "48x48": "https://example.atlassian.net/a/48.png",
+            "24x24": "https://example.atlassian.net/a/24.png",
+            "16x16": "https://example.atlassian.net/a/16.png",
+            "32x32": "https://example.atlassian.net/a/32.png"
+          }
+        },
+        "watches": {
+          "self": "https://example.atlassian.net/rest/api/3/issue/PAY-104/watchers",
+          "watchCount": 2,
+          "isWatching": false
+        },
+        "votes": {
+          "self": "https://example.atlassian.net/rest/api/3/issue/PAY-104/votes",
+          "votes": 0,
+          "hasVoted": false
+        }
+      }
+    },
+    {
+      "expand": "operations,versionedRepresentations,editmeta,changelog,renderedFields",
+      "id": "10005",
+      "self": "https://example.atlassian.net/rest/api/3/issue/10005",
+      "key": "PAY-105",
+      "fields": {
+        "summary": "Card BIN lookup slow",
+        "status": {
+          "self": "https://example.atlassian.net/rest/api/3/status/3",
+          "description": "",
+          "iconUrl": "https://example.atlassian.net/images/icons/statuses/inprogress.png",
+          "name": "Done",
+          "id": "3",
+          "statusCategory": {
+            "self": "https://example.atlassian.net/rest/api/3/statuscategory/4",
+            "id": 4,
+            "key": "indeterminate",
+            "colorName": "yellow",
+            "name": "In Progress"
+          }
+        },
+        "priority": {
+          "self": "https://example.atlassian.net/rest/api/3/priority/2",
+          "iconUrl": "https://example.atlassian.net/images/icons/priorities/high.svg",
+          "name": "High",
+          "id": "2"
+        },
+        "assignee": {
+          "self": "https://example.atlassian.net/rest/api/3/user?accountId=5b10ac8d82e05b22cc7d41",
+          "accountId": "5b10ac8d82e05b22cc7d41",
+          "emailAddress": null,
+          "avatarUrls": {
+            "48x48": "https://avatar.example.com/1/48x48.png",
+            "24x24": "https://avatar.example.com/1/24x24.png",
+            "16x16": "https://avatar.example.com/1/16x16.png",
+            "32x32": "https://avatar.example.com/1/32x32.png"
+          },
+          "displayName": "Ben Okafor",
+          "active": true,
+          "timeZone": "UTC",
+          "accountType": "atlassian"
+        },
+        "reporter": {
+          "self": "https://example.atlassian.net/rest/api/3/user?accountId=5b10ac8d82e05b22cc7d42",
+          "accountId": "5b10ac8d82e05b22cc7d42",
+          "emailAddress": null,
+          "avatarUrls": {
+            "48x48": "https://avatar.example.com/2/48x48.png",
+            "24x24": "https://avatar.example.com/2/24x24.png",
+            "16x16": "https://avatar.example.com/2/16x16.png",
+            "32x32": "https://avatar.example.com/2/32x32.png"
+          },
+          "displayName": "Chen Li",
+          "active": true,
+          "timeZone": "UTC",
+          "accountType": "atlassian"
+        },
+        "labels": [
+          "payments",
+          "backend"
+        ],
+        "components": [],
+        "fixVersions": [],
+        "customfield_10010": null,
+        "customfield_10020": null,
+        "customfield_10021": null,
+        "customfield_10030": "",
+        "environment": null,
+        "duedate": null,
+        "created": "2026-11-06T10:00:00.000+0000",
+        "updated": "2026-11-06T12:30:00.000+0000",
+        "issuetype": {
+          "self": "https://example.atlassian.net/rest/api/3/issuetype/10001",
+          "id": "10001",
+          "description": "A problem.",
+          "iconUrl": "https://example.atlassian.net/images/icons/issuetypes/bug.svg",
+          "name": "Bug",
+          "subtask": false,
+          "avatarId": 10303,
+          "hierarchyLevel": 0
+        },
+        "project": {
+          "self": "https://example.atlassian.net/rest/api/3/project/10000",
+          "id": "10000",
+          "key": "PAY",
+          "name": "Payments",
+          "projectTypeKey": "software",
+          "simplified": false,
+          "avatarUrls": {
+            "48x48": "https://example.atlassian.net/a/48.png",
+            "24x24": "https://example.atlassian.net/a/24.png",
+            "16x16": "https://example.atlassian.net/a/16.png",
+            "32x32": "https://example.atlassian.net/a/32.png"
+          }
+        },
+        "watches": {
+          "self": "https://example.atlassian.net/rest/api/3/issue/PAY-105/watchers",
+          "watchCount": 2,
+          "isWatching": false
+        },
+        "votes": {
+          "self": "https://example.atlassian.net/rest/api/3/issue/PAY-105/votes",
+          "votes": 0,
+          "hasVoted": false
+        }
+      }
+    },
+    {
+      "expand": "operations,versionedRepresentations,editmeta,changelog,renderedFields",
+      "id": "10006",
+      "self": "https://example.atlassian.net/rest/api/3/issue/10006",
+      "key": "PAY-106",
+      "fields": {
+        "summary": "Checkout fails on retry",
+        "status": {
+          "self": "https://example.atlassian.net/rest/api/3/status/3",
+          "description": "",
+          "iconUrl": "https://example.atlassian.net/images/icons/statuses/inprogress.png",
+          "name": "In Progress",
+          "id": "3",
+          "statusCategory": {
+            "self": "https://example.atlassian.net/rest/api/3/statuscategory/4",
+            "id": 4,
+            "key": "indeterminate",
+            "colorName": "yellow",
+            "name": "In Progress"
+          }
+        },
+        "priority": {
+          "self": "https://example.atlassian.net/rest/api/3/priority/2",
+          "iconUrl": "https://example.atlassian.net/images/icons/priorities/high.svg",
+          "name": "Medium",
+          "id": "2"
+        },
+        "assignee": {
+          "self": "https://example.atlassian.net/rest/api/3/user?accountId=5b10ac8d82e05b22cc7d42",
+          "accountId": "5b10ac8d82e05b22cc7d42",
+          "emailAddress": null,
+          "avatarUrls": {
+            "48x48": "https://avatar.example.com/2/48x48.png",
+            "24x24": "https://avatar.example.com/2/24x24.png",
+            "16x16": "https://avatar.example.com/2/16x16.png",
+            "32x32": "https://avatar.example.com/2/32x32.png"
+          },
+          "displayName": "Dana Weiss",
+          "active": true,
+          "timeZone": "UTC",
+          "accountType": "atlassian"
+        },
+        "reporter": {
+          "self": "https://example.atlassian.net/rest/api/3/user?accountId=5b10ac8d82e05b22cc7d43",
+          "accountId": "5b10ac8d82e05b22cc7d43",
+          "emailAddress": null,
+          "avatarUrls": {
+            "48x48": "https://avatar.example.com/3/48x48.png",
+            "24x24": "https://avatar.example.com/3/24x24.png",
+            "16x16": "https://avatar.example.com/3/16x16.png",
+            "32x32": "https://avatar.example.com/3/32x32.png"
+          },
+          "displayName": "Ben Okafor",
+          "active": true,
+          "timeZone": "UTC",
+          "accountType": "atlassian"
+        },
+        "labels": [],
+        "components": [],
+        "fixVersions": [],
+        "customfield_10010": null,
+        "customfield_10020": null,
+        "customfield_10021": null,
+        "customfield_10030": "",
+        "environment": null,
+        "duedate": null,
+        "created": "2026-11-07T10:00:00.000+0000",
+        "updated": "2026-11-07T12:30:00.000+0000",
+        "issuetype": {
+          "self": "https://example.atlassian.net/rest/api/3/issuetype/10001",
+          "id": "10001",
+          "description": "A problem.",
+          "iconUrl": "https://example.atlassian.net/images/icons/issuetypes/bug.svg",
+          "name": "Bug",
+          "subtask": false,
+          "avatarId": 10303,
+          "hierarchyLevel": 0
+        },
+        "project": {
+          "self": "https://example.atlassian.net/rest/api/3/project/10000",
+          "id": "10000",
+          "key": "PAY",
+          "name": "Payments",
+          "projectTypeKey": "software",
+          "simplified": false,
+          "avatarUrls": {
+            "48x48": "https://example.atlassian.net/a/48.png",
+            "24x24": "https://example.atlassian.net/a/24.png",
+            "16x16": "https://example.atlassian.net/a/16.png",
+            "32x32": "https://example.atlassian.net/a/32.png"
+          }
+        },
+        "watches": {
+          "self": "https://example.atlassian.net/rest/api/3/issue/PAY-106/watchers",
+          "watchCount": 2,
+          "isWatching": false
+        },
+        "votes": {
+          "self": "https://example.atlassian.net/rest/api/3/issue/PAY-106/votes",
+          "votes": 0,
+          "hasVoted": false
+        }
+      }
+    },
+    {
+      "expand": "operations,versionedRepresentations,editmeta,changelog,renderedFields",
+      "id": "10007",
+      "self": "https://example.atlassian.net/rest/api/3/issue/10007",
+      "key": "PAY-107",
+      "fields": {
+        "summary": "Refund webhook duplicated",
+        "status": {
+          "self": "https://example.atlassian.net/rest/api/3/status/3",
+          "description": "",
+          "iconUrl": "https://example.atlassian.net/images/icons/statuses/inprogress.png",
+          "name": "In Progress",
+          "id": "3",
+          "statusCategory": {
+            "self": "https://example.atlassian.net/rest/api/3/statuscategory/4",
+            "id": 4,
+            "key": "indeterminate",
+            "colorName": "yellow",
+            "name": "In Progress"
+          }
+        },
+        "priority": {
+          "self": "https://example.atlassian.net/rest/api/3/priority/2",
+          "iconUrl": "https://example.atlassian.net/images/icons/priorities/high.svg",
+          "name": "Medium",
+          "id": "2"
+        },
+        "assignee": {
+          "self": "https://example.atlassian.net/rest/api/3/user?accountId=5b10ac8d82e05b22cc7d43",
+          "accountId": "5b10ac8d82e05b22cc7d43",
+          "emailAddress": null,
+          "avatarUrls": {
+            "48x48": "https://avatar.example.com/3/48x48.png",
+            "24x24": "https://avatar.example.com/3/24x24.png",
+            "16x16": "https://avatar.example.com/3/16x16.png",
+            "32x32": "https://avatar.example.com/3/32x32.png"
+          },
+          "displayName": "Chen Li",
+          "active": true,
+          "timeZone": "UTC",
+          "accountType": "atlassian"
+        },
+        "reporter": {
+          "self": "https://example.atlassian.net/rest/api/3/user?accountId=5b10ac8d82e05b22cc7d40",
+          "accountId": "5b10ac8d82e05b22cc7d40",
+          "emailAddress": null,
+          "avatarUrls": {
+            "48x48": "https://avatar.example.com/0/48x48.png",
+            "24x24": "https://avatar.example.com/0/24x24.png",
+            "16x16": "https://avatar.example.com/0/16x16.png",
+            "32x32": "https://avatar.example.com/0/32x32.png"
+          },
+          "displayName": "Chen Li",
+          "active": true,
+          "timeZone": "UTC",
+          "accountType": "atlassian"
+        },
+        "labels": [
+          "payments",
+          "backend"
+        ],
+        "components": [],
+        "fixVersions": [],
+        "customfield_10010": null,
+        "customfield_10020": null,
+        "customfield_10021": null,
+        "customfield_10030": "",
+        "environment": null,
+        "duedate": null,
+        "created": "2026-11-08T10:00:00.000+0000",
+        "updated": "2026-11-08T12:30:00.000+0000",
+        "issuetype": {
+          "self": "https://example.atlassian.net/rest/api/3/issuetype/10001",
+          "id": "10001",
+          "description": "A problem.",
+          "iconUrl": "https://example.atlassian.net/images/icons/issuetypes/bug.svg",
+          "name": "Bug",
+          "subtask": false,
+          "avatarId": 10303,
+          "hierarchyLevel": 0
+        },
+        "project": {
+          "self": "https://example.atlassian.net/rest/api/3/project/10000",
+          "id": "10000",
+          "key": "PAY",
+          "name": "Payments",
+          "projectTypeKey": "software",
+          "simplified": false,
+          "avatarUrls": {
+            "48x48": "https://example.atlassian.net/a/48.png",
+            "24x24": "https://example.atlassian.net/a/24.png",
+            "16x16": "https://example.atlassian.net/a/16.png",
+            "32x32": "https://example.atlassian.net/a/32.png"
+          }
+        },
+        "watches": {
+          "self": "https://example.atlassian.net/rest/api/3/issue/PAY-107/watchers",
+          "watchCount": 2,
+          "isWatching": false
+        },
+        "votes": {
+          "self": "https://example.atlassian.net/rest/api/3/issue/PAY-107/votes",
+          "votes": 0,
+          "hasVoted": false
+        }
+      }
+    },
+    {
+      "expand": "operations,versionedRepresentations,editmeta,changelog,renderedFields",
+      "id": "10008",
+      "self": "https://example.atlassian.net/rest/api/3/issue/10008",
+      "key": "PAY-108",
+      "fields": {
+        "summary": "Refund webhook duplicated",
+        "status": {
+          "self": "https://example.atlassian.net/rest/api/3/status/3",
+          "description": "",
+          "iconUrl": "https://example.atlassian.net/images/icons/statuses/inprogress.png",
+          "name": "Done",
+          "id": "3",
+          "statusCategory": {
+            "self": "https://example.atlassian.net/rest/api/3/statuscategory/4",
+            "id": 4,
+            "key": "indeterminate",
+            "colorName": "yellow",
+            "name": "In Progress"
+          }
+        },
+        "priority": {
+          "self": "https://example.atlassian.net/rest/api/3/priority/2",
+          "iconUrl": "https://example.atlassian.net/images/icons/priorities/high.svg",
+          "name": "Low",
+          "id": "2"
+        },
+        "assignee": {
+          "self": "https://example.atlassian.net/rest/api/3/user?accountId=5b10ac8d82e05b22cc7d40",
+          "accountId": "5b10ac8d82e05b22cc7d40",
+          "emailAddress": null,
+          "avatarUrls": {
+            "48x48": "https://avatar.example.com/0/48x48.png",
+            "24x24": "https://avatar.example.com/0/24x24.png",
+            "16x16": "https://avatar.example.com/0/16x16.png",
+            "32x32": "https://avatar.example.com/0/32x32.png"
+          },
+          "displayName": "Ana Ruiz",
+          "active": true,
+          "timeZone": "UTC",
+          "accountType": "atlassian"
+        },
+        "reporter": {
+          "self": "https://example.atlassian.net/rest/api/3/user?accountId=5b10ac8d82e05b22cc7d41",
+          "accountId": "5b10ac8d82e05b22cc7d41",
+          "emailAddress": null,
+          "avatarUrls": {
+            "48x48": "https://avatar.example.com/1/48x48.png",
+            "24x24": "https://avatar.example.com/1/24x24.png",
+            "16x16": "https://avatar.example.com/1/16x16.png",
+            "32x32": "https://avatar.example.com/1/32x32.png"
+          },
+          "displayName": "Dana Weiss",
+          "active": true,
+          "timeZone": "UTC",
+          "accountType": "atlassian"
+        },
+        "labels": [
+          "payments",
+          "backend"
+        ],
+        "components": [],
+        "fixVersions": [],
+        "customfield_10010": null,
+        "customfield_10020": null,
+        "customfield_10021": null,
+        "customfield_10030": "",
+        "environment": null,
+        "duedate": null,
+        "created": "2026-11-09T10:00:00.000+0000",
+        "updated": "2026-11-09T12:30:00.000+0000",
+        "issuetype": {
+          "self": "https://example.atlassian.net/rest/api/3/issuetype/10001",
+          "id": "10001",
+          "description": "A problem.",
+          "iconUrl": "https://example.atlassian.net/images/icons/issuetypes/bug.svg",
+          "name": "Bug",
+          "subtask": false,
+          "avatarId": 10303,
+          "hierarchyLevel": 0
+        },
+        "project": {
+          "self": "https://example.atlassian.net/rest/api/3/project/10000",
+          "id": "10000",
+          "key": "PAY",
+          "name": "Payments",
+          "projectTypeKey": "software",
+          "simplified": false,
+          "avatarUrls": {
+            "48x48": "https://example.atlassian.net/a/48.png",
+            "24x24": "https://example.atlassian.net/a/24.png",
+            "16x16": "https://example.atlassian.net/a/16.png",
+            "32x32": "https://example.atlassian.net/a/32.png"
+          }
+        },
+        "watches": {
+          "self": "https://example.atlassian.net/rest/api/3/issue/PAY-108/watchers",
+          "watchCount": 2,
+          "isWatching": false
+        },
+        "votes": {
+          "self": "https://example.atlassian.net/rest/api/3/issue/PAY-108/votes",
+          "votes": 0,
+          "hasVoted": false
+        }
+      }
+    },
+    {
+      "expand": "operations,versionedRepresentations,editmeta,changelog,renderedFields",
+      "id": "10009",
+      "self": "https://example.atlassian.net/rest/api/3/issue/10009",
+      "key": "PAY-109",
+      "fields": {
+        "summary": "Timeout calling ledger service",
+        "status": {
+          "self": "https://example.atlassian.net/rest/api/3/status/3",
+          "description": "",
+          "iconUrl": "https://example.atlassian.net/images/icons/statuses/inprogress.png",
+          "name": "Done",
+          "id": "3",
+          "statusCategory": {
+            "self": "https://example.atlassian.net/rest/api/3/statuscategory/4",
+            "id": 4,
+            "key": "indeterminate",
+            "colorName": "yellow",
+            "name": "In Progress"
+          }
+        },
+        "priority": {
+          "self": "https://example.atlassian.net/rest/api/3/priority/2",
+          "iconUrl": "https://example.atlassian.net/images/icons/priorities/high.svg",
+          "name": "High",
+          "id": "2"
+        },
+        "assignee": {
+          "self": "https://example.atlassian.net/rest/api/3/user?accountId=5b10ac8d82e05b22cc7d41",
+          "accountId": "5b10ac8d82e05b22cc7d41",
+          "emailAddress": null,
+          "avatarUrls": {
+            "48x48": "https://avatar.example.com/1/48x48.png",
+            "24x24": "https://avatar.example.com/1/24x24.png",
+            "16x16": "https://avatar.example.com/1/16x16.png",
+            "32x32": "https://avatar.example.com/1/32x32.png"
+          },
+          "displayName": "Dana Weiss",
+          "active": true,
+          "timeZone": "UTC",
+          "accountType": "atlassian"
+        },
+        "reporter": {
+          "self": "https://example.atlassian.net/rest/api/3/user?accountId=5b10ac8d82e05b22cc7d42",
+          "accountId": "5b10ac8d82e05b22cc7d42",
+          "emailAddress": null,
+          "avatarUrls": {
+            "48x48": "https://avatar.example.com/2/48x48.png",
+            "24x24": "https://avatar.example.com/2/24x24.png",
+            "16x16": "https://avatar.example.com/2/16x16.png",
+            "32x32": "https://avatar.example.com/2/32x32.png"
+          },
+          "displayName": "Ben Okafor",
+          "active": true,
+          "timeZone": "UTC",
+          "accountType": "atlassian"
+        },
+        "labels": [],
+        "components": [],
+        "fixVersions": [],
+        "customfield_10010": null,
+        "customfield_10020": null,
+        "customfield_10021": null,
+        "customfield_10030": "",
+        "environment": null,
+        "duedate": null,
+        "created": "2026-11-10T10:00:00.000+0000",
+        "updated": "2026-11-10T12:30:00.000+0000",
+        "issuetype": {
+          "self": "https://example.atlassian.net/rest/api/3/issuetype/10001",
+          "id": "10001",
+          "description": "A problem.",
+          "iconUrl": "https://example.atlassian.net/images/icons/issuetypes/bug.svg",
+          "name": "Bug",
+          "subtask": false,
+          "avatarId": 10303,
+          "hierarchyLevel": 0
+        },
+        "project": {
+          "self": "https://example.atlassian.net/rest/api/3/project/10000",
+          "id": "10000",
+          "key": "PAY",
+          "name": "Payments",
+          "projectTypeKey": "software",
+          "simplified": false,
+          "avatarUrls": {
+            "48x48": "https://example.atlassian.net/a/48.png",
+            "24x24": "https://example.atlassian.net/a/24.png",
+            "16x16": "https://example.atlassian.net/a/16.png",
+            "32x32": "https://example.atlassian.net/a/32.png"
+          }
+        },
+        "watches": {
+          "self": "https://example.atlassian.net/rest/api/3/issue/PAY-109/watchers",
+          "watchCount": 2,
+          "isWatching": false
+        },
+        "votes": {
+          "self": "https://example.atlassian.net/rest/api/3/issue/PAY-109/votes",
+          "votes": 0,
+          "hasVoted": false
+        }
+      }
+    },
+    {
+      "expand": "operations,versionedRepresentations,editmeta,changelog,renderedFields",
+      "id": "10010",
+      "self": "https://example.atlassian.net/rest/api/3/issue/10010",
+      "key": "PAY-110",
+      "fields": {
+        "summary": "Checkout fails on retry",
+        "status": {
+          "self": "https://example.atlassian.net/rest/api/3/status/3",
+          "description": "",
+          "iconUrl": "https://example.atlassian.net/images/icons/statuses/inprogress.png",
+          "name": "To Do",
+          "id": "3",
+          "statusCategory": {
+            "self": "https://example.atlassian.net/rest/api/3/statuscategory/4",
+            "id": 4,
+            "key": "indeterminate",
+            "colorName": "yellow",
+            "name": "In Progress"
+          }
+        },
+        "priority": {
+          "self": "https://example.atlassian.net/rest/api/3/priority/2",
+          "iconUrl": "https://example.atlassian.net/images/icons/priorities/high.svg",
+          "name": "High",
+          "id": "2"
+        },
+        "assignee": {
+          "self": "https://example.atlassian.net/rest/api/3/user?accountId=5b10ac8d82e05b22cc7d42",
+          "accountId": "5b10ac8d82e05b22cc7d42",
+          "emailAddress": null,
+          "avatarUrls": {
+            "48x48": "https://avatar.example.com/2/48x48.png",
+            "24x24": "https://avatar.example.com/2/24x24.png",
+            "16x16": "https://avatar.example.com/2/16x16.png",
+            "32x32": "https://avatar.example.com/2/32x32.png"
+          },
+          "displayName": "Ana Ruiz",
+          "active": true,
+          "timeZone": "UTC",
+          "accountType": "atlassian"
+        },
+        "reporter": {
+          "self": "https://example.atlassian.net/rest/api/3/user?accountId=5b10ac8d82e05b22cc7d43",
+          "accountId": "5b10ac8d82e05b22cc7d43",
+          "emailAddress": null,
+          "avatarUrls": {
+            "48x48": "https://avatar.example.com/3/48x48.png",
+            "24x24": "https://avatar.example.com/3/24x24.png",
+            "16x16": "https://avatar.example.com/3/16x16.png",
+            "32x32": "https://avatar.example.com/3/32x32.png"
+          },
+          "displayName": "Dana Weiss",
+          "active": true,
+          "timeZone": "UTC",
+          "accountType": "atlassian"
+        },
+        "labels": [
+          "payments",
+          "backend"
+        ],
+        "components": [],
+        "fixVersions": [],
+        "customfield_10010": null,
+        "customfield_10020": null,
+        "customfield_10021": null,
+        "customfield_10030": "",
+        "environment": null,
+        "duedate": null,
+        "created": "2026-11-11T10:00:00.000+0000",
+        "updated": "2026-11-11T12:30:00.000+0000",
+        "issuetype": {
+          "self": "https://example.atlassian.net/rest/api/3/issuetype/10001",
+          "id": "10001",
+          "description": "A problem.",
+          "iconUrl": "https://example.atlassian.net/images/icons/issuetypes/bug.svg",
+          "name": "Bug",
+          "subtask": false,
+          "avatarId": 10303,
+          "hierarchyLevel": 0
+        },
+        "project": {
+          "self": "https://example.atlassian.net/rest/api/3/project/10000",
+          "id": "10000",
+          "key": "PAY",
+          "name": "Payments",
+          "projectTypeKey": "software",
+          "simplified": false,
+          "avatarUrls": {
+            "48x48": "https://example.atlassian.net/a/48.png",
+            "24x24": "https://example.atlassian.net/a/24.png",
+            "16x16": "https://example.atlassian.net/a/16.png",
+            "32x32": "https://example.atlassian.net/a/32.png"
+          }
+        },
+        "watches": {
+          "self": "https://example.atlassian.net/rest/api/3/issue/PAY-110/watchers",
+          "watchCount": 2,
+          "isWatching": false
+        },
+        "votes": {
+          "self": "https://example.atlassian.net/rest/api/3/issue/PAY-110/votes",
+          "votes": 0,
+          "hasVoted": false
+        }
+      }
+    },
+    {
+      "expand": "operations,versionedRepresentations,editmeta,changelog,renderedFields",
+      "id": "10011",
+      "self": "https://example.atlassian.net/rest/api/3/issue/10011",
+      "key": "PAY-111",
+      "fields": {
+        "summary": "Checkout fails on retry",
+        "status": {
+          "self": "https://example.atlassian.net/rest/api/3/status/3",
+          "description": "",
+          "iconUrl": "https://example.atlassian.net/images/icons/statuses/inprogress.png",
+          "name": "In Progress",
+          "id": "3",
+          "statusCategory": {
+            "self": "https://example.atlassian.net/rest/api/3/statuscategory/4",
+            "id": 4,
+            "key": "indeterminate",
+            "colorName": "yellow",
+            "name": "In Progress"
+          }
+        },
+        "priority": {
+          "self": "https://example.atlassian.net/rest/api/3/priority/2",
+          "iconUrl": "https://example.atlassian.net/images/icons/priorities/high.svg",
+          "name": "Medium",
+          "id": "2"
+        },
+        "assignee": {
+          "self": "https://example.atlassian.net/rest/api/3/user?accountId=5b10ac8d82e05b22cc7d43",
+          "accountId": "5b10ac8d82e05b22cc7d43",
+          "emailAddress": null,
+          "avatarUrls": {
+            "48x48": "https://avatar.example.com/3/48x48.png",
+            "24x24": "https://avatar.example.com/3/24x24.png",
+            "16x16": "https://avatar.example.com/3/16x16.png",
+            "32x32": "https://avatar.example.com/3/32x32.png"
+          },
+          "displayName": "Chen Li",
+          "active": true,
+          "timeZone": "UTC",
+          "accountType": "atlassian"
+        },
+        "reporter": {
+          "self": "https://example.atlassian.net/rest/api/3/user?accountId=5b10ac8d82e05b22cc7d40",
+          "accountId": "5b10ac8d82e05b22cc7d40",
+          "emailAddress": null,
+          "avatarUrls": {
+            "48x48": "https://avatar.example.com/0/48x48.png",
+            "24x24": "https://avatar.example.com/0/24x24.png",
+            "16x16": "https://avatar.example.com/0/16x16.png",
+            "32x32": "https://avatar.example.com/0/32x32.png"
+          },
+          "displayName": "Chen Li",
+          "active": true,
+          "timeZone": "UTC",
+          "accountType": "atlassian"
+        },
+        "labels": [
+          "payments",
+          "backend"
+        ],
+        "components": [],
+        "fixVersions": [],
+        "customfield_10010": null,
+        "customfield_10020": null,
+        "customfield_10021": null,
+        "customfield_10030": "",
+        "environment": null,
+        "duedate": null,
+        "created": "2026-11-12T10:00:00.000+0000",
+        "updated": "2026-11-12T12:30:00.000+0000",
+        "issuetype": {
+          "self": "https://example.atlassian.net/rest/api/3/issuetype/10001",
+          "id": "10001",
+          "description": "A problem.",
+          "iconUrl": "https://example.atlassian.net/images/icons/issuetypes/bug.svg",
+          "name": "Bug",
+          "subtask": false,
+          "avatarId": 10303,
+          "hierarchyLevel": 0
+        },
+        "project": {
+          "self": "https://example.atlassian.net/rest/api/3/project/10000",
+          "id": "10000",
+          "key": "PAY",
+          "name": "Payments",
+          "projectTypeKey": "software",
+          "simplified": false,
+          "avatarUrls": {
+            "48x48": "https://example.atlassian.net/a/48.png",
+            "24x24": "https://example.atlassian.net/a/24.png",
+            "16x16": "https://example.atlassian.net/a/16.png",
+            "32x32": "https://example.atlassian.net/a/32.png"
+          }
+        },
+        "watches": {
+          "self": "https://example.atlassian.net/rest/api/3/issue/PAY-111/watchers",
+          "watchCount": 2,
+          "isWatching": false
+        },
+        "votes": {
+          "self": "https://example.atlassian.net/rest/api/3/issue/PAY-111/votes",
+          "votes": 0,
+          "hasVoted": false
+        }
+      }
+    },
+    {
+      "expand": "operations,versionedRepresentations,editmeta,changelog,renderedFields",
+      "id": "10012",
+      "self": "https://example.atlassian.net/rest/api/3/issue/10012",
+      "key": "PAY-112",
+      "fields": {
+        "summary": "Card BIN lookup slow",
+        "status": {
+          "self": "https://example.atlassian.net/rest/api/3/status/3",
+          "description": "",
+          "iconUrl": "https://example.atlassian.net/images/icons/statuses/inprogress.png",
+          "name": "To Do",
+          "id": "3",
+          "statusCategory": {
+            "self": "https://example.atlassian.net/rest/api/3/statuscategory/4",
+            "id": 4,
+            "key": "indeterminate",
+            "colorName": "yellow",
+            "name": "In Progress"
+          }
+        },
+        "priority": {
+          "self": "https://example.atlassian.net/rest/api/3/priority/2",
+          "iconUrl": "https://example.atlassian.net/images/icons/priorities/high.svg",
+          "name": "Medium",
+          "id": "2"
+        },
+        "assignee": {
+          "self": "https://example.atlassian.net/rest/api/3/user?accountId=5b10ac8d82e05b22cc7d40",
+          "accountId": "5b10ac8d82e05b22cc7d40",
+          "emailAddress": null,
+          "avatarUrls": {
+            "48x48": "https://avatar.example.com/0/48x48.png",
+            "24x24": "https://avatar.example.com/0/24x24.png",
+            "16x16": "https://avatar.example.com/0/16x16.png",
+            "32x32": "https://avatar.example.com/0/32x32.png"
+          },
+          "displayName": "Ana Ruiz",
+          "active": true,
+          "timeZone": "UTC",
+          "accountType": "atlassian"
+        },
+        "reporter": {
+          "self": "https://example.atlassian.net/rest/api/3/user?accountId=5b10ac8d82e05b22cc7d41",
+          "accountId": "5b10ac8d82e05b22cc7d41",
+          "emailAddress": null,
+          "avatarUrls": {
+            "48x48": "https://avatar.example.com/1/48x48.png",
+            "24x24": "https://avatar.example.com/1/24x24.png",
+            "16x16": "https://avatar.example.com/1/16x16.png",
+            "32x32": "https://avatar.example.com/1/32x32.png"
+          },
+          "displayName": "Ben Okafor",
+          "active": true,
+          "timeZone": "UTC",
+          "accountType": "atlassian"
+        },
+        "labels": [],
+        "components": [],
+        "fixVersions": [],
+        "customfield_10010": null,
+        "customfield_10020": null,
+        "customfield_10021": null,
+        "customfield_10030": "",
+        "environment": null,
+        "duedate": null,
+        "created": "2026-11-13T10:00:00.000+0000",
+        "updated": "2026-11-13T12:30:00.000+0000",
+        "issuetype": {
+          "self": "https://example.atlassian.net/rest/api/3/issuetype/10001",
+          "id": "10001",
+          "description": "A problem.",
+          "iconUrl": "https://example.atlassian.net/images/icons/issuetypes/bug.svg",
+          "name": "Bug",
+          "subtask": false,
+          "avatarId": 10303,
+          "hierarchyLevel": 0
+        },
+        "project": {
+          "self": "https://example.atlassian.net/rest/api/3/project/10000",
+          "id": "10000",
+          "key": "PAY",
+          "name": "Payments",
+          "projectTypeKey": "software",
+          "simplified": false,
+          "avatarUrls": {
+            "48x48": "https://example.atlassian.net/a/48.png",
+            "24x24": "https://example.atlassian.net/a/24.png",
+            "16x16": "https://example.atlassian.net/a/16.png",
+            "32x32": "https://example.atlassian.net/a/32.png"
+          }
+        },
+        "watches": {
+          "self": "https://example.atlassian.net/rest/api/3/issue/PAY-112/watchers",
+          "watchCount": 2,
+          "isWatching": false
+        },
+        "votes": {
+          "self": "https://example.atlassian.net/rest/api/3/issue/PAY-112/votes",
+          "votes": 0,
+          "hasVoted": false
+        }
+      }
+    },
+    {
+      "expand": "operations,versionedRepresentations,editmeta,changelog,renderedFields",
+      "id": "10013",
+      "self": "https://example.atlassian.net/rest/api/3/issue/10013",
+      "key": "PAY-113",
+      "fields": {
+        "summary": "Checkout fails on retry",
+        "status": {
+          "self": "https://example.atlassian.net/rest/api/3/status/3",
+          "description": "",
+          "iconUrl": "https://example.atlassian.net/images/icons/statuses/inprogress.png",
+          "name": "Done",
+          "id": "3",
+          "statusCategory": {
+            "self": "https://example.atlassian.net/rest/api/3/statuscategory/4",
+            "id": 4,
+            "key": "indeterminate",
+            "colorName": "yellow",
+            "name": "In Progress"
+          }
+        },
+        "priority": {
+          "self": "https://example.atlassian.net/rest/api/3/priority/2",
+          "iconUrl": "https://example.atlassian.net/images/icons/priorities/high.svg",
+          "name": "Low",
+          "id": "2"
+        },
+        "assignee": {
+          "self": "https://example.atlassian.net/rest/api/3/user?accountId=5b10ac8d82e05b22cc7d41",
+          "accountId": "5b10ac8d82e05b22cc7d41",
+          "emailAddress": null,
+          "avatarUrls": {
+            "48x48": "https://avatar.example.com/1/48x48.png",
+            "24x24": "https://avatar.example.com/1/24x24.png",
+            "16x16": "https://avatar.example.com/1/16x16.png",
+            "32x32": "https://avatar.example.com/1/32x32.png"
+          },
+          "displayName": "Ana Ruiz",
+          "active": true,
+          "timeZone": "UTC",
+          "accountType": "atlassian"
+        },
+        "reporter": {
+          "self": "https://example.atlassian.net/rest/api/3/user?accountId=5b10ac8d82e05b22cc7d42",
+          "accountId": "5b10ac8d82e05b22cc7d42",
+          "emailAddress": null,
+          "avatarUrls": {
+            "48x48": "https://avatar.example.com/2/48x48.png",
+            "24x24": "https://avatar.example.com/2/24x24.png",
+            "16x16": "https://avatar.example.com/2/16x16.png",
+            "32x32": "https://avatar.example.com/2/32x32.png"
+          },
+          "displayName": "Dana Weiss",
+          "active": true,
+          "timeZone": "UTC",
+          "accountType": "atlassian"
+        },
+        "labels": [
+          "payments",
+          "backend"
+        ],
+        "components": [],
+        "fixVersions": [],
+        "customfield_10010": null,
+        "customfield_10020": null,
+        "customfield_10021": null,
+        "customfield_10030": "",
+        "environment": null,
+        "duedate": null,
+        "created": "2026-11-14T10:00:00.000+0000",
+        "updated": "2026-11-14T12:30:00.000+0000",
+        "issuetype": {
+          "self": "https://example.atlassian.net/rest/api/3/issuetype/10001",
+          "id": "10001",
+          "description": "A problem.",
+          "iconUrl": "https://example.atlassian.net/images/icons/issuetypes/bug.svg",
+          "name": "Bug",
+          "subtask": false,
+          "avatarId": 10303,
+          "hierarchyLevel": 0
+        },
+        "project": {
+          "self": "https://example.atlassian.net/rest/api/3/project/10000",
+          "id": "10000",
+          "key": "PAY",
+          "name": "Payments",
+          "projectTypeKey": "software",
+          "simplified": false,
+          "avatarUrls": {
+            "48x48": "https://example.atlassian.net/a/48.png",
+            "24x24": "https://example.atlassian.net/a/24.png",
+            "16x16": "https://example.atlassian.net/a/16.png",
+            "32x32": "https://example.atlassian.net/a/32.png"
+          }
+        },
+        "watches": {
+          "self": "https://example.atlassian.net/rest/api/3/issue/PAY-113/watchers",
+          "watchCount": 2,
+          "isWatching": false
+        },
+        "votes": {
+          "self": "https://example.atlassian.net/rest/api/3/issue/PAY-113/votes",
+          "votes": 0,
+          "hasVoted": false
+        }
+      }
+    },
+    {
+      "expand": "operations,versionedRepresentations,editmeta,changelog,renderedFields",
+      "id": "10014",
+      "self": "https://example.atlassian.net/rest/api/3/issue/10014",
+      "key": "PAY-114",
+      "fields": {
+        "summary": "Checkout fails on retry",
+        "status": {
+          "self": "https://example.atlassian.net/rest/api/3/status/3",
+          "description": "",
+          "iconUrl": "https://example.atlassian.net/images/icons/statuses/inprogress.png",
+          "name": "To Do",
+          "id": "3",
+          "statusCategory": {
+            "self": "https://example.atlassian.net/rest/api/3/statuscategory/4",
+            "id": 4,
+            "key": "indeterminate",
+            "colorName": "yellow",
+            "name": "In Progress"
+          }
+        },
+        "priority": {
+          "self": "https://example.atlassian.net/rest/api/3/priority/2",
+          "iconUrl": "https://example.atlassian.net/images/icons/priorities/high.svg",
+          "name": "High",
+          "id": "2"
+        },
+        "assignee": {
+          "self": "https://example.atlassian.net/rest/api/3/user?accountId=5b10ac8d82e05b22cc7d42",
+          "accountId": "5b10ac8d82e05b22cc7d42",
+          "emailAddress": null,
+          "avatarUrls": {
+            "48x48": "https://avatar.example.com/2/48x48.png",
+            "24x24": "https://avatar.example.com/2/24x24.png",
+            "16x16": "https://avatar.example.com/2/16x16.png",
+            "32x32": "https://avatar.example.com/2/32x32.png"
+          },
+          "displayName": "Ana Ruiz",
+          "active": true,
+          "timeZone": "UTC",
+          "accountType": "atlassian"
+        },
+        "reporter": {
+          "self": "https://example.atlassian.net/rest/api/3/user?accountId=5b10ac8d82e05b22cc7d43",
+          "accountId": "5b10ac8d82e05b22cc7d43",
+          "emailAddress": null,
+          "avatarUrls": {
+            "48x48": "https://avatar.example.com/3/48x48.png",
+            "24x24": "https://avatar.example.com/3/24x24.png",
+            "16x16": "https://avatar.example.com/3/16x16.png",
+            "32x32": "https://avatar.example.com/3/32x32.png"
+          },
+          "displayName": "Ana Ruiz",
+          "active": true,
+          "timeZone": "UTC",
+          "accountType": "atlassian"
+        },
+        "labels": [
+          "payments",
+          "backend"
+        ],
+        "components": [],
+        "fixVersions": [],
+        "customfield_10010": null,
+        "customfield_10020": null,
+        "customfield_10021": null,
+        "customfield_10030": "",
+        "environment": null,
+        "duedate": null,
+        "created": "2026-11-15T10:00:00.000+0000",
+        "updated": "2026-11-15T12:30:00.000+0000",
+        "issuetype": {
+          "self": "https://example.atlassian.net/rest/api/3/issuetype/10001",
+          "id": "10001",
+          "description": "A problem.",
+          "iconUrl": "https://example.atlassian.net/images/icons/issuetypes/bug.svg",
+          "name": "Bug",
+          "subtask": false,
+          "avatarId": 10303,
+          "hierarchyLevel": 0
+        },
+        "project": {
+          "self": "https://example.atlassian.net/rest/api/3/project/10000",
+          "id": "10000",
+          "key": "PAY",
+          "name": "Payments",
+          "projectTypeKey": "software",
+          "simplified": false,
+          "avatarUrls": {
+            "48x48": "https://example.atlassian.net/a/48.png",
+            "24x24": "https://example.atlassian.net/a/24.png",
+            "16x16": "https://example.atlassian.net/a/16.png",
+            "32x32": "https://example.atlassian.net/a/32.png"
+          }
+        },
+        "watches": {
+          "self": "https://example.atlassian.net/rest/api/3/issue/PAY-114/watchers",
+          "watchCount": 2,
+          "isWatching": false
+        },
+        "votes": {
+          "self": "https://example.atlassian.net/rest/api/3/issue/PAY-114/votes",
+          "votes": 0,
+          "hasVoted": false
+        }
+      }
+    },
+    {
+      "expand": "operations,versionedRepresentations,editmeta,changelog,renderedFields",
+      "id": "10015",
+      "self": "https://example.atlassian.net/rest/api/3/issue/10015",
+      "key": "PAY-115",
+      "fields": {
+        "summary": "Timeout calling ledger service",
+        "status": {
+          "self": "https://example.atlassian.net/rest/api/3/status/3",
+          "description": "",
+          "iconUrl": "https://example.atlassian.net/images/icons/statuses/inprogress.png",
+          "name": "To Do",
+          "id": "3",
+          "statusCategory": {
+            "self": "https://example.atlassian.net/rest/api/3/statuscategory/4",
+            "id": 4,
+            "key": "indeterminate",
+            "colorName": "yellow",
+            "name": "In Progress"
+          }
+        },
+        "priority": {
+          "self": "https://example.atlassian.net/rest/api/3/priority/2",
+          "iconUrl": "https://example.atlassian.net/images/icons/priorities/high.svg",
+          "name": "Low",
+          "id": "2"
+        },
+        "assignee": {
+          "self": "https://example.atlassian.net/rest/api/3/user?accountId=5b10ac8d82e05b22cc7d43",
+          "accountId": "5b10ac8d82e05b22cc7d43",
+          "emailAddress": null,
+          "avatarUrls": {
+            "48x48": "https://avatar.example.com/3/48x48.png",
+            "24x24": "https://avatar.example.com/3/24x24.png",
+            "16x16": "https://avatar.example.com/3/16x16.png",
+            "32x32": "https://avatar.example.com/3/32x32.png"
+          },
+          "displayName": "Ben Okafor",
+          "active": true,
+          "timeZone": "UTC",
+          "accountType": "atlassian"
+        },
+        "reporter": {
+          "self": "https://example.atlassian.net/rest/api/3/user?accountId=5b10ac8d82e05b22cc7d40",
+          "accountId": "5b10ac8d82e05b22cc7d40",
+          "emailAddress": null,
+          "avatarUrls": {
+            "48x48": "https://avatar.example.com/0/48x48.png",
+            "24x24": "https://avatar.example.com/0/24x24.png",
+            "16x16": "https://avatar.example.com/0/16x16.png",
+            "32x32": "https://avatar.example.com/0/32x32.png"
+          },
+          "displayName": "Ben Okafor",
+          "active": true,
+          "timeZone": "UTC",
+          "accountType": "atlassian"
+        },
+        "labels": [],
+        "components": [],
+        "fixVersions": [],
+        "customfield_10010": null,
+        "customfield_10020": null,
+        "customfield_10021": null,
+        "customfield_10030": "",
+        "environment": null,
+        "duedate": null,
+        "created": "2026-11-16T10:00:00.000+0000",
+        "updated": "2026-11-16T12:30:00.000+0000",
+        "issuetype": {
+          "self": "https://example.atlassian.net/rest/api/3/issuetype/10001",
+          "id": "10001",
+          "description": "A problem.",
+          "iconUrl": "https://example.atlassian.net/images/icons/issuetypes/bug.svg",
+          "name": "Bug",
+          "subtask": false,
+          "avatarId": 10303,
+          "hierarchyLevel": 0
+        },
+        "project": {
+          "self": "https://example.atlassian.net/rest/api/3/project/10000",
+          "id": "10000",
+          "key": "PAY",
+          "name": "Payments",
+          "projectTypeKey": "software",
+          "simplified": false,
+          "avatarUrls": {
+            "48x48": "https://example.atlassian.net/a/48.png",
+            "24x24": "https://example.atlassian.net/a/24.png",
+            "16x16": "https://example.atlassian.net/a/16.png",
+            "32x32": "https://example.atlassian.net/a/32.png"
+          }
+        },
+        "watches": {
+          "self": "https://example.atlassian.net/rest/api/3/issue/PAY-115/watchers",
+          "watchCount": 2,
+          "isWatching": false
+        },
+        "votes": {
+          "self": "https://example.atlassian.net/rest/api/3/issue/PAY-115/votes",
+          "votes": 0,
+          "hasVoted": false
+        }
+      }
+    },
+    {
+      "expand": "operations,versionedRepresentations,editmeta,changelog,renderedFields",
+      "id": "10016",
+      "self": "https://example.atlassian.net/rest/api/3/issue/10016",
+      "key": "PAY-116",
+      "fields": {
+        "summary": "Timeout calling ledger service",
+        "status": {
+          "self": "https://example.atlassian.net/rest/api/3/status/3",
+          "description": "",
+          "iconUrl": "https://example.atlassian.net/images/icons/statuses/inprogress.png",
+          "name": "To Do",
+          "id": "3",
+          "statusCategory": {
+            "self": "https://example.atlassian.net/rest/api/3/statuscategory/4",
+            "id": 4,
+            "key": "indeterminate",
+            "colorName": "yellow",
+            "name": "In Progress"
+          }
+        },
+        "priority": {
+          "self": "https://example.atlassian.net/rest/api/3/priority/2",
+          "iconUrl": "https://example.atlassian.net/images/icons/priorities/high.svg",
+          "name": "Medium",
+          "id": "2"
+        },
+        "assignee": {
+          "self": "https://example.atlassian.net/rest/api/3/user?accountId=5b10ac8d82e05b22cc7d40",
+          "accountId": "5b10ac8d82e05b22cc7d40",
+          "emailAddress": null,
+          "avatarUrls": {
+            "48x48": "https://avatar.example.com/0/48x48.png",
+            "24x24": "https://avatar.example.com/0/24x24.png",
+            "16x16": "https://avatar.example.com/0/16x16.png",
+            "32x32": "https://avatar.example.com/0/32x32.png"
+          },
+          "displayName": "Ana Ruiz",
+          "active": true,
+          "timeZone": "UTC",
+          "accountType": "atlassian"
+        },
+        "reporter": {
+          "self": "https://example.atlassian.net/rest/api/3/user?accountId=5b10ac8d82e05b22cc7d41",
+          "accountId": "5b10ac8d82e05b22cc7d41",
+          "emailAddress": null,
+          "avatarUrls": {
+            "48x48": "https://avatar.example.com/1/48x48.png",
+            "24x24": "https://avatar.example.com/1/24x24.png",
+            "16x16": "https://avatar.example.com/1/16x16.png",
+            "32x32": "https://avatar.example.com/1/32x32.png"
+          },
+          "displayName": "Dana Weiss",
+          "active": true,
+          "timeZone": "UTC",
+          "accountType": "atlassian"
+        },
+        "labels": [
+          "payments",
+          "backend"
+        ],
+        "components": [],
+        "fixVersions": [],
+        "customfield_10010": null,
+        "customfield_10020": null,
+        "customfield_10021": null,
+        "customfield_10030": "",
+        "environment": null,
+        "duedate": null,
+        "created": "2026-11-17T10:00:00.000+0000",
+        "updated": "2026-11-17T12:30:00.000+0000",
+        "issuetype": {
+          "self": "https://example.atlassian.net/rest/api/3/issuetype/10001",
+          "id": "10001",
+          "description": "A problem.",
+          "iconUrl": "https://example.atlassian.net/images/icons/issuetypes/bug.svg",
+          "name": "Bug",
+          "subtask": false,
+          "avatarId": 10303,
+          "hierarchyLevel": 0
+        },
+        "project": {
+          "self": "https://example.atlassian.net/rest/api/3/project/10000",
+          "id": "10000",
+          "key": "PAY",
+          "name": "Payments",
+          "projectTypeKey": "software",
+          "simplified": false,
+          "avatarUrls": {
+            "48x48": "https://example.atlassian.net/a/48.png",
+            "24x24": "https://example.atlassian.net/a/24.png",
+            "16x16": "https://example.atlassian.net/a/16.png",
+            "32x32": "https://example.atlassian.net/a/32.png"
+          }
+        },
+        "watches": {
+          "self": "https://example.atlassian.net/rest/api/3/issue/PAY-116/watchers",
+          "watchCount": 2,
+          "isWatching": false
+        },
+        "votes": {
+          "self": "https://example.atlassian.net/rest/api/3/issue/PAY-116/votes",
+          "votes": 0,
+          "hasVoted": false
+        }
+      }
+    },
+    {
+      "expand": "operations,versionedRepresentations,editmeta,changelog,renderedFields",
+      "id": "10017",
+      "self": "https://example.atlassian.net/rest/api/3/issue/10017",
+      "key": "PAY-117",
+      "fields": {
+        "summary": "Timeout calling ledger service",
+        "status": {
+          "self": "https://example.atlassian.net/rest/api/3/status/3",
+          "description": "",
+          "iconUrl": "https://example.atlassian.net/images/icons/statuses/inprogress.png",
+          "name": "Done",
+          "id": "3",
+          "statusCategory": {
+            "self": "https://example.atlassian.net/rest/api/3/statuscategory/4",
+            "id": 4,
+            "key": "indeterminate",
+            "colorName": "yellow",
+            "name": "In Progress"
+          }
+        },
+        "priority": {
+          "self": "https://example.atlassian.net/rest/api/3/priority/2",
+          "iconUrl": "https://example.atlassian.net/images/icons/priorities/high.svg",
+          "name": "High",
+          "id": "2"
+        },
+        "assignee": {
+          "self": "https://example.atlassian.net/rest/api/3/user?accountId=5b10ac8d82e05b22cc7d41",
+          "accountId": "5b10ac8d82e05b22cc7d41",
+          "emailAddress": null,
+          "avatarUrls": {
+            "48x48": "https://avatar.example.com/1/48x48.png",
+            "24x24": "https://avatar.example.com/1/24x24.png",
+            "16x16": "https://avatar.example.com/1/16x16.png",
+            "32x32": "https://avatar.example.com/1/32x32.png"
+          },
+          "displayName": "Chen Li",
+          "active": true,
+          "timeZone": "UTC",
+          "accountType": "atlassian"
+        },
+        "reporter": {
+          "self": "https://example.atlassian.net/rest/api/3/user?accountId=5b10ac8d82e05b22cc7d42",
+          "accountId": "5b10ac8d82e05b22cc7d42",
+          "emailAddress": null,
+          "avatarUrls": {
+            "48x48": "https://avatar.example.com/2/48x48.png",
+            "24x24": "https://avatar.example.com/2/24x24.png",
+            "16x16": "https://avatar.example.com/2/16x16.png",
+            "32x32": "https://avatar.example.com/2/32x32.png"
+          },
+          "displayName": "Chen Li",
+          "active": true,
+          "timeZone": "UTC",
+          "accountType": "atlassian"
+        },
+        "labels": [
+          "payments",
+          "backend"
+        ],
+        "components": [],
+        "fixVersions": [],
+        "customfield_10010": null,
+        "customfield_10020": null,
+        "customfield_10021": null,
+        "customfield_10030": "",
+        "environment": null,
+        "duedate": null,
+        "created": "2026-11-18T10:00:00.000+0000",
+        "updated": "2026-11-18T12:30:00.000+0000",
+        "issuetype": {
+          "self": "https://example.atlassian.net/rest/api/3/issuetype/10001",
+          "id": "10001",
+          "description": "A problem.",
+          "iconUrl": "https://example.atlassian.net/images/icons/issuetypes/bug.svg",
+          "name": "Bug",
+          "subtask": false,
+          "avatarId": 10303,
+          "hierarchyLevel": 0
+        },
+        "project": {
+          "self": "https://example.atlassian.net/rest/api/3/project/10000",
+          "id": "10000",
+          "key": "PAY",
+          "name": "Payments",
+          "projectTypeKey": "software",
+          "simplified": false,
+          "avatarUrls": {
+            "48x48": "https://example.atlassian.net/a/48.png",
+            "24x24": "https://example.atlassian.net/a/24.png",
+            "16x16": "https://example.atlassian.net/a/16.png",
+            "32x32": "https://example.atlassian.net/a/32.png"
+          }
+        },
+        "watches": {
+          "self": "https://example.atlassian.net/rest/api/3/issue/PAY-117/watchers",
+          "watchCount": 2,
+          "isWatching": false
+        },
+        "votes": {
+          "self": "https://example.atlassian.net/rest/api/3/issue/PAY-117/votes",
+          "votes": 0,
+          "hasVoted": false
+        }
+      }
+    },
+    {
+      "expand": "operations,versionedRepresentations,editmeta,changelog,renderedFields",
+      "id": "10018",
+      "self": "https://example.atlassian.net/rest/api/3/issue/10018",
+      "key": "PAY-118",
+      "fields": {
+        "summary": "Card BIN lookup slow",
+        "status": {
+          "self": "https://example.atlassian.net/rest/api/3/status/3",
+          "description": "",
+          "iconUrl": "https://example.atlassian.net/images/icons/statuses/inprogress.png",
+          "name": "To Do",
+          "id": "3",
+          "statusCategory": {
+            "self": "https://example.atlassian.net/rest/api/3/statuscategory/4",
+            "id": 4,
+            "key": "indeterminate",
+            "colorName": "yellow",
+            "name": "In Progress"
+          }
+        },
+        "priority": {
+          "self": "https://example.atlassian.net/rest/api/3/priority/2",
+          "iconUrl": "https://example.atlassian.net/images/icons/priorities/high.svg",
+          "name": "Medium",
+          "id": "2"
+        },
+        "assignee": {
+          "self": "https://example.atlassian.net/rest/api/3/user?accountId=5b10ac8d82e05b22cc7d42",
+          "accountId": "5b10ac8d82e05b22cc7d42",
+          "emailAddress": null,
+          "avatarUrls": {
+            "48x48": "https://avatar.example.com/2/48x48.png",
+            "24x24": "https://avatar.example.com/2/24x24.png",
+            "16x16": "https://avatar.example.com/2/16x16.png",
+            "32x32": "https://avatar.example.com/2/32x32.png"
+          },
+          "displayName": "Ben Okafor",
+          "active": true,
+          "timeZone": "UTC",
+          "accountType": "atlassian"
+        },
+        "reporter": {
+          "self": "https://example.atlassian.net/rest/api/3/user?accountId=5b10ac8d82e05b22cc7d43",
+          "accountId": "5b10ac8d82e05b22cc7d43",
+          "emailAddress": null,
+          "avatarUrls": {
+            "48x48": "https://avatar.example.com/3/48x48.png",
+            "24x24": "https://avatar.example.com/3/24x24.png",
+            "16x16": "https://avatar.example.com/3/16x16.png",
+            "32x32": "https://avatar.example.com/3/32x32.png"
+          },
+          "displayName": "Ana Ruiz",
+          "active": true,
+          "timeZone": "UTC",
+          "accountType": "atlassian"
+        },
+        "labels": [],
+        "components": [],
+        "fixVersions": [],
+        "customfield_10010": null,
+        "customfield_10020": null,
+        "customfield_10021": null,
+        "customfield_10030": "",
+        "environment": null,
+        "duedate": null,
+        "created": "2026-11-19T10:00:00.000+0000",
+        "updated": "2026-11-19T12:30:00.000+0000",
+        "issuetype": {
+          "self": "https://example.atlassian.net/rest/api/3/issuetype/10001",
+          "id": "10001",
+          "description": "A problem.",
+          "iconUrl": "https://example.atlassian.net/images/icons/issuetypes/bug.svg",
+          "name": "Bug",
+          "subtask": false,
+          "avatarId": 10303,
+          "hierarchyLevel": 0
+        },
+        "project": {
+          "self": "https://example.atlassian.net/rest/api/3/project/10000",
+          "id": "10000",
+          "key": "PAY",
+          "name": "Payments",
+          "projectTypeKey": "software",
+          "simplified": false,
+          "avatarUrls": {
+            "48x48": "https://example.atlassian.net/a/48.png",
+            "24x24": "https://example.atlassian.net/a/24.png",
+            "16x16": "https://example.atlassian.net/a/16.png",
+            "32x32": "https://example.atlassian.net/a/32.png"
+          }
+        },
+        "watches": {
+          "self": "https://example.atlassian.net/rest/api/3/issue/PAY-118/watchers",
+          "watchCount": 2,
+          "isWatching": false
+        },
+        "votes": {
+          "self": "https://example.atlassian.net/rest/api/3/issue/PAY-118/votes",
+          "votes": 0,
+          "hasVoted": false
+        }
+      }
+    },
+    {
+      "expand": "operations,versionedRepresentations,editmeta,changelog,renderedFields",
+      "id": "10019",
+      "self": "https://example.atlassian.net/rest/api/3/issue/10019",
+      "key": "PAY-119",
+      "fields": {
+        "summary": "Checkout fails on retry",
+        "status": {
+          "self": "https://example.atlassian.net/rest/api/3/status/3",
+          "description": "",
+          "iconUrl": "https://example.atlassian.net/images/icons/statuses/inprogress.png",
+          "name": "In Progress",
+          "id": "3",
+          "statusCategory": {
+            "self": "https://example.atlassian.net/rest/api/3/statuscategory/4",
+            "id": 4,
+            "key": "indeterminate",
+            "colorName": "yellow",
+            "name": "In Progress"
+          }
+        },
+        "priority": {
+          "self": "https://example.atlassian.net/rest/api/3/priority/2",
+          "iconUrl": "https://example.atlassian.net/images/icons/priorities/high.svg",
+          "name": "Medium",
+          "id": "2"
+        },
+        "assignee": {
+          "self": "https://example.atlassian.net/rest/api/3/user?accountId=5b10ac8d82e05b22cc7d43",
+          "accountId": "5b10ac8d82e05b22cc7d43",
+          "emailAddress": null,
+          "avatarUrls": {
+            "48x48": "https://avatar.example.com/3/48x48.png",
+            "24x24": "https://avatar.example.com/3/24x24.png",
+            "16x16": "https://avatar.example.com/3/16x16.png",
+            "32x32": "https://avatar.example.com/3/32x32.png"
+          },
+          "displayName": "Ben Okafor",
+          "active": true,
+          "timeZone": "UTC",
+          "accountType": "atlassian"
+        },
+        "reporter": {
+          "self": "https://example.atlassian.net/rest/api/3/user?accountId=5b10ac8d82e05b22cc7d40",
+          "accountId": "5b10ac8d82e05b22cc7d40",
+          "emailAddress": null,
+          "avatarUrls": {
+            "48x48": "https://avatar.example.com/0/48x48.png",
+            "24x24": "https://avatar.example.com/0/24x24.png",
+            "16x16": "https://avatar.example.com/0/16x16.png",
+            "32x32": "https://avatar.example.com/0/32x32.png"
+          },
+          "displayName": "Dana Weiss",
+          "active": true,
+          "timeZone": "UTC",
+          "accountType": "atlassian"
+        },
+        "labels": [
+          "payments",
+          "backend"
+        ],
+        "components": [],
+        "fixVersions": [],
+        "customfield_10010": null,
+        "customfield_10020": null,
+        "customfield_10021": null,
+        "customfield_10030": "",
+        "environment": null,
+        "duedate": null,
+        "created": "2026-11-20T10:00:00.000+0000",
+        "updated": "2026-11-20T12:30:00.000+0000",
+        "issuetype": {
+          "self": "https://example.atlassian.net/rest/api/3/issuetype/10001",
+          "id": "10001",
+          "description": "A problem.",
+          "iconUrl": "https://example.atlassian.net/images/icons/issuetypes/bug.svg",
+          "name": "Bug",
+          "subtask": false,
+          "avatarId": 10303,
+          "hierarchyLevel": 0
+        },
+        "project": {
+          "self": "https://example.atlassian.net/rest/api/3/project/10000",
+          "id": "10000",
+          "key": "PAY",
+          "name": "Payments",
+          "projectTypeKey": "software",
+          "simplified": false,
+          "avatarUrls": {
+            "48x48": "https://example.atlassian.net/a/48.png",
+            "24x24": "https://example.atlassian.net/a/24.png",
+            "16x16": "https://example.atlassian.net/a/16.png",
+            "32x32": "https://example.atlassian.net/a/32.png"
+          }
+        },
+        "watches": {
+          "self": "https://example.atlassian.net/rest/api/3/issue/PAY-119/watchers",
+          "watchCount": 2,
+          "isWatching": false
+        },
+        "votes": {
+          "self": "https://example.atlassian.net/rest/api/3/issue/PAY-119/votes",
+          "votes": 0,
+          "hasVoted": false
+        }
+      }
+    },
+    {
+      "expand": "operations,versionedRepresentations,editmeta,changelog,renderedFields",
+      "id": "10020",
+      "self": "https://example.atlassian.net/rest/api/3/issue/10020",
+      "key": "PAY-120",
+      "fields": {
+        "summary": "Card BIN lookup slow",
+        "status": {
+          "self": "https://example.atlassian.net/rest/api/3/status/3",
+          "description": "",
+          "iconUrl": "https://example.atlassian.net/images/icons/statuses/inprogress.png",
+          "name": "To Do",
+          "id": "3",
+          "statusCategory": {
+            "self": "https://example.atlassian.net/rest/api/3/statuscategory/4",
+            "id": 4,
+            "key": "indeterminate",
+            "colorName": "yellow",
+            "name": "In Progress"
+          }
+        },
+        "priority": {
+          "self": "https://example.atlassian.net/rest/api/3/priority/2",
+          "iconUrl": "https://example.atlassian.net/images/icons/priorities/high.svg",
+          "name": "High",
+          "id": "2"
+        },
+        "assignee": {
+          "self": "https://example.atlassian.net/rest/api/3/user?accountId=5b10ac8d82e05b22cc7d40",
+          "accountId": "5b10ac8d82e05b22cc7d40",
+          "emailAddress": null,
+          "avatarUrls": {
+            "48x48": "https://avatar.example.com/0/48x48.png",
+            "24x24": "https://avatar.example.com/0/24x24.png",
+            "16x16": "https://avatar.example.com/0/16x16.png",
+            "32x32": "https://avatar.example.com/0/32x32.png"
+          },
+          "displayName": "Dana Weiss",
+          "active": true,
+          "timeZone": "UTC",
+          "accountType": "atlassian"
+        },
+        "reporter": {
+          "self": "https://example.atlassian.net/rest/api/3/user?accountId=5b10ac8d82e05b22cc7d41",
+          "accountId": "5b10ac8d82e05b22cc7d41",
+          "emailAddress": null,
+          "avatarUrls": {
+            "48x48": "https://avatar.example.com/1/48x48.png",
+            "24x24": "https://avatar.example.com/1/24x24.png",
+            "16x16": "https://avatar.example.com/1/16x16.png",
+            "32x32": "https://avatar.example.com/1/32x32.png"
+          },
+          "displayName": "Chen Li",
+          "active": true,
+          "timeZone": "UTC",
+          "accountType": "atlassian"
+        },
+        "labels": [
+          "payments",
+          "backend"
+        ],
+        "components": [],
+        "fixVersions": [],
+        "customfield_10010": null,
+        "customfield_10020": null,
+        "customfield_10021": null,
+        "customfield_10030": "",
+        "environment": null,
+        "duedate": null,
+        "created": "2026-11-21T10:00:00.000+0000",
+        "updated": "2026-11-21T12:30:00.000+0000",
+        "issuetype": {
+          "self": "https://example.atlassian.net/rest/api/3/issuetype/10001",
+          "id": "10001",
+          "description": "A problem.",
+          "iconUrl": "https://example.atlassian.net/images/icons/issuetypes/bug.svg",
+          "name": "Bug",
+          "subtask": false,
+          "avatarId": 10303,
+          "hierarchyLevel": 0
+        },
+        "project": {
+          "self": "https://example.atlassian.net/rest/api/3/project/10000",
+          "id": "10000",
+          "key": "PAY",
+          "name": "Payments",
+          "projectTypeKey": "software",
+          "simplified": false,
+          "avatarUrls": {
+            "48x48": "https://example.atlassian.net/a/48.png",
+            "24x24": "https://example.atlassian.net/a/24.png",
+            "16x16": "https://example.atlassian.net/a/16.png",
+            "32x32": "https://example.atlassian.net/a/32.png"
+          }
+        },
+        "watches": {
+          "self": "https://example.atlassian.net/rest/api/3/issue/PAY-120/watchers",
+          "watchCount": 2,
+          "isWatching": false
+        },
+        "votes": {
+          "self": "https://example.atlassian.net/rest/api/3/issue/PAY-120/votes",
+          "votes": 0,
+          "hasVoted": false
+        }
+      }
+    },
+    {
+      "expand": "operations,versionedRepresentations,editmeta,changelog,renderedFields",
+      "id": "10021",
+      "self": "https://example.atlassian.net/rest/api/3/issue/10021",
+      "key": "PAY-121",
+      "fields": {
+        "summary": "Refund webhook duplicated",
+        "status": {
+          "self": "https://example.atlassian.net/rest/api/3/status/3",
+          "description": "",
+          "iconUrl": "https://example.atlassian.net/images/icons/statuses/inprogress.png",
+          "name": "In Progress",
+          "id": "3",
+          "statusCategory": {
+            "self": "https://example.atlassian.net/rest/api/3/statuscategory/4",
+            "id": 4,
+            "key": "indeterminate",
+            "colorName": "yellow",
+            "name": "In Progress"
+          }
+        },
+        "priority": {
+          "self": "https://example.atlassian.net/rest/api/3/priority/2",
+          "iconUrl": "https://example.atlassian.net/images/icons/priorities/high.svg",
+          "name": "High",
+          "id": "2"
+        },
+        "assignee": {
+          "self": "https://example.atlassian.net/rest/api/3/user?accountId=5b10ac8d82e05b22cc7d41",
+          "accountId": "5b10ac8d82e05b22cc7d41",
+          "emailAddress": null,
+          "avatarUrls": {
+            "48x48": "https://avatar.example.com/1/48x48.png",
+            "24x24": "https://avatar.example.com/1/24x24.png",
+            "16x16": "https://avatar.example.com/1/16x16.png",
+            "32x32": "https://avatar.example.com/1/32x32.png"
+          },
+          "displayName": "Dana Weiss",
+          "active": true,
+          "timeZone": "UTC",
+          "accountType": "atlassian"
+        },
+        "reporter": {
+          "self": "https://example.atlassian.net/rest/api/3/user?accountId=5b10ac8d82e05b22cc7d42",
+          "accountId": "5b10ac8d82e05b22cc7d42",
+          "emailAddress": null,
+          "avatarUrls": {
+            "48x48": "https://avatar.example.com/2/48x48.png",
+            "24x24": "https://avatar.example.com/2/24x24.png",
+            "16x16": "https://avatar.example.com/2/16x16.png",
+            "32x32": "https://avatar.example.com/2/32x32.png"
+          },
+          "displayName": "Chen Li",
+          "active": true,
+          "timeZone": "UTC",
+          "accountType": "atlassian"
+        },
+        "labels": [],
+        "components": [],
+        "fixVersions": [],
+        "customfield_10010": null,
+        "customfield_10020": null,
+        "customfield_10021": null,
+        "customfield_10030": "",
+        "environment": null,
+        "duedate": null,
+        "created": "2026-11-22T10:00:00.000+0000",
+        "updated": "2026-11-22T12:30:00.000+0000",
+        "issuetype": {
+          "self": "https://example.atlassian.net/rest/api/3/issuetype/10001",
+          "id": "10001",
+          "description": "A problem.",
+          "iconUrl": "https://example.atlassian.net/images/icons/issuetypes/bug.svg",
+          "name": "Bug",
+          "subtask": false,
+          "avatarId": 10303,
+          "hierarchyLevel": 0
+        },
+        "project": {
+          "self": "https://example.atlassian.net/rest/api/3/project/10000",
+          "id": "10000",
+          "key": "PAY",
+          "name": "Payments",
+          "projectTypeKey": "software",
+          "simplified": false,
+          "avatarUrls": {
+            "48x48": "https://example.atlassian.net/a/48.png",
+            "24x24": "https://example.atlassian.net/a/24.png",
+            "16x16": "https://example.atlassian.net/a/16.png",
+            "32x32": "https://example.atlassian.net/a/32.png"
+          }
+        },
+        "watches": {
+          "self": "https://example.atlassian.net/rest/api/3/issue/PAY-121/watchers",
+          "watchCount": 2,
+          "isWatching": false
+        },
+        "votes": {
+          "self": "https://example.atlassian.net/rest/api/3/issue/PAY-121/votes",
+          "votes": 0,
+          "hasVoted": false
+        }
+      }
+    },
+    {
+      "expand": "operations,versionedRepresentations,editmeta,changelog,renderedFields",
+      "id": "10022",
+      "self": "https://example.atlassian.net/rest/api/3/issue/10022",
+      "key": "PAY-122",
+      "fields": {
+        "summary": "Timeout calling ledger service",
+        "status": {
+          "self": "https://example.atlassian.net/rest/api/3/status/3",
+          "description": "",
+          "iconUrl": "https://example.atlassian.net/images/icons/statuses/inprogress.png",
+          "name": "Done",
+          "id": "3",
+          "statusCategory": {
+            "self": "https://example.atlassian.net/rest/api/3/statuscategory/4",
+            "id": 4,
+            "key": "indeterminate",
+            "colorName": "yellow",
+            "name": "In Progress"
+          }
+        },
+        "priority": {
+          "self": "https://example.atlassian.net/rest/api/3/priority/2",
+          "iconUrl": "https://example.atlassian.net/images/icons/priorities/high.svg",
+          "name": "Medium",
+          "id": "2"
+        },
+        "assignee": {
+          "self": "https://example.atlassian.net/rest/api/3/user?accountId=5b10ac8d82e05b22cc7d42",
+          "accountId": "5b10ac8d82e05b22cc7d42",
+          "emailAddress": null,
+          "avatarUrls": {
+            "48x48": "https://avatar.example.com/2/48x48.png",
+            "24x24": "https://avatar.example.com/2/24x24.png",
+            "16x16": "https://avatar.example.com/2/16x16.png",
+            "32x32": "https://avatar.example.com/2/32x32.png"
+          },
+          "displayName": "Dana Weiss",
+          "active": true,
+          "timeZone": "UTC",
+          "accountType": "atlassian"
+        },
+        "reporter": {
+          "self": "https://example.atlassian.net/rest/api/3/user?accountId=5b10ac8d82e05b22cc7d43",
+          "accountId": "5b10ac8d82e05b22cc7d43",
+          "emailAddress": null,
+          "avatarUrls": {
+            "48x48": "https://avatar.example.com/3/48x48.png",
+            "24x24": "https://avatar.example.com/3/24x24.png",
+            "16x16": "https://avatar.example.com/3/16x16.png",
+            "32x32": "https://avatar.example.com/3/32x32.png"
+          },
+          "displayName": "Ben Okafor",
+          "active": true,
+          "timeZone": "UTC",
+          "accountType": "atlassian"
+        },
+        "labels": [
+          "payments",
+          "backend"
+        ],
+        "components": [],
+        "fixVersions": [],
+        "customfield_10010": null,
+        "customfield_10020": null,
+        "customfield_10021": null,
+        "customfield_10030": "",
+        "environment": null,
+        "duedate": null,
+        "created": "2026-11-23T10:00:00.000+0000",
+        "updated": "2026-11-23T12:30:00.000+0000",
+        "issuetype": {
+          "self": "https://example.atlassian.net/rest/api/3/issuetype/10001",
+          "id": "10001",
+          "description": "A problem.",
+          "iconUrl": "https://example.atlassian.net/images/icons/issuetypes/bug.svg",
+          "name": "Bug",
+          "subtask": false,
+          "avatarId": 10303,
+          "hierarchyLevel": 0
+        },
+        "project": {
+          "self": "https://example.atlassian.net/rest/api/3/project/10000",
+          "id": "10000",
+          "key": "PAY",
+          "name": "Payments",
+          "projectTypeKey": "software",
+          "simplified": false,
+          "avatarUrls": {
+            "48x48": "https://example.atlassian.net/a/48.png",
+            "24x24": "https://example.atlassian.net/a/24.png",
+            "16x16": "https://example.atlassian.net/a/16.png",
+            "32x32": "https://example.atlassian.net/a/32.png"
+          }
+        },
+        "watches": {
+          "self": "https://example.atlassian.net/rest/api/3/issue/PAY-122/watchers",
+          "watchCount": 2,
+          "isWatching": false
+        },
+        "votes": {
+          "self": "https://example.atlassian.net/rest/api/3/issue/PAY-122/votes",
+          "votes": 0,
+          "hasVoted": false
+        }
+      }
+    },
+    {
+      "expand": "operations,versionedRepresentations,editmeta,changelog,renderedFields",
+      "id": "10023",
+      "self": "https://example.atlassian.net/rest/api/3/issue/10023",
+      "key": "PAY-123",
+      "fields": {
+        "summary": "Checkout fails on retry",
+        "status": {
+          "self": "https://example.atlassian.net/rest/api/3/status/3",
+          "description": "",
+          "iconUrl": "https://example.atlassian.net/images/icons/statuses/inprogress.png",
+          "name": "To Do",
+          "id": "3",
+          "statusCategory": {
+            "self": "https://example.atlassian.net/rest/api/3/statuscategory/4",
+            "id": 4,
+            "key": "indeterminate",
+            "colorName": "yellow",
+            "name": "In Progress"
+          }
+        },
+        "priority": {
+          "self": "https://example.atlassian.net/rest/api/3/priority/2",
+          "iconUrl": "https://example.atlassian.net/images/icons/priorities/high.svg",
+          "name": "High",
+          "id": "2"
+        },
+        "assignee": {
+          "self": "https://example.atlassian.net/rest/api/3/user?accountId=5b10ac8d82e05b22cc7d43",
+          "accountId": "5b10ac8d82e05b22cc7d43",
+          "emailAddress": null,
+          "avatarUrls": {
+            "48x48": "https://avatar.example.com/3/48x48.png",
+            "24x24": "https://avatar.example.com/3/24x24.png",
+            "16x16": "https://avatar.example.com/3/16x16.png",
+            "32x32": "https://avatar.example.com/3/32x32.png"
+          },
+          "displayName": "Dana Weiss",
+          "active": true,
+          "timeZone": "UTC",
+          "accountType": "atlassian"
+        },
+        "reporter": {
+          "self": "https://example.atlassian.net/rest/api/3/user?accountId=5b10ac8d82e05b22cc7d40",
+          "accountId": "5b10ac8d82e05b22cc7d40",
+          "emailAddress": null,
+          "avatarUrls": {
+            "48x48": "https://avatar.example.com/0/48x48.png",
+            "24x24": "https://avatar.example.com/0/24x24.png",
+            "16x16": "https://avatar.example.com/0/16x16.png",
+            "32x32": "https://avatar.example.com/0/32x32.png"
+          },
+          "displayName": "Ben Okafor",
+          "active": true,
+          "timeZone": "UTC",
+          "accountType": "atlassian"
+        },
+        "labels": [
+          "payments",
+          "backend"
+        ],
+        "components": [],
+        "fixVersions": [],
+        "customfield_10010": null,
+        "customfield_10020": null,
+        "customfield_10021": null,
+        "customfield_10030": "",
+        "environment": null,
+        "duedate": null,
+        "created": "2026-11-24T10:00:00.000+0000",
+        "updated": "2026-11-24T12:30:00.000+0000",
+        "issuetype": {
+          "self": "https://example.atlassian.net/rest/api/3/issuetype/10001",
+          "id": "10001",
+          "description": "A problem.",
+          "iconUrl": "https://example.atlassian.net/images/icons/issuetypes/bug.svg",
+          "name": "Bug",
+          "subtask": false,
+          "avatarId": 10303,
+          "hierarchyLevel": 0
+        },
+        "project": {
+          "self": "https://example.atlassian.net/rest/api/3/project/10000",
+          "id": "10000",
+          "key": "PAY",
+          "name": "Payments",
+          "projectTypeKey": "software",
+          "simplified": false,
+          "avatarUrls": {
+            "48x48": "https://example.atlassian.net/a/48.png",
+            "24x24": "https://example.atlassian.net/a/24.png",
+            "16x16": "https://example.atlassian.net/a/16.png",
+            "32x32": "https://example.atlassian.net/a/32.png"
+          }
+        },
+        "watches": {
+          "self": "https://example.atlassian.net/rest/api/3/issue/PAY-123/watchers",
+          "watchCount": 2,
+          "isWatching": false
+        },
+        "votes": {
+          "self": "https://example.atlassian.net/rest/api/3/issue/PAY-123/votes",
+          "votes": 0,
+          "hasVoted": false
+        }
+      }
+    },
+    {
+      "expand": "operations,versionedRepresentations,editmeta,changelog,renderedFields",
+      "id": "10024",
+      "self": "https://example.atlassian.net/rest/api/3/issue/10024",
+      "key": "PAY-124",
+      "fields": {
+        "summary": "Refund webhook duplicated",
+        "status": {
+          "self": "https://example.atlassian.net/rest/api/3/status/3",
+          "description": "",
+          "iconUrl": "https://example.atlassian.net/images/icons/statuses/inprogress.png",
+          "name": "To Do",
+          "id": "3",
+          "statusCategory": {
+            "self": "https://example.atlassian.net/rest/api/3/statuscategory/4",
+            "id": 4,
+            "key": "indeterminate",
+            "colorName": "yellow",
+            "name": "In Progress"
+          }
+        },
+        "priority": {
+          "self": "https://example.atlassian.net/rest/api/3/priority/2",
+          "iconUrl": "https://example.atlassian.net/images/icons/priorities/high.svg",
+          "name": "High",
+          "id": "2"
+        },
+        "assignee": {
+          "self": "https://example.atlassian.net/rest/api/3/user?accountId=5b10ac8d82e05b22cc7d40",
+          "accountId": "5b10ac8d82e05b22cc7d40",
+          "emailAddress": null,
+          "avatarUrls": {
+            "48x48": "https://avatar.example.com/0/48x48.png",
+            "24x24": "https://avatar.example.com/0/24x24.png",
+            "16x16": "https://avatar.example.com/0/16x16.png",
+            "32x32": "https://avatar.example.com/0/32x32.png"
+          },
+          "displayName": "Ana Ruiz",
+          "active": true,
+          "timeZone": "UTC",
+          "accountType": "atlassian"
+        },
+        "reporter": {
+          "self": "https://example.atlassian.net/rest/api/3/user?accountId=5b10ac8d82e05b22cc7d41",
+          "accountId": "5b10ac8d82e05b22cc7d41",
+          "emailAddress": null,
+          "avatarUrls": {
+            "48x48": "https://avatar.example.com/1/48x48.png",
+            "24x24": "https://avatar.example.com/1/24x24.png",
+            "16x16": "https://avatar.example.com/1/16x16.png",
+            "32x32": "https://avatar.example.com/1/32x32.png"
+          },
+          "displayName": "Chen Li",
+          "active": true,
+          "timeZone": "UTC",
+          "accountType": "atlassian"
+        },
+        "labels": [],
+        "components": [],
+        "fixVersions": [],
+        "customfield_10010": null,
+        "customfield_10020": null,
+        "customfield_10021": null,
+        "customfield_10030": "",
+        "environment": null,
+        "duedate": null,
+        "created": "2026-11-25T10:00:00.000+0000",
+        "updated": "2026-11-25T12:30:00.000+0000",
+        "issuetype": {
+          "self": "https://example.atlassian.net/rest/api/3/issuetype/10001",
+          "id": "10001",
+          "description": "A problem.",
+          "iconUrl": "https://example.atlassian.net/images/icons/issuetypes/bug.svg",
+          "name": "Bug",
+          "subtask": false,
+          "avatarId": 10303,
+          "hierarchyLevel": 0
+        },
+        "project": {
+          "self": "https://example.atlassian.net/rest/api/3/project/10000",
+          "id": "10000",
+          "key": "PAY",
+          "name": "Payments",
+          "projectTypeKey": "software",
+          "simplified": false,
+          "avatarUrls": {
+            "48x48": "https://example.atlassian.net/a/48.png",
+            "24x24": "https://example.atlassian.net/a/24.png",
+            "16x16": "https://example.atlassian.net/a/16.png",
+            "32x32": "https://example.atlassian.net/a/32.png"
+          }
+        },
+        "watches": {
+          "self": "https://example.atlassian.net/rest/api/3/issue/PAY-124/watchers",
+          "watchCount": 2,
+          "isWatching": false
+        },
+        "votes": {
+          "self": "https://example.atlassian.net/rest/api/3/issue/PAY-124/votes",
+          "votes": 0,
+          "hasVoted": false
+        }
+      }
+    },
+    {
+      "expand": "operations,versionedRepresentations,editmeta,changelog,renderedFields",
+      "id": "10025",
+      "self": "https://example.atlassian.net/rest/api/3/issue/10025",
+      "key": "PAY-125",
+      "fields": {
+        "summary": "Timeout calling ledger service",
+        "status": {
+          "self": "https://example.atlassian.net/rest/api/3/status/3",
+          "description": "",
+          "iconUrl": "https://example.atlassian.net/images/icons/statuses/inprogress.png",
+          "name": "Done",
+          "id": "3",
+          "statusCategory": {
+            "self": "https://example.atlassian.net/rest/api/3/statuscategory/4",
+            "id": 4,
+            "key": "indeterminate",
+            "colorName": "yellow",
+            "name": "In Progress"
+          }
+        },
+        "priority": {
+          "self": "https://example.atlassian.net/rest/api/3/priority/2",
+          "iconUrl": "https://example.atlassian.net/images/icons/priorities/high.svg",
+          "name": "High",
+          "id": "2"
+        },
+        "assignee": {
+          "self": "https://example.atlassian.net/rest/api/3/user?accountId=5b10ac8d82e05b22cc7d41",
+          "accountId": "5b10ac8d82e05b22cc7d41",
+          "emailAddress": null,
+          "avatarUrls": {
+            "48x48": "https://avatar.example.com/1/48x48.png",
+            "24x24": "https://avatar.example.com/1/24x24.png",
+            "16x16": "https://avatar.example.com/1/16x16.png",
+            "32x32": "https://avatar.example.com/1/32x32.png"
+          },
+          "displayName": "Dana Weiss",
+          "active": true,
+          "timeZone": "UTC",
+          "accountType": "atlassian"
+        },
+        "reporter": {
+          "self": "https://example.atlassian.net/rest/api/3/user?accountId=5b10ac8d82e05b22cc7d42",
+          "accountId": "5b10ac8d82e05b22cc7d42",
+          "emailAddress": null,
+          "avatarUrls": {
+            "48x48": "https://avatar.example.com/2/48x48.png",
+            "24x24": "https://avatar.example.com/2/24x24.png",
+            "16x16": "https://avatar.example.com/2/16x16.png",
+            "32x32": "https://avatar.example.com/2/32x32.png"
+          },
+          "displayName": "Dana Weiss",
+          "active": true,
+          "timeZone": "UTC",
+          "accountType": "atlassian"
+        },
+        "labels": [
+          "payments",
+          "backend"
+        ],
+        "components": [],
+        "fixVersions": [],
+        "customfield_10010": null,
+        "customfield_10020": null,
+        "customfield_10021": null,
+        "customfield_10030": "",
+        "environment": null,
+        "duedate": null,
+        "created": "2026-11-26T10:00:00.000+0000",
+        "updated": "2026-11-26T12:30:00.000+0000",
+        "issuetype": {
+          "self": "https://example.atlassian.net/rest/api/3/issuetype/10001",
+          "id": "10001",
+          "description": "A problem.",
+          "iconUrl": "https://example.atlassian.net/images/icons/issuetypes/bug.svg",
+          "name": "Bug",
+          "subtask": false,
+          "avatarId": 10303,
+          "hierarchyLevel": 0
+        },
+        "project": {
+          "self": "https://example.atlassian.net/rest/api/3/project/10000",
+          "id": "10000",
+          "key": "PAY",
+          "name": "Payments",
+          "projectTypeKey": "software",
+          "simplified": false,
+          "avatarUrls": {
+            "48x48": "https://example.atlassian.net/a/48.png",
+            "24x24": "https://example.atlassian.net/a/24.png",
+            "16x16": "https://example.atlassian.net/a/16.png",
+            "32x32": "https://example.atlassian.net/a/32.png"
+          }
+        },
+        "watches": {
+          "self": "https://example.atlassian.net/rest/api/3/issue/PAY-125/watchers",
+          "watchCount": 2,
+          "isWatching": false
+        },
+        "votes": {
+          "self": "https://example.atlassian.net/rest/api/3/issue/PAY-125/votes",
+          "votes": 0,
+          "hasVoted": false
+        }
+      }
+    },
+    {
+      "expand": "operations,versionedRepresentations,editmeta,changelog,renderedFields",
+      "id": "10026",
+      "self": "https://example.atlassian.net/rest/api/3/issue/10026",
+      "key": "PAY-126",
+      "fields": {
+        "summary": "Refund webhook duplicated",
+        "status": {
+          "self": "https://example.atlassian.net/rest/api/3/status/3",
+          "description": "",
+          "iconUrl": "https://example.atlassian.net/images/icons/statuses/inprogress.png",
+          "name": "To Do",
+          "id": "3",
+          "statusCategory": {
+            "self": "https://example.atlassian.net/rest/api/3/statuscategory/4",
+            "id": 4,
+            "key": "indeterminate",
+            "colorName": "yellow",
+            "name": "In Progress"
+          }
+        },
+        "priority": {
+          "self": "https://example.atlassian.net/rest/api/3/priority/2",
+          "iconUrl": "https://example.atlassian.net/images/icons/priorities/high.svg",
+          "name": "Medium",
+          "id": "2"
+        },
+        "assignee": {
+          "self": "https://example.atlassian.net/rest/api/3/user?accountId=5b10ac8d82e05b22cc7d42",
+          "accountId": "5b10ac8d82e05b22cc7d42",
+          "emailAddress": null,
+          "avatarUrls": {
+            "48x48": "https://avatar.example.com/2/48x48.png",
+            "24x24": "https://avatar.example.com/2/24x24.png",
+            "16x16": "https://avatar.example.com/2/16x16.png",
+            "32x32": "https://avatar.example.com/2/32x32.png"
+          },
+          "displayName": "Ben Okafor",
+          "active": true,
+          "timeZone": "UTC",
+          "accountType": "atlassian"
+        },
+        "reporter": {
+          "self": "https://example.atlassian.net/rest/api/3/user?accountId=5b10ac8d82e05b22cc7d43",
+          "accountId": "5b10ac8d82e05b22cc7d43",
+          "emailAddress": null,
+          "avatarUrls": {
+            "48x48": "https://avatar.example.com/3/48x48.png",
+            "24x24": "https://avatar.example.com/3/24x24.png",
+            "16x16": "https://avatar.example.com/3/16x16.png",
+            "32x32": "https://avatar.example.com/3/32x32.png"
+          },
+          "displayName": "Chen Li",
+          "active": true,
+          "timeZone": "UTC",
+          "accountType": "atlassian"
+        },
+        "labels": [
+          "payments",
+          "backend"
+        ],
+        "components": [],
+        "fixVersions": [],
+        "customfield_10010": null,
+        "customfield_10020": null,
+        "customfield_10021": null,
+        "customfield_10030": "",
+        "environment": null,
+        "duedate": null,
+        "created": "2026-11-27T10:00:00.000+0000",
+        "updated": "2026-11-27T12:30:00.000+0000",
+        "issuetype": {
+          "self": "https://example.atlassian.net/rest/api/3/issuetype/10001",
+          "id": "10001",
+          "description": "A problem.",
+          "iconUrl": "https://example.atlassian.net/images/icons/issuetypes/bug.svg",
+          "name": "Bug",
+          "subtask": false,
+          "avatarId": 10303,
+          "hierarchyLevel": 0
+        },
+        "project": {
+          "self": "https://example.atlassian.net/rest/api/3/project/10000",
+          "id": "10000",
+          "key": "PAY",
+          "name": "Payments",
+          "projectTypeKey": "software",
+          "simplified": false,
+          "avatarUrls": {
+            "48x48": "https://example.atlassian.net/a/48.png",
+            "24x24": "https://example.atlassian.net/a/24.png",
+            "16x16": "https://example.atlassian.net/a/16.png",
+            "32x32": "https://example.atlassian.net/a/32.png"
+          }
+        },
+        "watches": {
+          "self": "https://example.atlassian.net/rest/api/3/issue/PAY-126/watchers",
+          "watchCount": 2,
+          "isWatching": false
+        },
+        "votes": {
+          "self": "https://example.atlassian.net/rest/api/3/issue/PAY-126/votes",
+          "votes": 0,
+          "hasVoted": false
+        }
+      }
+    },
+    {
+      "expand": "operations,versionedRepresentations,editmeta,changelog,renderedFields",
+      "id": "10027",
+      "self": "https://example.atlassian.net/rest/api/3/issue/10027",
+      "key": "PAY-127",
+      "fields": {
+        "summary": "Checkout fails on retry",
+        "status": {
+          "self": "https://example.atlassian.net/rest/api/3/status/3",
+          "description": "",
+          "iconUrl": "https://example.atlassian.net/images/icons/statuses/inprogress.png",
+          "name": "In Progress",
+          "id": "3",
+          "statusCategory": {
+            "self": "https://example.atlassian.net/rest/api/3/statuscategory/4",
+            "id": 4,
+            "key": "indeterminate",
+            "colorName": "yellow",
+            "name": "In Progress"
+          }
+        },
+        "priority": {
+          "self": "https://example.atlassian.net/rest/api/3/priority/2",
+          "iconUrl": "https://example.atlassian.net/images/icons/priorities/high.svg",
+          "name": "High",
+          "id": "2"
+        },
+        "assignee": {
+          "self": "https://example.atlassian.net/rest/api/3/user?accountId=5b10ac8d82e05b22cc7d43",
+          "accountId": "5b10ac8d82e05b22cc7d43",
+          "emailAddress": null,
+          "avatarUrls": {
+            "48x48": "https://avatar.example.com/3/48x48.png",
+            "24x24": "https://avatar.example.com/3/24x24.png",
+            "16x16": "https://avatar.example.com/3/16x16.png",
+            "32x32": "https://avatar.example.com/3/32x32.png"
+          },
+          "displayName": "Ben Okafor",
+          "active": true,
+          "timeZone": "UTC",
+          "accountType": "atlassian"
+        },
+        "reporter": {
+          "self": "https://example.atlassian.net/rest/api/3/user?accountId=5b10ac8d82e05b22cc7d40",
+          "accountId": "5b10ac8d82e05b22cc7d40",
+          "emailAddress": null,
+          "avatarUrls": {
+            "48x48": "https://avatar.example.com/0/48x48.png",
+            "24x24": "https://avatar.example.com/0/24x24.png",
+            "16x16": "https://avatar.example.com/0/16x16.png",
+            "32x32": "https://avatar.example.com/0/32x32.png"
+          },
+          "displayName": "Dana Weiss",
+          "active": true,
+          "timeZone": "UTC",
+          "accountType": "atlassian"
+        },
+        "labels": [],
+        "components": [],
+        "fixVersions": [],
+        "customfield_10010": null,
+        "customfield_10020": null,
+        "customfield_10021": null,
+        "customfield_10030": "",
+        "environment": null,
+        "duedate": null,
+        "created": "2026-11-28T10:00:00.000+0000",
+        "updated": "2026-11-28T12:30:00.000+0000",
+        "issuetype": {
+          "self": "https://example.atlassian.net/rest/api/3/issuetype/10001",
+          "id": "10001",
+          "description": "A problem.",
+          "iconUrl": "https://example.atlassian.net/images/icons/issuetypes/bug.svg",
+          "name": "Bug",
+          "subtask": false,
+          "avatarId": 10303,
+          "hierarchyLevel": 0
+        },
+        "project": {
+          "self": "https://example.atlassian.net/rest/api/3/project/10000",
+          "id": "10000",
+          "key": "PAY",
+          "name": "Payments",
+          "projectTypeKey": "software",
+          "simplified": false,
+          "avatarUrls": {
+            "48x48": "https://example.atlassian.net/a/48.png",
+            "24x24": "https://example.atlassian.net/a/24.png",
+            "16x16": "https://example.atlassian.net/a/16.png",
+            "32x32": "https://example.atlassian.net/a/32.png"
+          }
+        },
+        "watches": {
+          "self": "https://example.atlassian.net/rest/api/3/issue/PAY-127/watchers",
+          "watchCount": 2,
+          "isWatching": false
+        },
+        "votes": {
+          "self": "https://example.atlassian.net/rest/api/3/issue/PAY-127/votes",
+          "votes": 0,
+          "hasVoted": false
+        }
+      }
+    },
+    {
+      "expand": "operations,versionedRepresentations,editmeta,changelog,renderedFields",
+      "id": "10028",
+      "self": "https://example.atlassian.net/rest/api/3/issue/10028",
+      "key": "PAY-128",
+      "fields": {
+        "summary": "Refund webhook duplicated",
+        "status": {
+          "self": "https://example.atlassian.net/rest/api/3/status/3",
+          "description": "",
+          "iconUrl": "https://example.atlassian.net/images/icons/statuses/inprogress.png",
+          "name": "In Progress",
+          "id": "3",
+          "statusCategory": {
+            "self": "https://example.atlassian.net/rest/api/3/statuscategory/4",
+            "id": 4,
+            "key": "indeterminate",
+            "colorName": "yellow",
+            "name": "In Progress"
+          }
+        },
+        "priority": {
+          "self": "https://example.atlassian.net/rest/api/3/priority/2",
+          "iconUrl": "https://example.atlassian.net/images/icons/priorities/high.svg",
+          "name": "Low",
+          "id": "2"
+        },
+        "assignee": {
+          "self": "https://example.atlassian.net/rest/api/3/user?accountId=5b10ac8d82e05b22cc7d40",
+          "accountId": "5b10ac8d82e05b22cc7d40",
+          "emailAddress": null,
+          "avatarUrls": {
+            "48x48": "https://avatar.example.com/0/48x48.png",
+            "24x24": "https://avatar.example.com/0/24x24.png",
+            "16x16": "https://avatar.example.com/0/16x16.png",
+            "32x32": "https://avatar.example.com/0/32x32.png"
+          },
+          "displayName": "Ben Okafor",
+          "active": true,
+          "timeZone": "UTC",
+          "accountType": "atlassian"
+        },
+        "reporter": {
+          "self": "https://example.atlassian.net/rest/api/3/user?accountId=5b10ac8d82e05b22cc7d41",
+          "accountId": "5b10ac8d82e05b22cc7d41",
+          "emailAddress": null,
+          "avatarUrls": {
+            "48x48": "https://avatar.example.com/1/48x48.png",
+            "24x24": "https://avatar.example.com/1/24x24.png",
+            "16x16": "https://avatar.example.com/1/16x16.png",
+            "32x32": "https://avatar.example.com/1/32x32.png"
+          },
+          "displayName": "Chen Li",
+          "active": true,
+          "timeZone": "UTC",
+          "accountType": "atlassian"
+        },
+        "labels": [
+          "payments",
+          "backend"
+        ],
+        "components": [],
+        "fixVersions": [],
+        "customfield_10010": null,
+        "customfield_10020": null,
+        "customfield_10021": null,
+        "customfield_10030": "",
+        "environment": null,
+        "duedate": null,
+        "created": "2026-11-01T10:00:00.000+0000",
+        "updated": "2026-11-01T12:30:00.000+0000",
+        "issuetype": {
+          "self": "https://example.atlassian.net/rest/api/3/issuetype/10001",
+          "id": "10001",
+          "description": "A problem.",
+          "iconUrl": "https://example.atlassian.net/images/icons/issuetypes/bug.svg",
+          "name": "Bug",
+          "subtask": false,
+          "avatarId": 10303,
+          "hierarchyLevel": 0
+        },
+        "project": {
+          "self": "https://example.atlassian.net/rest/api/3/project/10000",
+          "id": "10000",
+          "key": "PAY",
+          "name": "Payments",
+          "projectTypeKey": "software",
+          "simplified": false,
+          "avatarUrls": {
+            "48x48": "https://example.atlassian.net/a/48.png",
+            "24x24": "https://example.atlassian.net/a/24.png",
+            "16x16": "https://example.atlassian.net/a/16.png",
+            "32x32": "https://example.atlassian.net/a/32.png"
+          }
+        },
+        "watches": {
+          "self": "https://example.atlassian.net/rest/api/3/issue/PAY-128/watchers",
+          "watchCount": 2,
+          "isWatching": false
+        },
+        "votes": {
+          "self": "https://example.atlassian.net/rest/api/3/issue/PAY-128/votes",
+          "votes": 0,
+          "hasVoted": false
+        }
+      }
+    },
+    {
+      "expand": "operations,versionedRepresentations,editmeta,changelog,renderedFields",
+      "id": "10029",
+      "self": "https://example.atlassian.net/rest/api/3/issue/10029",
+      "key": "PAY-129",
+      "fields": {
+        "summary": "Card BIN lookup slow",
+        "status": {
+          "self": "https://example.atlassian.net/rest/api/3/status/3",
+          "description": "",
+          "iconUrl": "https://example.atlassian.net/images/icons/statuses/inprogress.png",
+          "name": "In Progress",
+          "id": "3",
+          "statusCategory": {
+            "self": "https://example.atlassian.net/rest/api/3/statuscategory/4",
+            "id": 4,
+            "key": "indeterminate",
+            "colorName": "yellow",
+            "name": "In Progress"
+          }
+        },
+        "priority": {
+          "self": "https://example.atlassian.net/rest/api/3/priority/2",
+          "iconUrl": "https://example.atlassian.net/images/icons/priorities/high.svg",
+          "name": "High",
+          "id": "2"
+        },
+        "assignee": {
+          "self": "https://example.atlassian.net/rest/api/3/user?accountId=5b10ac8d82e05b22cc7d41",
+          "accountId": "5b10ac8d82e05b22cc7d41",
+          "emailAddress": null,
+          "avatarUrls": {
+            "48x48": "https://avatar.example.com/1/48x48.png",
+            "24x24": "https://avatar.example.com/1/24x24.png",
+            "16x16": "https://avatar.example.com/1/16x16.png",
+            "32x32": "https://avatar.example.com/1/32x32.png"
+          },
+          "displayName": "Chen Li",
+          "active": true,
+          "timeZone": "UTC",
+          "accountType": "atlassian"
+        },
+        "reporter": {
+          "self": "https://example.atlassian.net/rest/api/3/user?accountId=5b10ac8d82e05b22cc7d42",
+          "accountId": "5b10ac8d82e05b22cc7d42",
+          "emailAddress": null,
+          "avatarUrls": {
+            "48x48": "https://avatar.example.com/2/48x48.png",
+            "24x24": "https://avatar.example.com/2/24x24.png",
+            "16x16": "https://avatar.example.com/2/16x16.png",
+            "32x32": "https://avatar.example.com/2/32x32.png"
+          },
+          "displayName": "Dana Weiss",
+          "active": true,
+          "timeZone": "UTC",
+          "accountType": "atlassian"
+        },
+        "labels": [
+          "payments",
+          "backend"
+        ],
+        "components": [],
+        "fixVersions": [],
+        "customfield_10010": null,
+        "customfield_10020": null,
+        "customfield_10021": null,
+        "customfield_10030": "",
+        "environment": null,
+        "duedate": null,
+        "created": "2026-11-02T10:00:00.000+0000",
+        "updated": "2026-11-02T12:30:00.000+0000",
+        "issuetype": {
+          "self": "https://example.atlassian.net/rest/api/3/issuetype/10001",
+          "id": "10001",
+          "description": "A problem.",
+          "iconUrl": "https://example.atlassian.net/images/icons/issuetypes/bug.svg",
+          "name": "Bug",
+          "subtask": false,
+          "avatarId": 10303,
+          "hierarchyLevel": 0
+        },
+        "project": {
+          "self": "https://example.atlassian.net/rest/api/3/project/10000",
+          "id": "10000",
+          "key": "PAY",
+          "name": "Payments",
+          "projectTypeKey": "software",
+          "simplified": false,
+          "avatarUrls": {
+            "48x48": "https://example.atlassian.net/a/48.png",
+            "24x24": "https://example.atlassian.net/a/24.png",
+            "16x16": "https://example.atlassian.net/a/16.png",
+            "32x32": "https://example.atlassian.net/a/32.png"
+          }
+        },
+        "watches": {
+          "self": "https://example.atlassian.net/rest/api/3/issue/PAY-129/watchers",
+          "watchCount": 2,
+          "isWatching": false
+        },
+        "votes": {
+          "self": "https://example.atlassian.net/rest/api/3/issue/PAY-129/votes",
+          "votes": 0,
+          "hasVoted": false
+        }
+      }
+    }
+  ]
+}

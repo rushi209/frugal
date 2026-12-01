@@ -1,0 +1,46 @@
+{
+  "name": "frugal-cc",
+  "version": "0.1.0",
+  "description": "Local-only copilot for Claude Code: shrinks MCP tool output, shows spend, flags topic drift. No data leaves your machine.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "frugal": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "SECURITY.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint . && npm run typecheck && node scripts/check-urls.mjs",
+    "test": "npm run build && vitest run",
+    "prepublishOnly": "npm run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OWNER/frugal.git"
+  },
+  "keywords": [
+    "claude-code",
+    "mcp",
+    "cost",
+    "statusline"
+  ],
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@types/node": "22.20.7",
+    "eslint": "10.16.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0",
+    "vitest": "5.1.2"
+  }
+}

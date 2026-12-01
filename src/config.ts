@@ -1,0 +1,175 @@
+// Config load + strict validation + loopback guard. Unknown keys are an error.
+import { configPath } from "./paths.js";
+import { isLoopbackUrl } from "./net.js";
+import * as fs from "node:fs";
+
+export type Price = {
+  inputPerMTok: number;
+  outputPerMTok: number;
+  cacheReadPerMTok: number;
+  cacheWritePerMTok: number;
+};
+
+export type ToolRule = { keepFields?: string[]; skip?: boolean };
+
+export type Config = {
+  monthlyCap: number;
+  currency: string;
+  /** "auto": statusline cost field, else transcript × prices. "transcript": always use your price table. */
+  costSource: "auto" | "statusline" | "transcript";
+  prices: Record<string, Price>;
+  contextWarnTokens: number;
+  driftThreshold: number;
+  jaccardThreshold: number;
+  ollama: { url: string; chatModel: string; embedModel: string; enabled: boolean };
+  compress: {
+    minBytes: number;
+    maxBytes: number;
+    maxArrayItems: number;
+    summarize: boolean;
+    denyKeys: string[];
+    tools: Record<string, ToolRule>;
+  };
+  cache: { ttlHours: number; maxMB: number };
+};
+
+export const DEFAULTS: Config = {
+  monthlyCap: 0,
+  currency: "USD",
+  costSource: "auto",
+  prices: { default: { inputPerMTok: 0, outputPerMTok: 0, cacheReadPerMTok: 0, cacheWritePerMTok: 0 } },
+  contextWarnTokens: 120000,
+  driftThreshold: 0.35,
+  jaccardThreshold: 0.08,
+  ollama: { url: "http://127.0.0.1:11434", chatModel: "qwen3:4b", embedModel: "nomic-embed-text", enabled: true },
+  compress: { minBytes: 2048, maxBytes: 12288, maxArrayItems: 20, summarize: false, denyKeys: [], tools: {} },
+  cache: { ttlHours: 24, maxMB: 200 }
+};
+
+export class ConfigError extends Error {}
+
+type Shape = "number" | "string" | "boolean" | "string[]" | { [k: string]: Shape } | ["record", Shape] | ["enum", string[]];
+
+const PRICE: Shape = { inputPerMTok: "number", outputPerMTok: "number", cacheReadPerMTok: "number", cacheWritePerMTok: "number" };
+
+const SCHEMA: Shape = {
+  monthlyCap: "number",
+  currency: "string",
+  costSource: ["enum", ["auto", "statusline", "transcript"]],
+  prices: ["record", PRICE],
+  contextWarnTokens: "number",
+  driftThreshold: "number",
+  jaccardThreshold: "number",
+  ollama: { url: "string", chatModel: "string", embedModel: "string", enabled: "boolean" },
+  compress: {
+    minBytes: "number",
+    maxBytes: "number",
+    maxArrayItems: "number",
+    summarize: "boolean",
+    denyKeys: "string[]",
+    tools: ["record", { keepFields: "string[]", skip: "boolean" }]
+  },
+  cache: { ttlHours: "number", maxMB: "number" }
+};
+
+function check(v: unknown, shape: Shape, at: string): void {
+  if (shape === "number") {
+    if (typeof v !== "number" || !Number.isFinite(v) || v < 0) throw new ConfigError(`${at}: expected non-negative number`);
+  } else if (shape === "string") {
+    if (typeof v !== "string") throw new ConfigError(`${at}: expected string`);
+  } else if (shape === "boolean") {
+    if (typeof v !== "boolean") throw new ConfigError(`${at}: expected boolean`);
+  } else if (shape === "string[]") {
+    if (!Array.isArray(v) || v.some((x) => typeof x !== "string")) throw new ConfigError(`${at}: expected string array`);
+  } else if (Array.isArray(shape)) {
+    if (shape[0] === "enum") {
+      if (typeof v !== "string" || !(shape[1] as string[]).includes(v))
+        throw new ConfigError(`${at}: expected one of ${(shape[1] as string[]).join(", ")}`);
+      return;
+    }
+    if (typeof v !== "object" || v === null || Array.isArray(v)) throw new ConfigError(`${at}: expected object`);
+    for (const [k, x] of Object.entries(v)) check(x, shape[1] as Shape, `${at}.${k}`);
+  } else {
+    if (typeof v !== "object" || v === null || Array.isArray(v)) throw new ConfigError(`${at}: expected object`);
+    for (const k of Object.keys(v)) if (!(k in shape)) throw new ConfigError(`${at}.${k}: unknown key`);
+    for (const [k, x] of Object.entries(v)) check(x, shape[k] as Shape, `${at}.${k}`);
+  }
+}
+
+function merge<T>(base: T, over: unknown): T {
+  if (typeof over !== "object" || over === null || Array.isArray(over)) return (over ?? base) as T;
+  if (typeof base !== "object" || base === null || Array.isArray(base)) return over as T;
+  const out: Record<string, unknown> = { ...(base as Record<string, unknown>) };
+  for (const [k, v] of Object.entries(over)) out[k] = k in out ? merge(out[k], v) : v;
+  return out as T;
+}
+
+export function validateConfig(raw: unknown): Config {
+  check(raw, SCHEMA, "config");
+  // Price entries may be partial in the file; missing fields default to 0.
+  const r = raw as Partial<Config>;
+  const cfg = merge(DEFAULTS, raw) as Config;
+  if (r.prices) {
+    cfg.prices = { default: DEFAULTS.prices.default!, ...Object.fromEntries(
+      Object.entries(r.prices).map(([k, p]) => [k, { ...DEFAULTS.prices.default!, ...p }])
+    ) };
+  }
+  if (!isLoopbackUrl(cfg.ollama.url)) throw new ConfigError(`config.ollama.url must be a loopback address (got ${cfg.ollama.url})`);
+  if (cfg.driftThreshold > 1 || cfg.jaccardThreshold > 1) throw new ConfigError("config: thresholds must be between 0 and 1");
+  if (cfg.compress.maxBytes < 512) throw new ConfigError("config.compress.maxBytes must be at least 512");
+  return cfg;
+}
+
+export function loadConfig(file = configPath()): Config {
+  let text: string | undefined;
+  try {
+    text = readPrivateFileOrPlain(file);
+  } catch (e) {
+    throw new ConfigError(`cannot read ${file}: ${(e as Error).message}`);
+  }
+  if (text === undefined) return structuredClone(DEFAULTS);
+  let raw: unknown;
+  try {
+    raw = JSON.parse(text);
+  } catch (e) {
+    throw new ConfigError(`${file}: invalid JSON: ${(e as Error).message}`);
+  }
+  return validateConfig(raw);
+}
+
+// The config lives outside the data dir, so use a plain (symlink-refusing) read.
+function readPrivateFileOrPlain(file: string): string | undefined {
+  try {
+    const st = fs.lstatSync(file);
+    if (st.isSymbolicLink()) throw new Error("refusing symlinked config");
+  } catch (e) {
+    if ((e as NodeJS.ErrnoException).code === "ENOENT") return undefined;
+    throw e;
+  }
+  return fs.readFileSync(file, "utf8");
+}
+
+/** Normalise provider-specific model ids (Vertex, Bedrock) to the plain Anthropic id. */
+export function normalizeModel(id: string | undefined): string {
+  if (!id) return "default";
+  let m = id.trim().toLowerCase();
+  m = m.replace(/\[[^\]]*\]$/, ""); // claude-opus-5-5[1m]
+  m = m.replace(/^(?:[a-z]{2}\.)?anthropic\./, ""); // bedrock: us.anthropic.claude-...
+  m = m.replace(/^.*\/models\//, ""); // vertex resource path
+  m = m.replace(/@.*$/, ""); // vertex: claude-sonnet-4-5@20250929
+  m = m.replace(/-v\d+(?::\d+)?$/, ""); // bedrock: -v1:0
+  m = m.replace(/-\d{8}$/, ""); // dated snapshot suffix
+  return m;
+}
+
+export function priceFor(cfg: Config, model: string | undefined): Price {
+  const n = normalizeModel(model);
+  if (cfg.prices[n]) return cfg.prices[n];
+  // Longest configured prefix wins (e.g. "claude-opus" matches "claude-opus-5-5").
+  const keys = Object.keys(cfg.prices).filter((k) => k !== "default" && n.startsWith(k)).sort((a, b) => b.length - a.length);
+  return cfg.prices[keys[0] ?? "default"] ?? DEFAULTS.prices.default!;
+}
+
+export function pricesUnset(cfg: Config): boolean {
+  return Object.values(cfg.prices).every((p) => p.inputPerMTok === 0 && p.outputPerMTok === 0);
+}

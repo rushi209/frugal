@@ -1,0 +1,1332 @@
+{
+  "ok": true,
+  "messages": [
+    {
+      "type": "message",
+      "user": "U01000",
+      "text": "deploy of checkout-api 2.4.1 is rolling",
+      "ts": "173300.00010",
+      "client_msg_id": "c0ffee0-aaaa-bbbb-cccc-dddd0",
+      "team": "T0001",
+      "blocks": [
+        {
+          "type": "rich_text",
+          "block_id": "b0",
+          "elements": [
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "same text again for the rich block"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "reactions": [
+        {
+          "name": "eyes",
+          "users": [
+            "U01001"
+          ],
+          "count": 1
+        }
+      ],
+      "edited": null,
+      "thread_ts": null,
+      "reply_count": 0,
+      "is_locked": false,
+      "attachments": []
+    },
+    {
+      "type": "message",
+      "user": "U01001",
+      "text": "deploy of checkout-api 2.4.1 is rolling",
+      "ts": "173301.00011",
+      "client_msg_id": "c0ffee1-aaaa-bbbb-cccc-dddd1",
+      "team": "T0001",
+      "blocks": [
+        {
+          "type": "rich_text",
+          "block_id": "b1",
+          "elements": [
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "same text again for the rich block"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "reactions": [],
+      "edited": null,
+      "thread_ts": null,
+      "reply_count": 0,
+      "is_locked": false,
+      "attachments": []
+    },
+    {
+      "type": "message",
+      "user": "U01002",
+      "text": "deploy of checkout-api 2.4.1 is rolling",
+      "ts": "173302.00012",
+      "client_msg_id": "c0ffee2-aaaa-bbbb-cccc-dddd2",
+      "team": "T0001",
+      "blocks": [
+        {
+          "type": "rich_text",
+          "block_id": "b2",
+          "elements": [
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "same text again for the rich block"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "reactions": [],
+      "edited": null,
+      "thread_ts": null,
+      "reply_count": 0,
+      "is_locked": false,
+      "attachments": []
+    },
+    {
+      "type": "message",
+      "user": "U01003",
+      "text": "rolled back, error rate back to normal",
+      "ts": "173303.00013",
+      "client_msg_id": "c0ffee3-aaaa-bbbb-cccc-dddd3",
+      "team": "T0001",
+      "blocks": [
+        {
+          "type": "rich_text",
+          "block_id": "b3",
+          "elements": [
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "same text again for the rich block"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "reactions": [],
+      "edited": null,
+      "thread_ts": null,
+      "reply_count": 0,
+      "is_locked": false,
+      "attachments": []
+    },
+    {
+      "type": "message",
+      "user": "U01004",
+      "text": "deploy of checkout-api 2.4.1 is rolling",
+      "ts": "173304.00014",
+      "client_msg_id": "c0ffee4-aaaa-bbbb-cccc-dddd4",
+      "team": "T0001",
+      "blocks": [
+        {
+          "type": "rich_text",
+          "block_id": "b4",
+          "elements": [
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "same text again for the rich block"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "reactions": [
+        {
+          "name": "eyes",
+          "users": [
+            "U01001"
+          ],
+          "count": 1
+        }
+      ],
+      "edited": null,
+      "thread_ts": null,
+      "reply_count": 0,
+      "is_locked": false,
+      "attachments": []
+    },
+    {
+      "type": "message",
+      "user": "U01005",
+      "text": "deploy of checkout-api 2.4.1 is rolling",
+      "ts": "173305.00015",
+      "client_msg_id": "c0ffee5-aaaa-bbbb-cccc-dddd5",
+      "team": "T0001",
+      "blocks": [
+        {
+          "type": "rich_text",
+          "block_id": "b5",
+          "elements": [
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "same text again for the rich block"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "reactions": [],
+      "edited": null,
+      "thread_ts": null,
+      "reply_count": 0,
+      "is_locked": false,
+      "attachments": []
+    },
+    {
+      "type": "message",
+      "user": "U01000",
+      "text": "rolled back, error rate back to normal",
+      "ts": "173306.00016",
+      "client_msg_id": "c0ffee6-aaaa-bbbb-cccc-dddd6",
+      "team": "T0001",
+      "blocks": [
+        {
+          "type": "rich_text",
+          "block_id": "b6",
+          "elements": [
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "same text again for the rich block"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "reactions": [],
+      "edited": null,
+      "thread_ts": null,
+      "reply_count": 0,
+      "is_locked": false,
+      "attachments": []
+    },
+    {
+      "type": "message",
+      "user": "U01001",
+      "text": "deploy of checkout-api 2.4.1 is rolling",
+      "ts": "173307.00017",
+      "client_msg_id": "c0ffee7-aaaa-bbbb-cccc-dddd7",
+      "team": "T0001",
+      "blocks": [
+        {
+          "type": "rich_text",
+          "block_id": "b7",
+          "elements": [
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "same text again for the rich block"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "reactions": [],
+      "edited": null,
+      "thread_ts": null,
+      "reply_count": 0,
+      "is_locked": false,
+      "attachments": []
+    },
+    {
+      "type": "message",
+      "user": "U01002",
+      "text": "deploy of checkout-api 2.4.1 is rolling",
+      "ts": "173308.00018",
+      "client_msg_id": "c0ffee8-aaaa-bbbb-cccc-dddd8",
+      "team": "T0001",
+      "blocks": [
+        {
+          "type": "rich_text",
+          "block_id": "b8",
+          "elements": [
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "same text again for the rich block"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "reactions": [
+        {
+          "name": "eyes",
+          "users": [
+            "U01001"
+          ],
+          "count": 1
+        }
+      ],
+      "edited": null,
+      "thread_ts": null,
+      "reply_count": 0,
+      "is_locked": false,
+      "attachments": []
+    },
+    {
+      "type": "message",
+      "user": "U01003",
+      "text": "deploy of checkout-api 2.4.1 is rolling",
+      "ts": "173309.00019",
+      "client_msg_id": "c0ffee9-aaaa-bbbb-cccc-dddd9",
+      "team": "T0001",
+      "blocks": [
+        {
+          "type": "rich_text",
+          "block_id": "b9",
+          "elements": [
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "same text again for the rich block"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "reactions": [],
+      "edited": null,
+      "thread_ts": null,
+      "reply_count": 0,
+      "is_locked": false,
+      "attachments": []
+    },
+    {
+      "type": "message",
+      "user": "U01004",
+      "text": "deploy of checkout-api 2.4.1 is rolling",
+      "ts": "1733010.000110",
+      "client_msg_id": "c0ffee10-aaaa-bbbb-cccc-dddd10",
+      "team": "T0001",
+      "blocks": [
+        {
+          "type": "rich_text",
+          "block_id": "b10",
+          "elements": [
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "same text again for the rich block"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "reactions": [],
+      "edited": null,
+      "thread_ts": null,
+      "reply_count": 0,
+      "is_locked": false,
+      "attachments": []
+    },
+    {
+      "type": "message",
+      "user": "U01005",
+      "text": "can someone look at PAY-112?",
+      "ts": "1733011.000111",
+      "client_msg_id": "c0ffee11-aaaa-bbbb-cccc-dddd11",
+      "team": "T0001",
+      "blocks": [
+        {
+          "type": "rich_text",
+          "block_id": "b11",
+          "elements": [
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "same text again for the rich block"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "reactions": [],
+      "edited": null,
+      "thread_ts": null,
+      "reply_count": 0,
+      "is_locked": false,
+      "attachments": []
+    },
+    {
+      "type": "message",
+      "user": "U01000",
+      "text": "rolled back, error rate back to normal",
+      "ts": "1733012.000112",
+      "client_msg_id": "c0ffee12-aaaa-bbbb-cccc-dddd12",
+      "team": "T0001",
+      "blocks": [
+        {
+          "type": "rich_text",
+          "block_id": "b12",
+          "elements": [
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "same text again for the rich block"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "reactions": [
+        {
+          "name": "eyes",
+          "users": [
+            "U01001"
+          ],
+          "count": 1
+        }
+      ],
+      "edited": null,
+      "thread_ts": null,
+      "reply_count": 0,
+      "is_locked": false,
+      "attachments": []
+    },
+    {
+      "type": "message",
+      "user": "U01001",
+      "text": "seeing 504s on /v1/charge again",
+      "ts": "1733013.000113",
+      "client_msg_id": "c0ffee13-aaaa-bbbb-cccc-dddd13",
+      "team": "T0001",
+      "blocks": [
+        {
+          "type": "rich_text",
+          "block_id": "b13",
+          "elements": [
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "same text again for the rich block"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "reactions": [],
+      "edited": null,
+      "thread_ts": null,
+      "reply_count": 0,
+      "is_locked": false,
+      "attachments": []
+    },
+    {
+      "type": "message",
+      "user": "U01002",
+      "text": "seeing 504s on /v1/charge again",
+      "ts": "1733014.000114",
+      "client_msg_id": "c0ffee14-aaaa-bbbb-cccc-dddd14",
+      "team": "T0001",
+      "blocks": [
+        {
+          "type": "rich_text",
+          "block_id": "b14",
+          "elements": [
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "same text again for the rich block"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "reactions": [],
+      "edited": null,
+      "thread_ts": null,
+      "reply_count": 0,
+      "is_locked": false,
+      "attachments": []
+    },
+    {
+      "type": "message",
+      "user": "U01003",
+      "text": "rolled back, error rate back to normal",
+      "ts": "1733015.000115",
+      "client_msg_id": "c0ffee15-aaaa-bbbb-cccc-dddd15",
+      "team": "T0001",
+      "blocks": [
+        {
+          "type": "rich_text",
+          "block_id": "b15",
+          "elements": [
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "same text again for the rich block"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "reactions": [],
+      "edited": null,
+      "thread_ts": null,
+      "reply_count": 0,
+      "is_locked": false,
+      "attachments": []
+    },
+    {
+      "type": "message",
+      "user": "U01004",
+      "text": "seeing 504s on /v1/charge again",
+      "ts": "1733016.000116",
+      "client_msg_id": "c0ffee16-aaaa-bbbb-cccc-dddd16",
+      "team": "T0001",
+      "blocks": [
+        {
+          "type": "rich_text",
+          "block_id": "b16",
+          "elements": [
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "same text again for the rich block"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "reactions": [
+        {
+          "name": "eyes",
+          "users": [
+            "U01001"
+          ],
+          "count": 1
+        }
+      ],
+      "edited": null,
+      "thread_ts": null,
+      "reply_count": 0,
+      "is_locked": false,
+      "attachments": []
+    },
+    {
+      "type": "message",
+      "user": "U01005",
+      "text": "rolled back, error rate back to normal",
+      "ts": "1733017.000117",
+      "client_msg_id": "c0ffee17-aaaa-bbbb-cccc-dddd17",
+      "team": "T0001",
+      "blocks": [
+        {
+          "type": "rich_text",
+          "block_id": "b17",
+          "elements": [
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "same text again for the rich block"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "reactions": [],
+      "edited": null,
+      "thread_ts": null,
+      "reply_count": 0,
+      "is_locked": false,
+      "attachments": []
+    },
+    {
+      "type": "message",
+      "user": "U01000",
+      "text": "can someone look at PAY-112?",
+      "ts": "1733018.000118",
+      "client_msg_id": "c0ffee18-aaaa-bbbb-cccc-dddd18",
+      "team": "T0001",
+      "blocks": [
+        {
+          "type": "rich_text",
+          "block_id": "b18",
+          "elements": [
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "same text again for the rich block"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "reactions": [],
+      "edited": null,
+      "thread_ts": null,
+      "reply_count": 0,
+      "is_locked": false,
+      "attachments": []
+    },
+    {
+      "type": "message",
+      "user": "U01001",
+      "text": "rolled back, error rate back to normal",
+      "ts": "1733019.000119",
+      "client_msg_id": "c0ffee19-aaaa-bbbb-cccc-dddd19",
+      "team": "T0001",
+      "blocks": [
+        {
+          "type": "rich_text",
+          "block_id": "b19",
+          "elements": [
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "same text again for the rich block"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "reactions": [],
+      "edited": null,
+      "thread_ts": null,
+      "reply_count": 0,
+      "is_locked": false,
+      "attachments": []
+    },
+    {
+      "type": "message",
+      "user": "U01002",
+      "text": "seeing 504s on /v1/charge again",
+      "ts": "1733020.000120",
+      "client_msg_id": "c0ffee20-aaaa-bbbb-cccc-dddd20",
+      "team": "T0001",
+      "blocks": [
+        {
+          "type": "rich_text",
+          "block_id": "b20",
+          "elements": [
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "same text again for the rich block"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "reactions": [
+        {
+          "name": "eyes",
+          "users": [
+            "U01001"
+          ],
+          "count": 1
+        }
+      ],
+      "edited": null,
+      "thread_ts": null,
+      "reply_count": 0,
+      "is_locked": false,
+      "attachments": []
+    },
+    {
+      "type": "message",
+      "user": "U01003",
+      "text": "deploy of checkout-api 2.4.1 is rolling",
+      "ts": "1733021.000121",
+      "client_msg_id": "c0ffee21-aaaa-bbbb-cccc-dddd21",
+      "team": "T0001",
+      "blocks": [
+        {
+          "type": "rich_text",
+          "block_id": "b21",
+          "elements": [
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "same text again for the rich block"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "reactions": [],
+      "edited": null,
+      "thread_ts": null,
+      "reply_count": 0,
+      "is_locked": false,
+      "attachments": []
+    },
+    {
+      "type": "message",
+      "user": "U01004",
+      "text": "deploy of checkout-api 2.4.1 is rolling",
+      "ts": "1733022.000122",
+      "client_msg_id": "c0ffee22-aaaa-bbbb-cccc-dddd22",
+      "team": "T0001",
+      "blocks": [
+        {
+          "type": "rich_text",
+          "block_id": "b22",
+          "elements": [
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "same text again for the rich block"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "reactions": [],
+      "edited": null,
+      "thread_ts": null,
+      "reply_count": 0,
+      "is_locked": false,
+      "attachments": []
+    },
+    {
+      "type": "message",
+      "user": "U01005",
+      "text": "deploy of checkout-api 2.4.1 is rolling",
+      "ts": "1733023.000123",
+      "client_msg_id": "c0ffee23-aaaa-bbbb-cccc-dddd23",
+      "team": "T0001",
+      "blocks": [
+        {
+          "type": "rich_text",
+          "block_id": "b23",
+          "elements": [
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "same text again for the rich block"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "reactions": [],
+      "edited": null,
+      "thread_ts": null,
+      "reply_count": 0,
+      "is_locked": false,
+      "attachments": []
+    },
+    {
+      "type": "message",
+      "user": "U01000",
+      "text": "seeing 504s on /v1/charge again",
+      "ts": "1733024.000124",
+      "client_msg_id": "c0ffee24-aaaa-bbbb-cccc-dddd24",
+      "team": "T0001",
+      "blocks": [
+        {
+          "type": "rich_text",
+          "block_id": "b24",
+          "elements": [
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "same text again for the rich block"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "reactions": [
+        {
+          "name": "eyes",
+          "users": [
+            "U01001"
+          ],
+          "count": 1
+        }
+      ],
+      "edited": null,
+      "thread_ts": null,
+      "reply_count": 0,
+      "is_locked": false,
+      "attachments": []
+    },
+    {
+      "type": "message",
+      "user": "U01001",
+      "text": "rolled back, error rate back to normal",
+      "ts": "1733025.000125",
+      "client_msg_id": "c0ffee25-aaaa-bbbb-cccc-dddd25",
+      "team": "T0001",
+      "blocks": [
+        {
+          "type": "rich_text",
+          "block_id": "b25",
+          "elements": [
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "same text again for the rich block"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "reactions": [],
+      "edited": null,
+      "thread_ts": null,
+      "reply_count": 0,
+      "is_locked": false,
+      "attachments": []
+    },
+    {
+      "type": "message",
+      "user": "U01002",
+      "text": "deploy of checkout-api 2.4.1 is rolling",
+      "ts": "1733026.000126",
+      "client_msg_id": "c0ffee26-aaaa-bbbb-cccc-dddd26",
+      "team": "T0001",
+      "blocks": [
+        {
+          "type": "rich_text",
+          "block_id": "b26",
+          "elements": [
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "same text again for the rich block"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "reactions": [],
+      "edited": null,
+      "thread_ts": null,
+      "reply_count": 0,
+      "is_locked": false,
+      "attachments": []
+    },
+    {
+      "type": "message",
+      "user": "U01003",
+      "text": "rolled back, error rate back to normal",
+      "ts": "1733027.000127",
+      "client_msg_id": "c0ffee27-aaaa-bbbb-cccc-dddd27",
+      "team": "T0001",
+      "blocks": [
+        {
+          "type": "rich_text",
+          "block_id": "b27",
+          "elements": [
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "same text again for the rich block"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "reactions": [],
+      "edited": null,
+      "thread_ts": null,
+      "reply_count": 0,
+      "is_locked": false,
+      "attachments": []
+    },
+    {
+      "type": "message",
+      "user": "U01004",
+      "text": "rolled back, error rate back to normal",
+      "ts": "1733028.000128",
+      "client_msg_id": "c0ffee28-aaaa-bbbb-cccc-dddd28",
+      "team": "T0001",
+      "blocks": [
+        {
+          "type": "rich_text",
+          "block_id": "b28",
+          "elements": [
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "same text again for the rich block"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "reactions": [
+        {
+          "name": "eyes",
+          "users": [
+            "U01001"
+          ],
+          "count": 1
+        }
+      ],
+      "edited": null,
+      "thread_ts": null,
+      "reply_count": 0,
+      "is_locked": false,
+      "attachments": []
+    },
+    {
+      "type": "message",
+      "user": "U01005",
+      "text": "seeing 504s on /v1/charge again",
+      "ts": "1733029.000129",
+      "client_msg_id": "c0ffee29-aaaa-bbbb-cccc-dddd29",
+      "team": "T0001",
+      "blocks": [
+        {
+          "type": "rich_text",
+          "block_id": "b29",
+          "elements": [
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "same text again for the rich block"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "reactions": [],
+      "edited": null,
+      "thread_ts": null,
+      "reply_count": 0,
+      "is_locked": false,
+      "attachments": []
+    },
+    {
+      "type": "message",
+      "user": "U01000",
+      "text": "deploy of checkout-api 2.4.1 is rolling",
+      "ts": "1733030.000130",
+      "client_msg_id": "c0ffee30-aaaa-bbbb-cccc-dddd30",
+      "team": "T0001",
+      "blocks": [
+        {
+          "type": "rich_text",
+          "block_id": "b30",
+          "elements": [
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "same text again for the rich block"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "reactions": [],
+      "edited": null,
+      "thread_ts": null,
+      "reply_count": 0,
+      "is_locked": false,
+      "attachments": []
+    },
+    {
+      "type": "message",
+      "user": "U01001",
+      "text": "seeing 504s on /v1/charge again",
+      "ts": "1733031.000131",
+      "client_msg_id": "c0ffee31-aaaa-bbbb-cccc-dddd31",
+      "team": "T0001",
+      "blocks": [
+        {
+          "type": "rich_text",
+          "block_id": "b31",
+          "elements": [
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "same text again for the rich block"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "reactions": [],
+      "edited": null,
+      "thread_ts": null,
+      "reply_count": 0,
+      "is_locked": false,
+      "attachments": []
+    },
+    {
+      "type": "message",
+      "user": "U01002",
+      "text": "seeing 504s on /v1/charge again",
+      "ts": "1733032.000132",
+      "client_msg_id": "c0ffee32-aaaa-bbbb-cccc-dddd32",
+      "team": "T0001",
+      "blocks": [
+        {
+          "type": "rich_text",
+          "block_id": "b32",
+          "elements": [
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "same text again for the rich block"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "reactions": [
+        {
+          "name": "eyes",
+          "users": [
+            "U01001"
+          ],
+          "count": 1
+        }
+      ],
+      "edited": null,
+      "thread_ts": null,
+      "reply_count": 0,
+      "is_locked": false,
+      "attachments": []
+    },
+    {
+      "type": "message",
+      "user": "U01003",
+      "text": "rolled back, error rate back to normal",
+      "ts": "1733033.000133",
+      "client_msg_id": "c0ffee33-aaaa-bbbb-cccc-dddd33",
+      "team": "T0001",
+      "blocks": [
+        {
+          "type": "rich_text",
+          "block_id": "b33",
+          "elements": [
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "same text again for the rich block"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "reactions": [],
+      "edited": null,
+      "thread_ts": null,
+      "reply_count": 0,
+      "is_locked": false,
+      "attachments": []
+    },
+    {
+      "type": "message",
+      "user": "U01004",
+      "text": "deploy of checkout-api 2.4.1 is rolling",
+      "ts": "1733034.000134",
+      "client_msg_id": "c0ffee34-aaaa-bbbb-cccc-dddd34",
+      "team": "T0001",
+      "blocks": [
+        {
+          "type": "rich_text",
+          "block_id": "b34",
+          "elements": [
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "same text again for the rich block"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "reactions": [],
+      "edited": null,
+      "thread_ts": null,
+      "reply_count": 0,
+      "is_locked": false,
+      "attachments": []
+    },
+    {
+      "type": "message",
+      "user": "U01005",
+      "text": "rolled back, error rate back to normal",
+      "ts": "1733035.000135",
+      "client_msg_id": "c0ffee35-aaaa-bbbb-cccc-dddd35",
+      "team": "T0001",
+      "blocks": [
+        {
+          "type": "rich_text",
+          "block_id": "b35",
+          "elements": [
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "same text again for the rich block"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "reactions": [],
+      "edited": null,
+      "thread_ts": null,
+      "reply_count": 0,
+      "is_locked": false,
+      "attachments": []
+    },
+    {
+      "type": "message",
+      "user": "U01000",
+      "text": "can someone look at PAY-112?",
+      "ts": "1733036.000136",
+      "client_msg_id": "c0ffee36-aaaa-bbbb-cccc-dddd36",
+      "team": "T0001",
+      "blocks": [
+        {
+          "type": "rich_text",
+          "block_id": "b36",
+          "elements": [
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "same text again for the rich block"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "reactions": [
+        {
+          "name": "eyes",
+          "users": [
+            "U01001"
+          ],
+          "count": 1
+        }
+      ],
+      "edited": null,
+      "thread_ts": null,
+      "reply_count": 0,
+      "is_locked": false,
+      "attachments": []
+    },
+    {
+      "type": "message",
+      "user": "U01001",
+      "text": "seeing 504s on /v1/charge again",
+      "ts": "1733037.000137",
+      "client_msg_id": "c0ffee37-aaaa-bbbb-cccc-dddd37",
+      "team": "T0001",
+      "blocks": [
+        {
+          "type": "rich_text",
+          "block_id": "b37",
+          "elements": [
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "same text again for the rich block"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "reactions": [],
+      "edited": null,
+      "thread_ts": null,
+      "reply_count": 0,
+      "is_locked": false,
+      "attachments": []
+    },
+    {
+      "type": "message",
+      "user": "U01002",
+      "text": "can someone look at PAY-112?",
+      "ts": "1733038.000138",
+      "client_msg_id": "c0ffee38-aaaa-bbbb-cccc-dddd38",
+      "team": "T0001",
+      "blocks": [
+        {
+          "type": "rich_text",
+          "block_id": "b38",
+          "elements": [
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "same text again for the rich block"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "reactions": [],
+      "edited": null,
+      "thread_ts": null,
+      "reply_count": 0,
+      "is_locked": false,
+      "attachments": []
+    },
+    {
+      "type": "message",
+      "user": "U01003",
+      "text": "deploy of checkout-api 2.4.1 is rolling",
+      "ts": "1733039.000139",
+      "client_msg_id": "c0ffee39-aaaa-bbbb-cccc-dddd39",
+      "team": "T0001",
+      "blocks": [
+        {
+          "type": "rich_text",
+          "block_id": "b39",
+          "elements": [
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "same text again for the rich block"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "reactions": [],
+      "edited": null,
+      "thread_ts": null,
+      "reply_count": 0,
+      "is_locked": false,
+      "attachments": []
+    }
+  ],
+  "has_more": true,
+  "pin_count": 0,
+  "channel_actions_ts": null,
+  "channel_actions_count": 0,
+  "response_metadata": {
+    "next_cursor": "bmV4dF90czoxNzMz"
+  }
+}
