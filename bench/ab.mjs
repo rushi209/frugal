@@ -131,7 +131,7 @@ const SCENARIOS = {
     prompt:
       'Research task. (1) Ask DeepWiki (ask_wiki_question, repoName "expressjs/express") how Express decides the order in which middleware runs. ' +
       `(2) Call GitHub search_issues once with query "${RESEARCH_GH.query}" and perPage ${RESEARCH_GH.perPage}. ` +
-      'Answer with ONLY a JSON object: {"middlewareOrder": <one sentence>, "open": <open issues among the returned ones>, "closed": <closed ones>, "mostComments": <issue number with most comments>}',
+      'Answer with ONLY a JSON object: {"middlewareOrder": <one sentence>, "open": <open issues among the returned ones>, "closed": <closed ones>, "mostComments": <the issue NUMBER (not a comment count) of the returned issue with the most comments>}',
     truth: async () => issueStats(dumpGithub(RESEARCH_GH)),
     score: (a, t) => [a.open === t.open, a.closed === t.closed, t.mostComments.includes(a.mostComments), typeof a.middlewareOrder === "string" && a.middlewareOrder.length > 20]
   },
@@ -140,7 +140,7 @@ const SCENARIOS = {
     tools: ["mcp__github__search_issues"],
     prompt:
       `Call the GitHub search_issues tool exactly once with query "${GH_ARGS.query}" and perPage ${GH_ARGS.perPage}. ` +
-      'Then answer with ONLY a JSON object: {"open": <how many of the returned issues are open>, "closed": <how many are closed>, "mostComments": <number of the returned issue with the most comments>}',
+      'Then answer with ONLY a JSON object: {"open": <how many of the returned issues are open>, "closed": <how many are closed>, "mostComments": <the issue NUMBER (e.g. 1234, not a comment count) of the returned issue with the most comments>}',
     truth: githubTruth,
     score: (a, t) => [a.open === t.open, a.closed === t.closed, t.mostComments.includes(a.mostComments)]
   }
