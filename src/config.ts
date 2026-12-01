@@ -1,6 +1,6 @@
 // Config load + strict validation + loopback guard. Unknown keys are an error.
 import { configPath } from "./paths.js";
-import { isLoopbackUrl } from "./net.js";
+import { isLoopbackUrl, isRemoteOllamaModel } from "./net.js";
 import * as fs from "node:fs";
 
 export type Price = {
@@ -115,6 +115,10 @@ export function validateConfig(raw: unknown): Config {
     ) };
   }
   if (!isLoopbackUrl(cfg.ollama.url)) throw new ConfigError(`config.ollama.url must be a loopback address (got ${cfg.ollama.url})`);
+  for (const k of ["chatModel", "embedModel"] as const) {
+    if (isRemoteOllamaModel(cfg.ollama[k]))
+      throw new ConfigError(`config.ollama.${k}: "${cfg.ollama[k]}" is an Ollama cloud model, which sends data to ollama.com. Use a local model.`);
+  }
   if (cfg.driftThreshold > 1 || cfg.jaccardThreshold > 1) throw new ConfigError("config: thresholds must be between 0 and 1");
   if (cfg.compress.maxBytes < 512) throw new ConfigError("config.compress.maxBytes must be at least 512");
   return cfg;

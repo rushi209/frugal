@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isLoopbackUrl, loopbackFetch } from "../src/net.js";
+import { isLoopbackUrl, isRemoteOllamaModel, loopbackFetch } from "../src/net.js";
 import { ConfigError, normalizeModel, priceFor, validateConfig, DEFAULTS } from "../src/config.js";
 
 describe("loopback guard (S1)", () => {
@@ -48,5 +48,20 @@ describe("config", () => {
     expect(priceFor(c, "claude-opus-5-5@2026").inputPerMTok).toBe(7);
     expect(priceFor(c, "claude-opus-4-1").inputPerMTok).toBe(5);
     expect(priceFor(c, "claude-haiku-5-5").inputPerMTok).toBe(0);
+  });
+});
+
+describe("Ollama cloud-model guard (S1)", () => {
+  it.each(["gpt-oss:120b-cloud", "glm-4.6:cloud", "qwen3-coder:480b-cloud", "deepseek-v3.1:671b-cloud", "kimi-k2:1t-cloud", "GPT-OSS:20B-CLOUD"])(
+    "flags %s as remote",
+    (m) => expect(isRemoteOllamaModel(m)).toBe(true)
+  );
+  it.each(["qwen3:4b", "nomic-embed-text", "llama3.2:3b", "mxbai-embed-large:latest", "soundcloud-classifier", "cloudy:7b"])(
+    "treats %s as local",
+    (m) => expect(isRemoteOllamaModel(m)).toBe(false)
+  );
+  it("config refuses cloud models", () => {
+    expect(() => validateConfig({ ollama: { chatModel: "gpt-oss:120b-cloud" } })).toThrow(/cloud model/);
+    expect(() => validateConfig({ ollama: { embedModel: "embed:cloud" } })).toThrow(/cloud model/);
   });
 });

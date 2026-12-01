@@ -61,6 +61,9 @@ export async function doctor(cwd = process.cwd()): Promise<{ text: string; ok: b
         for (const m of [cfg.ollama.chatModel, cfg.ollama.embedModel]) {
           const has = o.models.some((x) => x === m || x === `${m}:latest` || x.split(":")[0] === m);
           if (!has) L.push({ level: "warn", msg: `Ollama model "${m}" not pulled (run: ollama pull ${m})` });
+          const sameModel = (x: string) => x === m || x === `${m}:latest`;
+          if (o.remote.some(sameModel))
+            L.push({ level: "fail", msg: `Ollama model "${m}" is served remotely (Ollama cloud): data would leave this machine. Use a local model.` });
         }
       }
     } else L.push({ level: "info", msg: "Ollama disabled in config: deterministic fallbacks in use" });

@@ -9,4 +9,4 @@ First release.
 - `frugal statusline`: today and month spend against `monthlyCap`, plus context size. Session costs are counted by increase only, with a transcript-based fallback priced from your own table. Vertex and Bedrock model ids are normalised.
 - `frugal hook prompt`: topic drift (Ollama embeddings or keyword Jaccard) and context-bloat notes. Never blocks a prompt.
 - `frugal handoff`, `report`, `doctor`, `init` and `purge`.
-- Security: loopback-only networking, secret redaction, 0700/0600 storage with symlink refusal, fail-open hooks, zero runtime dependencies.
+- Security: loopback-only networking (Ollama cloud models and remote-served aliases are refused), secret redaction, 0700/0600 storage with symlink refusal, fail-open hooks, zero runtime dependencies.

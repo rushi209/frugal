@@ -150,6 +150,7 @@ Many companies launch Claude Code through a wrapper that injects settings and cr
 
 - Price keys match the model id by longest prefix, with `default` as the fallback. Prices default to 0, and frugal never ships guessed prices.
 - `ollama.url` must be a loopback address, or frugal refuses to start.
+- `ollama.chatModel` and `ollama.embedModel` can be any **local** Ollama model. Ollama cloud models (names like `gpt-oss:120b-cloud`) are refused, because the local Ollama sends their prompts to ollama.com. Local aliases of cloud models are detected and refused too, and `frugal doctor` reports them.
 - `compress.tools` keys are exact MCP tool names or prefixes ending in `*`. `{"skip": true}` turns compression off for that tool.
 
 ## Data and privacy

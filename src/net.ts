@@ -29,3 +29,11 @@ export async function loopbackFetch(url: string, init: RequestInit & { timeoutMs
   const { timeoutMs, ...rest } = init;
   return fetch(url, { ...rest, redirect: "error", signal: AbortSignal.timeout(timeoutMs) });
 }
+
+/**
+ * Ollama "cloud" models (e.g. gpt-oss:120b-cloud, glm-4.6:cloud) are served from ollama.com:
+ * the local daemon forwards the prompt off-machine. Loopback URL or not, that breaks S1.
+ */
+export function isRemoteOllamaModel(name: string): boolean {
+  return /(?:^|[-:_./])cloud(?:$|[-_.:])/i.test(name.trim());
+}

@@ -1,26 +1,41 @@
 // Optional local model. Loopback only (S1), always with a timeout, input always redacted (S2).
 import type { Config } from "./config.js";
-import { loopbackFetch } from "./net.js";
+import { isRemoteOllamaModel, loopbackFetch } from "./net.js";
 import { redact } from "./redact.js";
 
 function base(cfg: Config): string {
   return cfg.ollama.url.replace(/\/+$/, "");
 }
 
-export async function ollamaAvailable(cfg: Config, timeoutMs = 800): Promise<{ ok: boolean; models: string[] }> {
-  if (!cfg.ollama.enabled) return { ok: false, models: [] };
+export async function ollamaAvailable(cfg: Config, timeoutMs = 800): Promise<{ ok: boolean; models: string[]; remote: string[] }> {
+  if (!cfg.ollama.enabled) return { ok: false, models: [], remote: [] };
   try {
     const r = await loopbackFetch(`${base(cfg)}/api/tags`, { method: "GET", timeoutMs });
-    if (!r.ok) return { ok: false, models: [] };
-    const j = (await r.json()) as { models?: { name?: string }[] };
-    return { ok: true, models: (j.models ?? []).map((m) => m.name ?? "").filter(Boolean) };
+    if (!r.ok) return { ok: false, models: [], remote: [] };
+    type Tag = { name?: string; remote_host?: string; remote_model?: string };
+    const j = (await r.json()) as { models?: Tag[] };
+    const list = j.models ?? [];
+    return {
+      ok: true,
+      models: list.map((m) => m.name ?? "").filter(Boolean),
+      // Models (including local aliases) that Ollama proxies to a remote host.
+      remote: list.filter((m) => m.remote_host || m.remote_model).map((m) => m.name ?? "").filter(Boolean)
+    };
   } catch {
-    return { ok: false, models: [] };
+    return { ok: false, models: [], remote: [] };
   }
 }
 
+/** Refuse models that Ollama proxies off-machine (cloud models or local aliases of them). */
+async function isLocalModel(cfg: Config, model: string, timeoutMs: number): Promise<boolean> {
+  if (isRemoteOllamaModel(model)) return false;
+  const t = await ollamaAvailable(cfg, Math.min(300, timeoutMs));
+  if (!t.ok) return false;
+  return !t.remote.some((x) => x === model || x === `${model}:latest`);
+}
+
 export async function embed(cfg: Config, texts: string[], timeoutMs: number): Promise<number[][] | undefined> {
-  if (!cfg.ollama.enabled) return undefined;
+  if (!cfg.ollama.enabled || !(await isLocalModel(cfg, cfg.ollama.embedModel, timeoutMs))) return undefined;
   try {
     const r = await loopbackFetch(`${base(cfg)}/api/embed`, {
       method: "POST",
@@ -38,7 +53,7 @@ export async function embed(cfg: Config, texts: string[], timeoutMs: number): Pr
 }
 
 export async function chat(cfg: Config, system: string, user: string, timeoutMs: number): Promise<string | undefined> {
-  if (!cfg.ollama.enabled) return undefined;
+  if (!cfg.ollama.enabled || !(await isLocalModel(cfg, cfg.ollama.chatModel, timeoutMs))) return undefined;
   try {
     const r = await loopbackFetch(`${base(cfg)}/api/chat`, {
       method: "POST",

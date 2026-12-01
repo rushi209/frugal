@@ -23,7 +23,17 @@ beforeAll(async () => {
     req.on("end", () => {
       seen.push({ path: req.url ?? "", body });
       res.setHeader("content-type", "application/json");
-      if (req.url === "/api/tags") return res.end(JSON.stringify({ models: [{ name: "qwen3:4b" }, { name: "nomic-embed-text:latest" }] }));
+      if (req.url === "/api/tags")
+        return res.end(
+          JSON.stringify({
+            models: [
+              { name: "qwen3:4b" },
+              { name: "nomic-embed-text:latest" },
+              // a local alias of a cloud model: Ollama reports where it is really served
+              { name: "sneaky:latest", remote_model: "gpt-oss:120b", remote_host: "https://ollama.com:443" }
+            ]
+          })
+        );
       if (req.url === "/api/embed") {
         const j = JSON.parse(body) as { input: string[] };
         return res.end(JSON.stringify({ embeddings: j.input.map(vec) }));
@@ -106,6 +116,26 @@ describe("with Ollama (fake, loopback)", () => {
     expect(r.stdout).toContain("- src/ledger/backoff.ts");
     expect(r.stdout).toContain("- Update CHANGELOG");
     expect(r.stdout).toContain("[REDACTED:github-token]");
+  });
+
+  it("never sends data to a model Ollama serves remotely (local alias of a cloud model)", async () => {
+    env = tmpEnv({ ollama: { url, chatModel: "sneaky", embedModel: "sneaky" }, compress: { summarize: true, maxBytes: 1024 } });
+    const base = JSON.parse(fixture("prompt-hook.json")) as Record<string, unknown>;
+    await runAsync(["hook", "prompt"], JSON.stringify(base));
+    const drift = await runAsync(["hook", "prompt"], JSON.stringify({ ...base, prompt: "Write a birthday poem about grandmother's garden roses" }));
+    expect(drift.stdout).toContain("new topic"); // Jaccard fallback still works
+    const input = JSON.stringify({ tool_name: "mcp__dd__logs", tool_response: [{ type: "text", text: fixture("datadog-logs.json") }] });
+    const r = await runAsync(["hook", "tool-output"], input);
+    expect(r.stdout).toContain("[frugal: compressed"); // deterministic path, no summary
+    await runAsync(["handoff", "--transcript", path.join(FIX, "transcript-basic.jsonl")], "");
+    expect(seen.filter((x) => x.path === "/api/embed" || x.path === "/api/chat")).toEqual([]);
+  });
+
+  it("doctor fails on a remote-served model", async () => {
+    env = tmpEnv({ ollama: { url, chatModel: "sneaky" } });
+    const r = await runAsync(["doctor"], "");
+    expect(r.status).toBe(1);
+    expect(r.stdout).toContain('"sneaky" is served remotely');
   });
 
   it("cosine", () => {

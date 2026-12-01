@@ -20,7 +20,7 @@ frugal's release-blocking requirements (from the v0.1 spec, §7):
 
 | # | Requirement | How it is enforced |
 |---|---|---|
-| S1 | No outbound network except loopback | All network I/O goes through `src/net.ts` (`loopbackFetch`), which refuses non-loopback URLs and redirects. ESLint bans `http`, `https`, `net`. `scripts/check-urls.mjs` fails CI on non-loopback URLs in `src/`. Tests run with a guard that throws on non-loopback `fetch`. |
+| S1 | No outbound network except loopback | All network I/O goes through `src/net.ts` (`loopbackFetch`), which refuses non-loopback URLs and redirects. ESLint bans `http`, `https`, `net`. `scripts/check-urls.mjs` fails CI on non-loopback URLs in `src/`. Tests run with a guard that throws on non-loopback `fetch`. Ollama cloud models, and local aliases Ollama serves remotely, are refused in config validation and checked again before each call, because the local daemon would forward the data to ollama.com. |
 | S2 | Secret redaction before cache, logs, Ollama | `src/redact.ts`, applied to cached originals, session goals, handoff output and all Ollama inputs. Covered by fixture tests. |
 | S3 | Never execute content | No `child_process`, `eval`, `Function` or `vm` anywhere in `src/` (ESLint rules plus a static test). frugal spawns no processes. |
 | S4 | 0700/0600 permissions, symlinks refused | `src/paths.ts`: `O_NOFOLLOW`, `lstat` checks, atomic writes. Covered by tests. |
