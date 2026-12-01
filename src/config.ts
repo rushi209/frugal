@@ -42,7 +42,8 @@ export const DEFAULTS: Config = {
   driftThreshold: 0.35,
   jaccardThreshold: 0.08,
   ollama: { url: "http://127.0.0.1:11434", chatModel: "qwen3:4b", embedModel: "nomic-embed-text", enabled: true },
-  compress: { minBytes: 2048, maxBytes: 12288, maxArrayItems: 20, summarize: false, denyKeys: [], tools: {} },
+  // Lossless-by-default: no caps. Set maxBytes / maxArrayItems > 0 to opt in to shortening.
+  compress: { minBytes: 2048, maxBytes: 0, maxArrayItems: 0, summarize: false, denyKeys: [], tools: {} },
   cache: { ttlHours: 24, maxMB: 200 }
 };
 
@@ -120,7 +121,8 @@ export function validateConfig(raw: unknown): Config {
       throw new ConfigError(`config.ollama.${k}: "${cfg.ollama[k]}" is an Ollama cloud model, which sends data to ollama.com. Use a local model.`);
   }
   if (cfg.driftThreshold > 1 || cfg.jaccardThreshold > 1) throw new ConfigError("config: thresholds must be between 0 and 1");
-  if (cfg.compress.maxBytes < 512) throw new ConfigError("config.compress.maxBytes must be at least 512");
+  if (cfg.compress.maxBytes !== 0 && cfg.compress.maxBytes < 512)
+    throw new ConfigError("config.compress.maxBytes must be 0 (no cap) or at least 512");
   return cfg;
 }
 

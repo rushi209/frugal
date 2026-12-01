@@ -32,8 +32,8 @@ export default tseslint.config(
     }
   },
   {
-    files: ["test/**", "scripts/**"],
-    languageOptions: { globals: { console: "readonly", process: "readonly" } },
+    files: ["test/**", "scripts/**", "bench/**"],
+    languageOptions: { globals: { console: "readonly", process: "readonly", Buffer: "readonly", performance: "readonly", setTimeout: "readonly" } },
     rules: { "no-restricted-imports": "off" }
   }
 );

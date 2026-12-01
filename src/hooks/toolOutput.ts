@@ -94,19 +94,30 @@ export async function handleToolOutput(input: Record<string, unknown>, cfg: Conf
   };
 
   // Compress each text block, preserving non-text blocks (images etc.) as-is.
-  const pruned = u.blocks.map((b) => (isTextBlock(b) ? { ...b, text: pruneText(redact(b.text), opts) } : b));
-  let joined = pruned.filter(isTextBlock).map((b) => b.text).join("\n");
+  const textOf = (o2: typeof opts) =>
+    u.blocks
+      .filter(isTextBlock)
+      .map((b) => pruneText(redact(b.text), o2))
+      .join("\n");
+  let joined = textOf(opts);
 
-  if (cfg.compress.summarize && byteLen(joined) > cfg.compress.maxBytes) {
-    const s = await chat(cfg, SUMMARIZE_SYSTEM, joined.slice(0, 200_000), 15_000);
-    if (s) joined = s;
+  if (cfg.compress.summarize && cfg.compress.maxBytes > 0) {
+    // Summarize when pruning alone (before fitting to size) cannot get under maxBytes.
+    const full = textOf({ ...opts, maxBytes: Number.MAX_SAFE_INTEGER });
+    if (byteLen(full) > cfg.compress.maxBytes) {
+      const s = await chat(cfg, SUMMARIZE_SYSTEM, full.slice(0, 200_000), 15_000);
+      if (s) joined = s;
+    }
   }
   const finalText = capBytes(joined, cfg.compress.maxBytes);
   const bytesOut = byteLen(finalText);
   if (bytesOut >= bytesIn * 0.9) return undefined; // not worth it; leave untouched
 
   const id = putOriginal(tool, safeOriginal);
-  const note = `[frugal: compressed ${fmtKB(bytesIn)} → ${fmtKB(bytesOut)}. Full output: call frugal_fetch with id "${id}"]`;
+  const shortened = /…\d+ more"|…\[\+\d+ chars\]|…\[frugal: truncated\]/.test(finalText);
+  const note = `[frugal: compressed ${fmtKB(bytesIn)} → ${fmtKB(bytesOut)}.${
+    shortened ? " Some lists/strings are shortened (marked …); if you need every item or full text," : ""
+  } Full output: call frugal_fetch with id "${id}"]`;
 
   // Single text block replaces all original text blocks (in the position of the first one).
   const out: unknown[] = [];

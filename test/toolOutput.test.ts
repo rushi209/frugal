@@ -38,7 +38,7 @@ describe("PostToolUse hook: tool-output", () => {
     expect(blocks).toHaveLength(1);
     const text = blocks[0]!.text;
     expect(Buffer.byteLength(text)).toBeLessThan(raw.length / 2);
-    const m = /\[frugal: compressed ([\d.]+)KB → ([\d.]+)KB\. Full output: call frugal_fetch with id "([0-9a-f]{64})"\]/.exec(text);
+    const m = /\[frugal: compressed ([\d.]+)KB → ([\d.]+)KB\.[^\]]* Full output: call frugal_fetch with id "([0-9a-f]{64})"\]/.exec(text);
     expect(m).not.toBeNull();
 
     // Fetch the original back through a real MCP client talking to `frugal mcp`.

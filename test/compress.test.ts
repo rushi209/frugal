@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { byteLen, compressText, pruneText } from "../src/compress.js";
+import { byteLen, compressText, fitJson, pruneText } from "../src/compress.js";
 import { fixture } from "./helpers.js";
 
 const opts = { maxBytes: 12288, maxArrayItems: 20, denyKeys: [] as string[] };
@@ -46,5 +46,50 @@ describe("compress pipeline", () => {
     expect(byteLen(out)).toBeLessThanOrEqual(600);
     expect(out).not.toContain("�");
     expect(out).toContain("[frugal: truncated]");
+  });
+});
+
+describe("generic noise rules", () => {
+  it("drops all-zero counter blocks, api url next to html_url, surrogate ids next to human ids", () => {
+    const raw = JSON.stringify({
+      number: 7, id: 123456, title: "t", html_url: "h", url: "api",
+      reactions: { total_count: 0, "+1": 0, heart: 0 },
+      stats: { passed: 0, failed: 2 },
+      user: { login: "ana", id: 9 },
+      label: { name: "bug", id: 5 },
+      issue: { key: "PAY-1", id: "10001" }
+    });
+    expect(JSON.parse(pruneText(raw, opts))).toEqual({
+      number: 7, title: "t", html_url: "h",
+      stats: { passed: 0, failed: 2 },
+      user: { login: "ana" },
+      label: { name: "bug", id: 5 },
+      issue: { key: "PAY-1" }
+    });
+  });
+});
+
+describe("fitJson: structural fit instead of byte cut", () => {
+  const records = Array.from({ length: 30 }, (_, i) => ({ number: i, title: `issue ${i}`, body: "x".repeat(3000) }));
+
+  it("shortens long strings first and keeps every record when that is enough", () => {
+    const out = JSON.parse(fitJson(records, { ...opts, maxArrayItems: 30, maxBytes: 12000 })) as { number: number; body: string }[];
+    expect(out).toHaveLength(30);
+    expect(out[0]!.body).toMatch(/…\[\+\d+ chars\]$/);
+  });
+
+  it("then keeps as many whole records as fit, with a count marker", () => {
+    const s = fitJson(records, { ...opts, maxBytes: 1500 });
+    expect(byteLen(s)).toBeLessThanOrEqual(1500);
+    const out = JSON.parse(s) as unknown[];
+    expect(out.at(-1)).toMatch(/^…\d+ more$/);
+    const kept = out.length - 1;
+    expect(Number(/\d+/.exec(out.at(-1) as string)![0]) + kept).toBe(30);
+  });
+
+  it("always returns valid JSON for the fixtures", () => {
+    for (const f of ["jira-search.json", "datadog-logs.json", "slack-history.json"]) {
+      expect(() => JSON.parse(compressText(fixture(f), opts))).not.toThrow();
+    }
   });
 });

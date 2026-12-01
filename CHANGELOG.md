@@ -4,7 +4,7 @@
 
 First release.
 
-- `frugal hook tool-output`: a `PostToolUse` hook that compresses MCP tool output (prune nulls, empties and noise keys, per-tool allow lists, array truncation, ANSI/whitespace cleanup, byte cap, optional local summarization). It works with any MCP transport.
+- `frugal hook tool-output`: a `PostToolUse` hook that removes noise from MCP tool output: nulls and empties, noise keys, duplicate API URLs, surrogate ids, all-zero counters, ANSI codes and whitespace. It works with any MCP transport and is lossless by default. Size caps (structural fit) and local summarization are opt-in.
 - `frugal mcp`: stdio MCP server with `frugal_fetch`, which returns cached originals (redacted), paged.
 - `frugal statusline`: today and month spend against `monthlyCap`, plus context size. Session costs are counted by increase only, with a transcript-based fallback priced from your own table. Vertex and Bedrock model ids are normalised.
 - `frugal hook prompt`: topic drift (Ollama embeddings or keyword Jaccard) and context-bloat notes. Never blocks a prompt.

@@ -50,22 +50,38 @@ If you already have a status line, `frugal init` prints a one-line `sh -c` comma
 
 frugal is registered as a `PostToolUse` hook for `mcp__*` tools. Claude Code hands it each MCP result after the call. frugal returns a smaller version through `updatedMCPToolOutput`, and Claude Code passes that version to the model instead. Because this happens after the call, it works the same for **stdio, HTTP/SSE and wrapper- or admin-managed MCP servers**, and your MCP config stays as it is.
 
-Outputs over `minBytes` (2 KB) go through these steps:
+By default frugal is **lossless about content**: it removes noise and never shortens data. Outputs over `minBytes` (2 KB) go through these steps:
 
-1. Parse JSON. Non-JSON text skips to step 6.
+1. Parse JSON. Non-JSON text skips to step 5.
 2. Drop `null`, `""`, `[]` and `{}`.
-3. Drop noise keys: `avatarUrls`, `self`, `_links`, `iconUrl`, `expand`, `node_id`, `*_url` when an `html_url` sibling exists, plus your own `denyKeys`.
-4. Apply the per-tool `keepFields` allow list, if configured.
-5. Truncate arrays longer than 20 items, adding a `"…N more"` marker.
-6. Strip ANSI codes and collapse whitespace.
-7. Cap the result at `maxBytes` (12 KB).
+3. Drop noise:
+   - keys `avatarUrls`, `self`, `_links`, `iconUrl`, `expand` and `node_id`, plus your own `denyKeys`
+   - API links (`url`, `*_url`) when an `html_url` sibling exists
+   - numeric surrogate `id`s next to a human-readable id (`number`, `key`, `login`, `slug`)
+   - counter blocks that are all zero, such as unused reaction counts
+4. Apply the per-tool `keepFields` allow list, if you configure one.
+5. Strip ANSI codes, collapse whitespace and write JSON compactly.
 
-On the test fixtures, Jira shrinks 90%, Datadog 82% and Slack 76%. If the output is still too large and `summarize: true` is set, the local model summarizes it (15 s timeout).
+If the result isn't at least 10% smaller, frugal leaves the output untouched.
 
-The compressed result ends with one line:
+Shortening is **opt-in**. Set `maxBytes` and optionally `maxArrayItems` above 0 and frugal fits the JSON under that size by shortening long strings first, then keeping as many whole records as fit (marked `…N more`). Every record then still has its ids and titles. With a cap set, `summarize: true` makes the local model summarize instead.
+
+Measured with the default lossless settings:
+
+| Payload | Raw | Sent to the model | Saved |
+|---|---|---|---|
+| Jira-style search (fixture, compact JSON) | 81.6 KB | 25.9 KB | 68% |
+| Datadog-style logs (fixture, compact JSON) | 38.0 KB | 33.6 KB | 12% |
+| Slack-style history (fixture, compact JSON) | 17.3 KB | 14.9 KB | 14% |
+| GitHub MCP `search_issues` (real) | 135.7 KB | 86.8 KB | 36% |
+| GitHub MCP `list_issues`, `list_commits`, `list_pull_requests` (real) | 38–77 KB | unchanged | under 10%, left untouched |
+
+Savings depend on how much noise a server sends. Raw REST passthroughs (typical of Jira and Confluence tools) shrink a lot. Servers that already trim their output (like GitHub's official one) shrink little, and frugal leaves them alone. Servers that pretty-print JSON gain another 30–45% from compact JSON.
+
+When frugal changes an output, it adds one line:
 
 ```
-[frugal: compressed 116.6KB → 12.0KB. Full output: call frugal_fetch with id "<sha256>"]
+[frugal: compressed 116.6KB → 25.9KB. Full output: call frugal_fetch with id "<sha256>"]
 ```
 
 `frugal_fetch` is served by `frugal mcp`, a tiny stdio MCP server. It returns the original output, paged for large outputs. Originals are kept for 24 h (`cache.ttlHours`), up to 200 MB.
@@ -141,7 +157,7 @@ Many companies launch Claude Code through a wrapper that injects settings and cr
   "jaccardThreshold": 0.08,
   "ollama": { "url": "http://127.0.0.1:11434", "chatModel": "qwen3:4b", "embedModel": "nomic-embed-text", "enabled": true },
   "compress": {
-    "minBytes": 2048, "maxBytes": 12288, "maxArrayItems": 20, "summarize": false, "denyKeys": [],
+    "minBytes": 2048, "maxBytes": 0, "maxArrayItems": 0, "summarize": false, "denyKeys": [],
     "tools": { "mcp__jira__*": { "keepFields": ["key", "summary", "status", "name", "assignee", "displayName", "updated"] } }
   },
   "cache": { "ttlHours": 24, "maxMB": 200 }
@@ -189,6 +205,7 @@ Tests run offline. A guard in `test/setup.ts` makes any non-loopback `fetch` thr
 
 - **Compression is done in a `PostToolUse` hook, not a stdio `mcp-proxy`.** The proxy only covered stdio servers you configure yourself. The hook covers remote HTTP servers (Atlassian, Datadog and Slack ship these) and servers injected by wrappers or admins. Because frugal no longer launches any process, there is no `child_process` anywhere in the code.
 - **Zero runtime dependencies** instead of `@modelcontextprotocol/sdk`. The SDK brings in express, hono and others. `frugal mcp` implements the few JSON-RPC methods it needs, and the SDK is used in tests to check compatibility.
+- **Lossless by default.** The spec's defaults (20 array items, 12 KB cap) cut real data: on GitHub's `search_issues`, only 1 of 30 issues stayed visible. Caps are now opt-in (`0` = off), and with a cap set, frugal shortens strings and drops whole records rather than cutting bytes.
 - Config: `proxy` is renamed `compress`. Added `costSource`, `jaccardThreshold` and `prices.*.cacheWritePerMTok`. `monthlyCap` defaults to 0 (unset), not 250.
 - Requires Node 22 or later instead of 20.
 
