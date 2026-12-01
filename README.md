@@ -16,7 +16,7 @@ It never wraps, launches or patches Claude Code, never blocks a prompt, and neve
 Requires **Node 22 or later**. (Node 20 reached end of life in April 2026.)
 
 ```bash
-npm install -g frugal-cc
+npm install -g @frugalhq/frugal
 frugal init      # prints snippets to paste; edits nothing
 frugal doctor    # checks config, permissions, Ollama and your Claude Code setup
 ```

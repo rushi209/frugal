@@ -1,5 +1,5 @@
 {
-  "name": "frugal-cc",
+  "name": "@frugalhq/frugal",
   "version": "0.1.0",
   "description": "Local-only copilot for Claude Code: shrinks MCP tool output, shows spend, flags topic drift. No data leaves your machine.",
   "license": "MIT",
@@ -46,5 +46,9 @@
   "homepage": "https://github.com/rushi209/frugal",
   "bugs": {
     "url": "https://github.com/rushi209/frugal/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }
