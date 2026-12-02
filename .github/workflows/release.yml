@@ -36,7 +36,7 @@ jobs:
       - name: checksums
         run: cd out && sha256sum * > SHA256SUMS && cat SHA256SUMS
       - name: publish to npm (trusted publishing via OIDC, no token; provenance is automatic)
-        run: npm publish out/*.tgz --provenance --access public
+        run: npm publish ./out/*.tgz --provenance --access public
       - uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         with:
           files: out/*
