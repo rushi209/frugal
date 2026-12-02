@@ -62,6 +62,16 @@ export function readSpilledOutput(resp: string, input: Record<string, unknown>):
   }
 }
 
+/**
+ * MCP tools whose output is file content (filesystem servers, GitHub get_file_contents, …).
+ * Claude can copy exact text from these into edits, so frugal never rewrites them.
+ */
+export function returnsFileContents(tool: string): boolean {
+  const name = tool.split("__").pop() ?? tool;
+  return /(^|_)(read|get|cat|view|open|show|download)_?(text_|media_|multiple_)?(files?|file_contents?|contents?|blob|source|raw)(_|$)/i.test(name) ||
+    /^(read|cat|view)$/i.test(name);
+}
+
 function matchRule(cfg: Config, tool: string) {
   if (cfg.compress.tools[tool]) return cfg.compress.tools[tool];
   for (const [pat, rule] of Object.entries(cfg.compress.tools)) {
@@ -75,6 +85,7 @@ export async function handleToolOutput(input: Record<string, unknown>, cfg: Conf
   const tool = str(input.tool_name) ?? "";
   if (!tool.startsWith("mcp__")) return undefined;
   if (tool.endsWith("__frugal_fetch")) return undefined; // never compress our own escape hatch
+  if (returnsFileContents(tool)) return undefined; // Claude may copy exact text from these into edits
   const rule = matchRule(cfg, tool);
   if (rule?.skip) return undefined;
 
@@ -124,9 +135,11 @@ export async function handleToolOutput(input: Record<string, unknown>, cfg: Conf
 
   const id = putOriginal(tool, safeOriginal);
   const shortened = /…\d+ more"|…\[\+\d+ chars\]|…\[frugal: truncated\]/.test(finalText);
+  const tagCount = (t: string) => (t.match(/<\/?[a-z][a-z0-9:-]*[\s>/]/gi) ?? []).length;
+  const htmlConverted = tagCount(original) >= 10 && tagCount(finalText) < tagCount(original) / 2;
   const note = `[frugal: compressed ${fmtKB(bytesIn)} → ${fmtKB(bytesOut)}.${
     shortened ? " Some lists/strings are shortened (marked …); if you need every item or full text," : ""
-  } Full output: call frugal_fetch with id "${id}"]`;
+  }${htmlConverted ? " HTML was converted to text; before editing or re-saving this content, fetch the original markup." : ""} Full output: call frugal_fetch with id "${id}"]`;
 
   // Single text block replaces all original text blocks (in the position of the first one).
   const out: unknown[] = [];

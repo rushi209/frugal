@@ -33,8 +33,14 @@ describe("compress pipeline", () => {
     expect(out).toEqual({ issues: [{ key: "A-1", fields: { summary: "s", status: { name: "Done" } } }] });
   });
 
-  it("strips ANSI and collapses whitespace in non-JSON text", () => {
-    expect(pruneText("\u001b[31mERR\u001b[0m   a\t\tb\n\n\n\nc  ", opts)).toBe("ERR a b\n\nc");
+  it("strips ANSI, trailing spaces and extra blank lines, but never spacing inside a line", () => {
+    expect(pruneText("\u001b[31mERR\u001b[0m   a\t\tb  \n\n\n\n\nc  ", opts)).toBe("ERR   a\t\tb\n\n\nc");
+  });
+
+  it("keeps code indentation inside JSON strings", () => {
+    const code = "def f():\n    if x:\n        return 1\n";
+    const raw = JSON.stringify({ items: [{ path: "a.py", snippet: code, extra: null }] });
+    expect(JSON.parse(pruneText(raw, opts)).items[0].snippet).toBe(code);
   });
 
   it("leaves non-JSON alone apart from whitespace", () => {

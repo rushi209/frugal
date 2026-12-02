@@ -65,14 +65,17 @@ function prune(v: unknown, o: CompressOptions, deny: Set<string>, keep: Set<stri
   return v;
 }
 
+/**
+ * Conservative, content-preserving cleanup: ANSI codes, CRLF, trailing whitespace, runs of 3+
+ * blank lines. Never touches spacing inside a line, so code indentation and alignment survive.
+ */
 export function cleanText(s: string): string {
   return s
     .replace(ANSI, "")
     .replace(/\r\n?/g, "\n")
     .replace(/[ \t\f\v]+\n/g, "\n")
-    .replace(/[ \t\f\v]{2,}/g, " ")
-    .replace(/\n{3,}/g, "\n\n")
-    .trim();
+    .replace(/[ \t\f\v]+$/, "")
+    .replace(/\n{4,}/g, "\n\n\n");
 }
 
 export function capBytes(s: string, max: number): string {

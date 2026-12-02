@@ -102,6 +102,14 @@ describe("PostToolUse hook: tool-output", () => {
     expect(r.stdout).toBe("");
   });
 
+  it.each(["mcp__filesystem__read_text_file", "mcp__filesystem__read_multiple_files", "mcp__github__get_file_contents"])(
+    "never rewrites file contents from %s",
+    (tool) => {
+      const file = "same   spacing\n".repeat(400) + JSON.stringify({ a: null, self: "x".repeat(3000) });
+      expect(run(["hook", "tool-output"], hookInput(tool, [{ type: "text", text: file }]), env).stdout).toBe("");
+    }
+  );
+
   it("honours per-tool skip rules", () => {
     env = tmpEnv({ ollama: { enabled: false }, compress: { tools: { "mcp__jira__*": { skip: true } } } });
     const r = run(["hook", "tool-output"], hookInput("mcp__jira__search", [{ type: "text", text: fixture("jira-search.json") }]), env);
@@ -139,7 +147,7 @@ describe("oversized results spilled to a file by Claude Code", () => {
     // ~300KB JSON that prunes to ~150KB: well compressed, but still over 25k tokens
     const rows = Array.from({ length: 300 }, (_, i) => ({ i, text: "x".repeat(480), a: null, b: "", c: [], d: {}, self: "https://x/" + "y".repeat(400) }));
     fs.writeFileSync(f, JSON.stringify(rows));
-    const input = JSON.stringify({ session_id: "sess-1", transcript_path: tr, tool_name: "mcp__docs__read", tool_response: pointer(f) });
+    const input = JSON.stringify({ session_id: "sess-1", transcript_path: tr, tool_name: "mcp__docs__search", tool_response: pointer(f) });
     expect(run(["hook", "tool-output"], input, env).stdout).toBe("");
     // a higher limit lets it through
     const r = run(["hook", "tool-output"], input, env, { MAX_MCP_OUTPUT_TOKENS: "200000" });
