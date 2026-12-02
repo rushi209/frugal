@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 370" width="760" height="370" role="img" aria-labelledby="t d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="t">Public agent benchmarks: total cost and tasks solved, without vs with frugal</title>
+<desc id="d">MCPMark Sonnet 5.5: baseline $2.90 solved 20/20, frugal $2.98 solved 20/20. MCPMark Opus 5.5: baseline $5.92 solved 19/20, frugal $5.14 solved 19/20. Terminal-Bench 2.1 Sonnet 5.5: baseline $3.00 solved 16/20, frugal $2.71 solved 16/20. Terminal-Bench 2.1 Opus 5.5: baseline $6.00 solved 15/20, frugal $5.54 solved 17/20. SWE-bench Verified Sonnet 5.5: baseline $0.81 solved 9/10, frugal $0.64 solved 9/10. SWE-bench Verified Opus 5.5: baseline $1.89 solved 10/10, frugal $1.74 solved 10/10</desc>
+<style>
+  .bg{fill:#fcfcfb} .t1{fill:#0b0b0b} .t2{fill:#52514e} .grid{stroke:#e4e3df;stroke-width:1} .axis{stroke:#bdbcb6;stroke-width:1}
+  .s1{fill:#2a78d6} .s2{fill:#eb6834}
+  @media (prefers-color-scheme: dark){ .bg{fill:#1a1a19} .t1{fill:#f0efec} .t2{fill:#c3c2b7} .grid{stroke:#2f2f2d} .axis{stroke:#4a4a47} .s1{fill:#3987e5} .s2{fill:#d95926} }
+  text{font-size:12px} .h{font-size:15px;font-weight:600} .m{font-size:13px;font-weight:600} .v{font-variant-numeric:tabular-nums;font-size:11px}
+</style>
+<rect class="bg" width="760" height="370" rx="8"/>
+<text class="t1 h" x="16" y="26">Public benchmarks: total cost (USD) and tasks solved — accuracy held</text>
+<rect class="s1" x="16" y="38" width="12" height="12" rx="3"/><text class="t2" x="34" y="48">Without frugal</text><rect class="s2" x="140" y="38" width="12" height="12" rx="3"/><text class="t2" x="158" y="48">With frugal</text>
+<line class="axis" x1="210" y1="70" x2="210" y2="334"/>
+<text class="t2 v" x="210" y="350" text-anchor="middle">$0</text>
+<line class="grid" x1="306" y1="70" x2="306" y2="334"/>
+<text class="t2 v" x="306" y="350" text-anchor="middle">$2</text>
+<line class="grid" x1="402" y1="70" x2="402" y2="334"/>
+<text class="t2 v" x="402" y="350" text-anchor="middle">$4</text>
+<line class="grid" x1="498" y1="70" x2="498" y2="334"/>
+<text class="t2 v" x="498" y="350" text-anchor="middle">$6</text>
+<line class="grid" x1="594" y1="70" x2="594" y2="334"/>
+<text class="t2 v" x="594" y="350" text-anchor="middle">$8</text>
+<text class="t1" x="16" y="93">MCPMark · Sonnet 5.5</text>
+<path class="s1" d="M210,76 h135.36478879999996 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-135.36478879999996 z"/>
+<text class="t2 v" x="353.3647887999999" y="87">$2.90 · 20/20 solved</text>
+<path class="s2" d="M210,92 h138.9080528 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-138.9080528 z"/>
+<text class="t2 v" x="356.9080528" y="103">$2.98 · 20/20 solved</text>
+<text class="t1" x="16" y="137">MCPMark · Opus 5.5</text>
+<path class="s1" d="M210,120 h280.0829216 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-280.0829216 z"/>
+<text class="t2 v" x="498.0829216" y="131">$5.92 · 19/20 solved</text>
+<path class="s2" d="M210,136 h242.77481600000002 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-242.77481600000002 z"/>
+<text class="t2 v" x="460.774816" y="147">$5.14 · 19/20 solved</text>
+<text class="t1" x="16" y="181">Terminal-Bench 2.1 · Sonnet 5.5</text>
+<path class="s1" d="M210,164 h139.9110032 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-139.9110032 z"/>
+<text class="t2 v" x="357.9110032" y="175">$3.00 · 16/20 solved</text>
+<path class="s2" d="M210,180 h126.07203200000001 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-126.07203200000001 z"/>
+<text class="t2 v" x="344.07203200000004" y="191">$2.71 · 16/20 solved</text>
+<text class="t1" x="16" y="225">Terminal-Bench 2.1 · Opus 5.5</text>
+<path class="s1" d="M210,208 h284.2135184 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-284.2135184 z"/>
+<text class="t2 v" x="502.2135184" y="219">$6.00 · 15/20 solved</text>
+<path class="s2" d="M210,224 h261.6893216000001 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-261.6893216000001 z"/>
+<text class="t2 v" x="479.6893216000001" y="235">$5.54 · 17/20 solved</text>
+<text class="t1" x="16" y="269">SWE-bench Verified · Sonnet 5.5</text>
+<path class="s1" d="M210,252 h35.0297456 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-35.0297456 z"/>
+<text class="t2 v" x="253.0297456" y="263">$0.81 · 9/10 solved</text>
+<path class="s2" d="M210,268 h26.825792 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-26.825792 z"/>
+<text class="t2 v" x="244.825792" y="279">$0.64 · 9/10 solved</text>
+<text class="t1" x="16" y="313">SWE-bench Verified · Opus 5.5</text>
+<path class="s1" d="M210,296 h86.5199744 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-86.5199744 z"/>
+<text class="t2 v" x="304.5199744" y="307">$1.89 · 10/10 solved</text>
+<path class="s2" d="M210,312 h79.3900256 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-79.3900256 z"/>
+<text class="t2 v" x="297.3900256" y="323">$1.74 · 10/10 solved</text>
+</svg>

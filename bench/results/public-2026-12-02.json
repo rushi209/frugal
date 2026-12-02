@@ -1,0 +1,1967 @@
+{
+ "meta": {
+  "date": "2026-12-02",
+  "claudeCode": "2.1.334",
+  "models": {
+   "sonnet": "claude-sonnet-5-5",
+   "opus": "claude-opus-5-5"
+  },
+  "note": "Per-task results. Terminal-Bench 2.1 (20 tasks) and SWE-bench Verified (10 tasks) via Harbor 0.27.0; MCPMark local filesystem+postgres (20 tasks). One trial per task per variant."
+ },
+ "benchmarks": {
+  "MCPMark (local: filesystem + postgres)": {
+   "sonnet/caveman": {
+    "filesystem/votenet__requirements_writing": {
+     "solved": true,
+     "cost": 0.0664998,
+     "tokens": 140999,
+     "error": false
+    },
+    "filesystem/desktop_template__contact_information": {
+     "solved": true,
+     "cost": 0.11549080000000002,
+     "tokens": 209027,
+     "error": false
+    },
+    "filesystem/file_context__file_merging": {
+     "solved": true,
+     "cost": 0.0765072,
+     "tokens": 166902,
+     "error": false
+    },
+    "filesystem/desktop__timeline_extraction": {
+     "solved": false,
+     "cost": 0.2136883,
+     "tokens": 199893,
+     "error": false
+    },
+    "filesystem/student_database__english_talent": {
+     "solved": true,
+     "cost": 0.6777316,
+     "tokens": 882447,
+     "error": false
+    },
+    "filesystem/votenet__debugging": {
+     "solved": true,
+     "cost": 0.1059425,
+     "tokens": 158131,
+     "error": false
+    },
+    "filesystem/votenet__dataset_comparison": {
+     "solved": true,
+     "cost": 0.3115325,
+     "tokens": 462450,
+     "error": false
+    },
+    "filesystem/threestudio__output_analysis": {
+     "solved": true,
+     "cost": 0.1556059,
+     "tokens": 232088,
+     "error": false
+    },
+    "filesystem/desktop_template__file_arrangement": {
+     "solved": true,
+     "cost": 0.1795759,
+     "tokens": 260505,
+     "error": false
+    },
+    "filesystem/file_context__duplicates_searching": {
+     "solved": true,
+     "cost": 0.142122,
+     "tokens": 213871,
+     "error": false
+    },
+    "postgres/chinook__employee_hierarchy_management": {
+     "solved": true,
+     "cost": 0.0794932,
+     "tokens": 113201,
+     "error": false
+    },
+    "postgres/sports__team_roster_management": {
+     "solved": true,
+     "cost": 0.1460436,
+     "tokens": 286284,
+     "error": false
+    },
+    "postgres/dvdrental__customer_analytics_optimization": {
+     "solved": true,
+     "cost": 0.09678149999999999,
+     "tokens": 144617,
+     "error": false
+    },
+    "postgres/lego__database_security_policies": {
+     "solved": true,
+     "cost": 0.121006,
+     "tokens": 235416,
+     "error": false
+    },
+    "postgres/employees__employee_performance_analysis": {
+     "solved": true,
+     "cost": 0.07612630000000001,
+     "tokens": 110666,
+     "error": false
+    },
+    "postgres/sports__participant_report_optimization": {
+     "solved": true,
+     "cost": 0.0790369,
+     "tokens": 111539,
+     "error": false
+    },
+    "postgres/sports__baseball_player_analysis": {
+     "solved": true,
+     "cost": 0.148084,
+     "tokens": 254945,
+     "error": false
+    },
+    "postgres/employees__executive_dashboard_automation": {
+     "solved": true,
+     "cost": 0.1276583,
+     "tokens": 178544,
+     "error": false
+    },
+    "postgres/employees__employee_retention_analysis": {
+     "solved": true,
+     "cost": 0.0904002,
+     "tokens": 140969,
+     "error": false
+    },
+    "postgres/chinook__sales_and_music_charts": {
+     "solved": true,
+     "cost": 0.0778026,
+     "tokens": 110818,
+     "error": false
+    }
+   },
+   "opus/baseline": {
+    "filesystem/votenet__requirements_writing": {
+     "solved": true,
+     "cost": 0.158027,
+     "tokens": 191588,
+     "error": false
+    },
+    "filesystem/desktop_template__contact_information": {
+     "solved": true,
+     "cost": 0.19388599999999998,
+     "tokens": 143826,
+     "error": false
+    },
+    "filesystem/file_context__file_merging": {
+     "solved": true,
+     "cost": 0.1446896,
+     "tokens": 133383,
+     "error": false
+    },
+    "filesystem/desktop__timeline_extraction": {
+     "solved": true,
+     "cost": 0.4382522,
+     "tokens": 193851,
+     "error": false
+    },
+    "filesystem/student_database__english_talent": {
+     "solved": true,
+     "cost": 1.1941410000000001,
+     "tokens": 640895,
+     "error": false
+    },
+    "filesystem/votenet__debugging": {
+     "solved": true,
+     "cost": 0.1314654,
+     "tokens": 134012,
+     "error": false
+    },
+    "filesystem/votenet__dataset_comparison": {
+     "solved": true,
+     "cost": 0.5605439999999999,
+     "tokens": 319333,
+     "error": false
+    },
+    "filesystem/threestudio__output_analysis": {
+     "solved": true,
+     "cost": 0.2636776,
+     "tokens": 198758,
+     "error": false
+    },
+    "filesystem/desktop_template__file_arrangement": {
+     "solved": false,
+     "cost": 0.26156660000000004,
+     "tokens": 264862,
+     "error": false
+    },
+    "filesystem/file_context__duplicates_searching": {
+     "solved": true,
+     "cost": 0.2773374,
+     "tokens": 203377,
+     "error": false
+    },
+    "postgres/chinook__employee_hierarchy_management": {
+     "solved": true,
+     "cost": 0.16255220000000004,
+     "tokens": 136065,
+     "error": false
+    },
+    "postgres/sports__team_roster_management": {
+     "solved": true,
+     "cost": 0.2902782,
+     "tokens": 339857,
+     "error": false
+    },
+    "postgres/dvdrental__customer_analytics_optimization": {
+     "solved": true,
+     "cost": 0.21106599999999995,
+     "tokens": 168983,
+     "error": false
+    },
+    "postgres/lego__database_security_policies": {
+     "solved": true,
+     "cost": 0.26070740000000003,
+     "tokens": 226275,
+     "error": false
+    },
+    "postgres/employees__employee_performance_analysis": {
+     "solved": true,
+     "cost": 0.1697744,
+     "tokens": 159097,
+     "error": false
+    },
+    "postgres/sports__participant_report_optimization": {
+     "solved": true,
+     "cost": 0.18405300000000002,
+     "tokens": 166602,
+     "error": false
+    },
+    "postgres/sports__baseball_player_analysis": {
+     "solved": true,
+     "cost": 0.28187179999999995,
+     "tokens": 317669,
+     "error": false
+    },
+    "postgres/employees__executive_dashboard_automation": {
+     "solved": true,
+     "cost": 0.3483244,
+     "tokens": 302529,
+     "error": false
+    },
+    "postgres/employees__employee_retention_analysis": {
+     "solved": true,
+     "cost": 0.1889456,
+     "tokens": 136785,
+     "error": false
+    },
+    "postgres/chinook__sales_and_music_charts": {
+     "solved": true,
+     "cost": 0.19723440000000003,
+     "tokens": 165873,
+     "error": false
+    }
+   },
+   "sonnet/frugal": {
+    "filesystem/votenet__requirements_writing": {
+     "solved": true,
+     "cost": 0.06195770000000001,
+     "tokens": 134080,
+     "error": false
+    },
+    "filesystem/desktop_template__contact_information": {
+     "solved": true,
+     "cost": 0.09360539999999999,
+     "tokens": 142970,
+     "error": false
+    },
+    "filesystem/file_context__file_merging": {
+     "solved": true,
+     "cost": 0.0717478,
+     "tokens": 158611,
+     "error": false
+    },
+    "filesystem/desktop__timeline_extraction": {
+     "solved": true,
+     "cost": 0.2570739,
+     "tokens": 311954,
+     "error": false
+    },
+    "filesystem/student_database__english_talent": {
+     "solved": true,
+     "cost": 0.6362054,
+     "tokens": 627753,
+     "error": false
+    },
+    "filesystem/votenet__debugging": {
+     "solved": true,
+     "cost": 0.0644323,
+     "tokens": 134049,
+     "error": false
+    },
+    "filesystem/votenet__dataset_comparison": {
+     "solved": true,
+     "cost": 0.3960634999999999,
+     "tokens": 546876,
+     "error": false
+    },
+    "filesystem/threestudio__output_analysis": {
+     "solved": true,
+     "cost": 0.18492750000000002,
+     "tokens": 306804,
+     "error": false
+    },
+    "filesystem/desktop_template__file_arrangement": {
+     "solved": true,
+     "cost": 0.1781655,
+     "tokens": 285117,
+     "error": false
+    },
+    "filesystem/file_context__duplicates_searching": {
+     "solved": true,
+     "cost": 0.13135460000000002,
+     "tokens": 176735,
+     "error": false
+    },
+    "postgres/chinook__employee_hierarchy_management": {
+     "solved": true,
+     "cost": 0.0727487,
+     "tokens": 107043,
+     "error": false
+    },
+    "postgres/sports__team_roster_management": {
+     "solved": true,
+     "cost": 0.1319099,
+     "tokens": 296949,
+     "error": false
+    },
+    "postgres/dvdrental__customer_analytics_optimization": {
+     "solved": true,
+     "cost": 0.0793826,
+     "tokens": 107622,
+     "error": false
+    },
+    "postgres/lego__database_security_policies": {
+     "solved": true,
+     "cost": 0.1094261,
+     "tokens": 190866,
+     "error": false
+    },
+    "postgres/employees__employee_performance_analysis": {
+     "solved": true,
+     "cost": 0.061462600000000006,
+     "tokens": 102887,
+     "error": false
+    },
+    "postgres/sports__participant_report_optimization": {
+     "solved": true,
+     "cost": 0.0665217,
+     "tokens": 105100,
+     "error": false
+    },
+    "postgres/sports__baseball_player_analysis": {
+     "solved": true,
+     "cost": 0.13845770000000002,
+     "tokens": 264802,
+     "error": false
+    },
+    "postgres/employees__executive_dashboard_automation": {
+     "solved": true,
+     "cost": 0.10329640000000001,
+     "tokens": 109886,
+     "error": false
+    },
+    "postgres/employees__employee_retention_analysis": {
+     "solved": true,
+     "cost": 0.0742496,
+     "tokens": 105708,
+     "error": false
+    },
+    "postgres/chinook__sales_and_music_charts": {
+     "solved": true,
+     "cost": 0.0642622,
+     "tokens": 102809,
+     "error": false
+    }
+   },
+   "sonnet/frugal-caveman": {
+    "filesystem/votenet__requirements_writing": {
+     "solved": true,
+     "cost": 0.0701547,
+     "tokens": 141824,
+     "error": false
+    },
+    "filesystem/desktop_template__contact_information": {
+     "solved": true,
+     "cost": 0.10353920000000001,
+     "tokens": 178046,
+     "error": false
+    },
+    "filesystem/file_context__file_merging": {
+     "solved": true,
+     "cost": 0.07705990000000001,
+     "tokens": 167038,
+     "error": false
+    },
+    "filesystem/desktop__timeline_extraction": {
+     "solved": true,
+     "cost": 0.2164971,
+     "tokens": 200810,
+     "error": false
+    },
+    "filesystem/student_database__english_talent": {
+     "solved": true,
+     "cost": 0.658472,
+     "tokens": 716295,
+     "error": false
+    },
+    "filesystem/votenet__debugging": {
+     "solved": true,
+     "cost": 0.0691652,
+     "tokens": 140545,
+     "error": false
+    },
+    "filesystem/votenet__dataset_comparison": {
+     "solved": true,
+     "cost": 0.3002516,
+     "tokens": 394433,
+     "error": false
+    },
+    "filesystem/threestudio__output_analysis": {
+     "solved": true,
+     "cost": 0.11896780000000001,
+     "tokens": 193108,
+     "error": false
+    },
+    "filesystem/desktop_template__file_arrangement": {
+     "solved": true,
+     "cost": 0.1754592,
+     "tokens": 254660,
+     "error": false
+    },
+    "filesystem/file_context__duplicates_searching": {
+     "solved": true,
+     "cost": 0.1428975,
+     "tokens": 213979,
+     "error": false
+    },
+    "postgres/chinook__employee_hierarchy_management": {
+     "solved": true,
+     "cost": 0.0822283,
+     "tokens": 113972,
+     "error": false
+    },
+    "postgres/sports__team_roster_management": {
+     "solved": true,
+     "cost": 0.14886850000000001,
+     "tokens": 288877,
+     "error": false
+    },
+    "postgres/dvdrental__customer_analytics_optimization": {
+     "solved": true,
+     "cost": 0.08457680000000001,
+     "tokens": 113391,
+     "error": false
+    },
+    "postgres/lego__database_security_policies": {
+     "solved": true,
+     "cost": 0.1213505,
+     "tokens": 234454,
+     "error": false
+    },
+    "postgres/employees__employee_performance_analysis": {
+     "solved": true,
+     "cost": 0.070192,
+     "tokens": 109229,
+     "error": false
+    },
+    "postgres/sports__participant_report_optimization": {
+     "solved": true,
+     "cost": 0.0834584,
+     "tokens": 113064,
+     "error": false
+    },
+    "postgres/sports__baseball_player_analysis": {
+     "solved": true,
+     "cost": 0.1331969,
+     "tokens": 204077,
+     "error": false
+    },
+    "postgres/employees__executive_dashboard_automation": {
+     "solved": true,
+     "cost": 0.1212068,
+     "tokens": 174989,
+     "error": false
+    },
+    "postgres/employees__employee_retention_analysis": {
+     "solved": true,
+     "cost": 0.08769579999999999,
+     "tokens": 141900,
+     "error": false
+    },
+    "postgres/chinook__sales_and_music_charts": {
+     "solved": true,
+     "cost": 0.07974429999999999,
+     "tokens": 111929,
+     "error": false
+    }
+   },
+   "opus/frugal": {
+    "filesystem/votenet__requirements_writing": {
+     "solved": true,
+     "cost": 0.11611540000000001,
+     "tokens": 108255,
+     "error": false
+    },
+    "filesystem/desktop_template__contact_information": {
+     "solved": true,
+     "cost": 0.1420394,
+     "tokens": 137250,
+     "error": false
+    },
+    "filesystem/file_context__file_merging": {
+     "solved": true,
+     "cost": 0.1450126,
+     "tokens": 159104,
+     "error": false
+    },
+    "filesystem/desktop__timeline_extraction": {
+     "solved": true,
+     "cost": 0.39749819999999997,
+     "tokens": 248332,
+     "error": false
+    },
+    "filesystem/student_database__english_talent": {
+     "solved": true,
+     "cost": 0.8044680000000001,
+     "tokens": 416508,
+     "error": false
+    },
+    "filesystem/votenet__debugging": {
+     "solved": true,
+     "cost": 0.140897,
+     "tokens": 163441,
+     "error": false
+    },
+    "filesystem/votenet__dataset_comparison": {
+     "solved": true,
+     "cost": 0.5281203999999999,
+     "tokens": 297102,
+     "error": false
+    },
+    "filesystem/threestudio__output_analysis": {
+     "solved": true,
+     "cost": 0.3131992,
+     "tokens": 288859,
+     "error": false
+    },
+    "filesystem/desktop_template__file_arrangement": {
+     "solved": false,
+     "cost": 0.2456466,
+     "tokens": 236576,
+     "error": false
+    },
+    "filesystem/file_context__duplicates_searching": {
+     "solved": true,
+     "cost": 0.2868126,
+     "tokens": 240710,
+     "error": false
+    },
+    "postgres/chinook__employee_hierarchy_management": {
+     "solved": true,
+     "cost": 0.17336479999999999,
+     "tokens": 164023,
+     "error": false
+    },
+    "postgres/sports__team_roster_management": {
+     "solved": true,
+     "cost": 0.2836192,
+     "tokens": 333214,
+     "error": false
+    },
+    "postgres/dvdrental__customer_analytics_optimization": {
+     "solved": true,
+     "cost": 0.1711014,
+     "tokens": 136316,
+     "error": false
+    },
+    "postgres/lego__database_security_policies": {
+     "solved": true,
+     "cost": 0.2244726,
+     "tokens": 192691,
+     "error": false
+    },
+    "postgres/employees__employee_performance_analysis": {
+     "solved": true,
+     "cost": 0.1375438,
+     "tokens": 103701,
+     "error": false
+    },
+    "postgres/sports__participant_report_optimization": {
+     "solved": true,
+     "cost": 0.1996872,
+     "tokens": 190330,
+     "error": false
+    },
+    "postgres/sports__baseball_player_analysis": {
+     "solved": true,
+     "cost": 0.2677506,
+     "tokens": 341078,
+     "error": false
+    },
+    "postgres/employees__executive_dashboard_automation": {
+     "solved": true,
+     "cost": 0.2147262,
+     "tokens": 137666,
+     "error": false
+    },
+    "postgres/employees__employee_retention_analysis": {
+     "solved": true,
+     "cost": 0.1696888,
+     "tokens": 134563,
+     "error": false
+    },
+    "postgres/chinook__sales_and_music_charts": {
+     "solved": true,
+     "cost": 0.179378,
+     "tokens": 135465,
+     "error": false
+    }
+   },
+   "sonnet/baseline": {
+    "filesystem/votenet__requirements_writing": {
+     "solved": true,
+     "cost": 0.06274110000000001,
+     "tokens": 132773,
+     "error": false
+    },
+    "filesystem/desktop_template__contact_information": {
+     "solved": true,
+     "cost": 0.09538980000000001,
+     "tokens": 142775,
+     "error": false
+    },
+    "filesystem/file_context__file_merging": {
+     "solved": true,
+     "cost": 0.0744774,
+     "tokens": 158541,
+     "error": false
+    },
+    "filesystem/desktop__timeline_extraction": {
+     "solved": true,
+     "cost": 0.2200617,
+     "tokens": 193991,
+     "error": false
+    },
+    "filesystem/student_database__english_talent": {
+     "solved": true,
+     "cost": 0.6606862999999998,
+     "tokens": 739565,
+     "error": false
+    },
+    "filesystem/votenet__debugging": {
+     "solved": true,
+     "cost": 0.06659680000000001,
+     "tokens": 133983,
+     "error": false
+    },
+    "filesystem/votenet__dataset_comparison": {
+     "solved": true,
+     "cost": 0.2937335,
+     "tokens": 354082,
+     "error": false
+    },
+    "filesystem/threestudio__output_analysis": {
+     "solved": true,
+     "cost": 0.1194385,
+     "tokens": 184915,
+     "error": false
+    },
+    "filesystem/desktop_template__file_arrangement": {
+     "solved": true,
+     "cost": 0.2007404,
+     "tokens": 340237,
+     "error": false
+    },
+    "filesystem/file_context__duplicates_searching": {
+     "solved": true,
+     "cost": 0.13508240000000002,
+     "tokens": 176816,
+     "error": false
+    },
+    "postgres/chinook__employee_hierarchy_management": {
+     "solved": true,
+     "cost": 0.0706512,
+     "tokens": 106747,
+     "error": false
+    },
+    "postgres/sports__team_roster_management": {
+     "solved": true,
+     "cost": 0.12948410000000002,
+     "tokens": 269297,
+     "error": false
+    },
+    "postgres/dvdrental__customer_analytics_optimization": {
+     "solved": true,
+     "cost": 0.08186950000000001,
+     "tokens": 135045,
+     "error": false
+    },
+    "postgres/lego__database_security_policies": {
+     "solved": true,
+     "cost": 0.1270434,
+     "tokens": 252912,
+     "error": false
+    },
+    "postgres/employees__employee_performance_analysis": {
+     "solved": true,
+     "cost": 0.067827,
+     "tokens": 103963,
+     "error": false
+    },
+    "postgres/sports__participant_report_optimization": {
+     "solved": true,
+     "cost": 0.0869777,
+     "tokens": 161258,
+     "error": false
+    },
+    "postgres/sports__baseball_player_analysis": {
+     "solved": true,
+     "cost": 0.15709450000000003,
+     "tokens": 221533,
+     "error": false
+    },
+    "postgres/employees__executive_dashboard_automation": {
+     "solved": true,
+     "cost": 0.1099626,
+     "tokens": 140753,
+     "error": false
+    },
+    "postgres/employees__employee_retention_analysis": {
+     "solved": true,
+     "cost": 0.077733,
+     "tokens": 106630,
+     "error": false
+    },
+    "postgres/chinook__sales_and_music_charts": {
+     "solved": true,
+     "cost": 0.0658422,
+     "tokens": 103840,
+     "error": false
+    }
+   }
+  },
+  "Terminal-Bench 2.1": {
+   "sonnet/frugal": {
+    "distribution-search": {
+     "solved": true,
+     "cost": 0.0436961,
+     "tokens": 57113,
+     "error": false,
+     "calls": 2,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "kv-store-grpc": {
+     "solved": true,
+     "cost": 0.0371443,
+     "tokens": 55600,
+     "error": false,
+     "calls": 2,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "dna-insert": {
+     "solved": false,
+     "cost": 0.09689919999999999,
+     "tokens": 138586,
+     "error": false,
+     "calls": 3,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "gcode-to-text": {
+     "solved": true,
+     "cost": 0.19525980000000004,
+     "tokens": 409223,
+     "error": false,
+     "calls": 15,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "feal-differential-cryptanalysis": {
+     "solved": true,
+     "cost": 0.07515450000000001,
+     "tokens": 61929,
+     "error": false,
+     "calls": 2,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "llm-inference-batching-scheduler": {
+     "solved": true,
+     "cost": 0.13463970000000003,
+     "tokens": 221702,
+     "error": false,
+     "calls": 6,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "regex-chess": {
+     "solved": true,
+     "cost": 0.8550831999999998,
+     "tokens": 1141526,
+     "error": false,
+     "calls": 11,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "tune-mjcf": {
+     "solved": true,
+     "cost": 0.0635584,
+     "tokens": 142850,
+     "error": false,
+     "calls": 5,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "cobol-modernization": {
+     "solved": true,
+     "cost": 0.0696997,
+     "tokens": 86342,
+     "error": false,
+     "calls": 3,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "chess-best-move": {
+     "solved": false,
+     "cost": 0.0375707,
+     "tokens": 55337,
+     "error": false,
+     "calls": 1,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "compile-compcert": {
+     "solved": false,
+     "cost": 0.0730299,
+     "tokens": 544114,
+     "error": true,
+     "calls": 11,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "qemu-startup": {
+     "solved": false,
+     "cost": 0,
+     "tokens": 0,
+     "error": true,
+     "calls": 0,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "schemelike-metacircular-eval": {
+     "solved": true,
+     "cost": 0.3163967,
+     "tokens": 228269,
+     "error": false,
+     "calls": 4,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "build-pmars": {
+     "solved": true,
+     "cost": 0.050862399999999995,
+     "tokens": 131975,
+     "error": false,
+     "calls": 6,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "db-wal-recovery": {
+     "solved": true,
+     "cost": 0.0371391,
+     "tokens": 75472,
+     "error": false,
+     "calls": 3,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "extract-elf": {
+     "solved": true,
+     "cost": 0.040946,
+     "tokens": 58253,
+     "error": false,
+     "calls": 2,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "path-tracing-reverse": {
+     "solved": true,
+     "cost": 0.3667762,
+     "tokens": 276416,
+     "error": false,
+     "calls": 6,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "custom-memory-heap-crash": {
+     "solved": true,
+     "cost": 0.11675229999999999,
+     "tokens": 268483,
+     "error": false,
+     "calls": 10,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "sqlite-db-truncate": {
+     "solved": true,
+     "cost": 0.049945500000000004,
+     "tokens": 77335,
+     "error": false,
+     "calls": 2,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "fix-git": {
+     "solved": true,
+     "cost": 0.0492803,
+     "tokens": 93667,
+     "error": false,
+     "calls": 4,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    }
+   },
+   "opus/baseline": {
+    "compile-compcert": {
+     "solved": false,
+     "cost": 0.1350434,
+     "tokens": 154930,
+     "error": true,
+     "calls": 0,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "custom-memory-heap-crash": {
+     "solved": true,
+     "cost": 0.1783958,
+     "tokens": 115482,
+     "error": false,
+     "calls": 0,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "tune-mjcf": {
+     "solved": true,
+     "cost": 0.1940256,
+     "tokens": 197451,
+     "error": false,
+     "calls": 0,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "kv-store-grpc": {
+     "solved": true,
+     "cost": 0.09114819999999998,
+     "tokens": 75645,
+     "error": false,
+     "calls": 0,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "cobol-modernization": {
+     "solved": true,
+     "cost": 1.07229,
+     "tokens": 854172,
+     "error": false,
+     "calls": 0,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "sqlite-db-truncate": {
+     "solved": true,
+     "cost": 0.0930444,
+     "tokens": 75085,
+     "error": false,
+     "calls": 0,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "llm-inference-batching-scheduler": {
+     "solved": true,
+     "cost": 0.30820339999999996,
+     "tokens": 198569,
+     "error": false,
+     "calls": 0,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "schemelike-metacircular-eval": {
+     "solved": true,
+     "cost": 1.0270046,
+     "tokens": 1713070,
+     "error": true,
+     "calls": 0,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "build-pmars": {
+     "solved": true,
+     "cost": 0.1146348,
+     "tokens": 118698,
+     "error": false,
+     "calls": 0,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "fix-git": {
+     "solved": true,
+     "cost": 0.1229132,
+     "tokens": 116770,
+     "error": false,
+     "calls": 0,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "db-wal-recovery": {
+     "solved": true,
+     "cost": 0.0838318,
+     "tokens": 76524,
+     "error": false,
+     "calls": 0,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "dna-insert": {
+     "solved": false,
+     "cost": 0.5556249,
+     "tokens": 240223,
+     "error": false,
+     "calls": 0,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "extract-elf": {
+     "solved": true,
+     "cost": 0.13930499999999998,
+     "tokens": 84454,
+     "error": false,
+     "calls": 0,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "chess-best-move": {
+     "solved": false,
+     "cost": 0.11205019999999999,
+     "tokens": 131420,
+     "error": false,
+     "calls": 0,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "gcode-to-text": {
+     "solved": false,
+     "cost": 0.1688244,
+     "tokens": 198843,
+     "error": true,
+     "calls": 0,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "regex-chess": {
+     "solved": true,
+     "cost": 0.5782724,
+     "tokens": 386510,
+     "error": false,
+     "calls": 0,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "distribution-search": {
+     "solved": true,
+     "cost": 0.1233524,
+     "tokens": 60796,
+     "error": false,
+     "calls": 0,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "feal-differential-cryptanalysis": {
+     "solved": true,
+     "cost": 0.1327414,
+     "tokens": 80856,
+     "error": false,
+     "calls": 0,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "path-tracing-reverse": {
+     "solved": true,
+     "cost": 0.7737424,
+     "tokens": 519872,
+     "error": false,
+     "calls": 0,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "qemu-startup": {
+     "solved": false,
+     "cost": 0,
+     "tokens": 0,
+     "error": true,
+     "calls": 0,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    }
+   },
+   "sonnet/baseline": {
+    "extract-elf": {
+     "solved": true,
+     "cost": 0.041782,
+     "tokens": 58369,
+     "error": false,
+     "calls": 0,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "llm-inference-batching-scheduler": {
+     "solved": true,
+     "cost": 0.1339382,
+     "tokens": 268017,
+     "error": false,
+     "calls": 0,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "distribution-search": {
+     "solved": true,
+     "cost": 0.0518236,
+     "tokens": 77543,
+     "error": false,
+     "calls": 0,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "chess-best-move": {
+     "solved": false,
+     "cost": 0.0708194,
+     "tokens": 78192,
+     "error": false,
+     "calls": 0,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "db-wal-recovery": {
+     "solved": true,
+     "cost": 0.039272299999999996,
+     "tokens": 75609,
+     "error": false,
+     "calls": 0,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "kv-store-grpc": {
+     "solved": true,
+     "cost": 0.0378092,
+     "tokens": 55952,
+     "error": false,
+     "calls": 0,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "path-tracing-reverse": {
+     "solved": true,
+     "cost": 0.4130020999999999,
+     "tokens": 460902,
+     "error": false,
+     "calls": 0,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "gcode-to-text": {
+     "solved": true,
+     "cost": 0.10643599999999998,
+     "tokens": 218175,
+     "error": false,
+     "calls": 0,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "regex-chess": {
+     "solved": true,
+     "cost": 0.7369905999999999,
+     "tokens": 1634799,
+     "error": false,
+     "calls": 0,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "compile-compcert": {
+     "solved": false,
+     "cost": 0.059231200000000005,
+     "tokens": 575227,
+     "error": true,
+     "calls": 0,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "tune-mjcf": {
+     "solved": true,
+     "cost": 0.0714322,
+     "tokens": 165183,
+     "error": false,
+     "calls": 0,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "feal-differential-cryptanalysis": {
+     "solved": true,
+     "cost": 0.0770752,
+     "tokens": 62092,
+     "error": false,
+     "calls": 0,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "sqlite-db-truncate": {
+     "solved": true,
+     "cost": 0.1040064,
+     "tokens": 129737,
+     "error": false,
+     "calls": 0,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "qemu-startup": {
+     "solved": false,
+     "cost": 0,
+     "tokens": 0,
+     "error": true,
+     "calls": 0,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "schemelike-metacircular-eval": {
+     "solved": true,
+     "cost": 0.6817857000000003,
+     "tokens": 1748246,
+     "error": false,
+     "calls": 0,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "cobol-modernization": {
+     "solved": true,
+     "cost": 0.07634590000000001,
+     "tokens": 109230,
+     "error": false,
+     "calls": 0,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "fix-git": {
+     "solved": true,
+     "cost": 0.0529359,
+     "tokens": 112251,
+     "error": false,
+     "calls": 0,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "build-pmars": {
+     "solved": true,
+     "cost": 0.0448137,
+     "tokens": 111144,
+     "error": false,
+     "calls": 0,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "dna-insert": {
+     "solved": false,
+     "cost": 0.0940217,
+     "tokens": 138101,
+     "error": false,
+     "calls": 0,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "custom-memory-heap-crash": {
+     "solved": true,
+     "cost": 0.10462460000000001,
+     "tokens": 241255,
+     "error": false,
+     "calls": 0,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    }
+   },
+   "opus/frugal": {
+    "gcode-to-text": {
+     "solved": true,
+     "cost": 0.2153174,
+     "tokens": 249741,
+     "error": false,
+     "calls": 8,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "tune-mjcf": {
+     "solved": true,
+     "cost": 0.17654419999999998,
+     "tokens": 151883,
+     "error": false,
+     "calls": 6,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "custom-memory-heap-crash": {
+     "solved": true,
+     "cost": 0.1556608,
+     "tokens": 113584,
+     "error": false,
+     "calls": 4,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "dna-insert": {
+     "solved": false,
+     "cost": 0.6559073999999999,
+     "tokens": 278056,
+     "error": false,
+     "calls": 9,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "compile-compcert": {
+     "solved": false,
+     "cost": 0.1488884,
+     "tokens": 261025,
+     "error": true,
+     "calls": 8,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "sqlite-db-truncate": {
+     "solved": true,
+     "cost": 0.1065584,
+     "tokens": 95700,
+     "error": false,
+     "calls": 3,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "db-wal-recovery": {
+     "solved": true,
+     "cost": 0.08155939999999999,
+     "tokens": 57505,
+     "error": false,
+     "calls": 2,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "regex-chess": {
+     "solved": true,
+     "cost": 0.5732562,
+     "tokens": 919948,
+     "error": false,
+     "calls": 14,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "build-pmars": {
+     "solved": true,
+     "cost": 0.10705699999999999,
+     "tokens": 134102,
+     "error": false,
+     "calls": 6,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "qemu-startup": {
+     "solved": false,
+     "cost": 0,
+     "tokens": 0,
+     "error": true,
+     "calls": 0,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "schemelike-metacircular-eval": {
+     "solved": true,
+     "cost": 0.9084512,
+     "tokens": 1169227,
+     "error": true,
+     "calls": 13,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "extract-elf": {
+     "solved": true,
+     "cost": 0.1401262,
+     "tokens": 83964,
+     "error": false,
+     "calls": 3,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "distribution-search": {
+     "solved": true,
+     "cost": 0.1220384,
+     "tokens": 60823,
+     "error": false,
+     "calls": 1,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "feal-differential-cryptanalysis": {
+     "solved": true,
+     "cost": 0.149113,
+     "tokens": 81918,
+     "error": false,
+     "calls": 2,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "path-tracing-reverse": {
+     "solved": true,
+     "cost": 0.6661380000000001,
+     "tokens": 456552,
+     "error": false,
+     "calls": 11,
+     "bytes_in": 29390,
+     "bytes_out": 815,
+     "n_changed": 1
+    },
+    "chess-best-move": {
+     "solved": true,
+     "cost": 0.1050554,
+     "tokens": 114280,
+     "error": false,
+     "calls": 3,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "cobol-modernization": {
+     "solved": true,
+     "cost": 0.6159432000000001,
+     "tokens": 557021,
+     "error": false,
+     "calls": 12,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "fix-git": {
+     "solved": true,
+     "cost": 0.1317626,
+     "tokens": 118591,
+     "error": false,
+     "calls": 5,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "llm-inference-batching-scheduler": {
+     "solved": true,
+     "cost": 0.34287960000000006,
+     "tokens": 237425,
+     "error": false,
+     "calls": 7,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "kv-store-grpc": {
+     "solved": true,
+     "cost": 0.1329374,
+     "tokens": 139757,
+     "error": false,
+     "calls": 4,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    }
+   }
+  },
+  "SWE-bench Verified": {
+   "sonnet/frugal": {
+    "django__django-12143": {
+     "solved": true,
+     "cost": 0.009665300000000002,
+     "tokens": 55553,
+     "error": false,
+     "calls": 2,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "django__django-13551": {
+     "solved": true,
+     "cost": 0.042432899999999996,
+     "tokens": 156083,
+     "error": false,
+     "calls": 7,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "sympy__sympy-24213": {
+     "solved": true,
+     "cost": 0.05748,
+     "tokens": 220223,
+     "error": false,
+     "calls": 8,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "sympy__sympy-17655": {
+     "solved": false,
+     "cost": 0.0358727,
+     "tokens": 100507,
+     "error": false,
+     "calls": 3,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "sympy__sympy-16766": {
+     "solved": true,
+     "cost": 0.0281534,
+     "tokens": 113324,
+     "error": false,
+     "calls": 4,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "django__django-13794": {
+     "solved": true,
+     "cost": 0.0344824,
+     "tokens": 136043,
+     "error": false,
+     "calls": 5,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "django__django-13112": {
+     "solved": true,
+     "cost": 0.0634102,
+     "tokens": 238329,
+     "error": false,
+     "calls": 10,
+     "bytes_in": 1409,
+     "bytes_out": 187,
+     "n_changed": 1
+    },
+    "django__django-12663": {
+     "solved": true,
+     "cost": 0.19877200000000003,
+     "tokens": 502594,
+     "error": false,
+     "calls": 17,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "django__django-12262": {
+     "solved": true,
+     "cost": 0.023246,
+     "tokens": 96997,
+     "error": false,
+     "calls": 4,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "django__django-11138": {
+     "solved": true,
+     "cost": 0.14868910000000002,
+     "tokens": 376895,
+     "error": false,
+     "calls": 10,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    }
+   },
+   "opus/baseline": {
+    "django__django-13112": {
+     "solved": true,
+     "cost": 0.1613356,
+     "tokens": 225055,
+     "error": false,
+     "calls": 0,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "django__django-12663": {
+     "solved": true,
+     "cost": 0.2046676,
+     "tokens": 217821,
+     "error": false,
+     "calls": 0,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "sympy__sympy-24213": {
+     "solved": true,
+     "cost": 0.1262226,
+     "tokens": 139420,
+     "error": false,
+     "calls": 0,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "sympy__sympy-16766": {
+     "solved": true,
+     "cost": 0.1406638,
+     "tokens": 183806,
+     "error": false,
+     "calls": 0,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "django__django-13551": {
+     "solved": true,
+     "cost": 0.2182154,
+     "tokens": 300087,
+     "error": false,
+     "calls": 0,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "django__django-11138": {
+     "solved": true,
+     "cost": 0.39707380000000003,
+     "tokens": 389932,
+     "error": false,
+     "calls": 0,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "django__django-12262": {
+     "solved": true,
+     "cost": 0.173728,
+     "tokens": 227455,
+     "error": false,
+     "calls": 0,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "django__django-12143": {
+     "solved": true,
+     "cost": 0.07559980000000001,
+     "tokens": 55826,
+     "error": false,
+     "calls": 0,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "django__django-13794": {
+     "solved": true,
+     "cost": 0.2378362,
+     "tokens": 301591,
+     "error": false,
+     "calls": 0,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "sympy__sympy-17655": {
+     "solved": true,
+     "cost": 0.15049,
+     "tokens": 202968,
+     "error": false,
+     "calls": 0,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    }
+   },
+   "sonnet/baseline": {
+    "django__django-11138": {
+     "solved": true,
+     "cost": 0.15566049999999998,
+     "tokens": 317535,
+     "error": false,
+     "calls": 0,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "django__django-12663": {
+     "solved": true,
+     "cost": 0.23284020000000002,
+     "tokens": 617880,
+     "error": false,
+     "calls": 0,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "django__django-13794": {
+     "solved": true,
+     "cost": 0.051152,
+     "tokens": 135216,
+     "error": false,
+     "calls": 0,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "sympy__sympy-16766": {
+     "solved": true,
+     "cost": 0.0413043,
+     "tokens": 94055,
+     "error": false,
+     "calls": 0,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "sympy__sympy-17655": {
+     "solved": false,
+     "cost": 0.07503820000000001,
+     "tokens": 169554,
+     "error": false,
+     "calls": 0,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "sympy__sympy-24213": {
+     "solved": true,
+     "cost": 0.05529269999999999,
+     "tokens": 121248,
+     "error": false,
+     "calls": 0,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "django__django-13551": {
+     "solved": true,
+     "cost": 0.04971969999999999,
+     "tokens": 116086,
+     "error": false,
+     "calls": 0,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "django__django-12262": {
+     "solved": true,
+     "cost": 0.053251599999999996,
+     "tokens": 138527,
+     "error": false,
+     "calls": 0,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "django__django-12143": {
+     "solved": true,
+     "cost": 0.0369386,
+     "tokens": 55610,
+     "error": false,
+     "calls": 0,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "django__django-13112": {
+     "solved": true,
+     "cost": 0.0619219,
+     "tokens": 162651,
+     "error": false,
+     "calls": 0,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    }
+   },
+   "opus/frugal": {
+    "django__django-12663": {
+     "solved": true,
+     "cost": 0.20457000000000003,
+     "tokens": 318437,
+     "error": false,
+     "calls": 13,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "sympy__sympy-17655": {
+     "solved": true,
+     "cost": 0.10392799999999999,
+     "tokens": 163599,
+     "error": false,
+     "calls": 8,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "django__django-12143": {
+     "solved": true,
+     "cost": 0.040991599999999996,
+     "tokens": 94740,
+     "error": false,
+     "calls": 4,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "django__django-12262": {
+     "solved": true,
+     "cost": 0.17119979999999999,
+     "tokens": 279214,
+     "error": false,
+     "calls": 11,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "django__django-11138": {
+     "solved": true,
+     "cost": 0.4182116000000001,
+     "tokens": 554220,
+     "error": false,
+     "calls": 16,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "sympy__sympy-24213": {
+     "solved": true,
+     "cost": 0.09452460000000001,
+     "tokens": 140308,
+     "error": false,
+     "calls": 6,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "django__django-13112": {
+     "solved": true,
+     "cost": 0.22009580000000004,
+     "tokens": 339244,
+     "error": false,
+     "calls": 12,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "django__django-13794": {
+     "solved": true,
+     "cost": 0.185105,
+     "tokens": 258205,
+     "error": false,
+     "calls": 10,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "sympy__sympy-16766": {
+     "solved": true,
+     "cost": 0.0885036,
+     "tokens": 140902,
+     "error": false,
+     "calls": 3,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    },
+    "django__django-13551": {
+     "solved": true,
+     "cost": 0.2101622,
+     "tokens": 348953,
+     "error": false,
+     "calls": 15,
+     "bytes_in": 0,
+     "bytes_out": 0,
+     "n_changed": 0
+    }
+   }
+  }
+ }
+}

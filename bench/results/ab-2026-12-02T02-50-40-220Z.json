@@ -1,0 +1,913 @@
+{
+  "claudeVersion": "2.1.334 (Claude Code)",
+  "model": "claude-sonnet-5-5",
+  "reps": 3,
+  "results": [
+    {
+      "scenario": "incident",
+      "variant": "baseline",
+      "rep": 1,
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.26116130000000004,
+      "turns": 11,
+      "durationMs": 31027,
+      "inputTokens": 16,
+      "cacheWriteTokens": 48541,
+      "cacheReadTokens": 416753,
+      "outputTokens": 2529,
+      "correct": 4,
+      "checks": 4,
+      "modelsUsed": [
+        "claude-sonnet-5-5"
+      ],
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "answer": {
+        "jiraTotal": 30,
+        "chenLiInProgress": [
+          "PAY-107",
+          "PAY-111",
+          "PAY-129"
+        ],
+        "datadogErrors": 22,
+        "slackPay112Mentions": 4
+      }
+    },
+    {
+      "scenario": "incident",
+      "variant": "frugal",
+      "rep": 1,
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.20080900000000002,
+      "turns": 5,
+      "durationMs": 8294,
+      "inputTokens": 6,
+      "cacheWriteTokens": 45562,
+      "cacheReadTokens": 96190,
+      "outputTokens": 893,
+      "correct": 4,
+      "checks": 4,
+      "modelsUsed": [
+        "claude-sonnet-5-5"
+      ],
+      "bytesIn": 140127,
+      "bytesOut": 76537,
+      "answer": {
+        "jiraTotal": 30,
+        "chenLiInProgress": [
+          "PAY-107",
+          "PAY-111",
+          "PAY-129"
+        ],
+        "datadogErrors": 22,
+        "slackPay112Mentions": 4
+      }
+    },
+    {
+      "scenario": "incident",
+      "variant": "frugal",
+      "rep": 2,
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.20066280000000003,
+      "turns": 5,
+      "durationMs": 11465,
+      "inputTokens": 6,
+      "cacheWriteTokens": 45556,
+      "cacheReadTokens": 96168,
+      "outputTokens": 881,
+      "correct": 4,
+      "checks": 4,
+      "modelsUsed": [
+        "claude-sonnet-5-5"
+      ],
+      "bytesIn": 140127,
+      "bytesOut": 76537,
+      "answer": {
+        "jiraTotal": 30,
+        "chenLiInProgress": [
+          "PAY-107",
+          "PAY-111",
+          "PAY-129"
+        ],
+        "datadogErrors": 22,
+        "slackPay112Mentions": 4
+      }
+    },
+    {
+      "scenario": "incident",
+      "variant": "baseline",
+      "rep": 2,
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.36175409999999997,
+      "turns": 18,
+      "durationMs": 59850,
+      "inputTokens": 30,
+      "cacheWriteTokens": 53945,
+      "cacheReadTokens": 912741,
+      "outputTokens": 5464,
+      "correct": 4,
+      "checks": 4,
+      "modelsUsed": [
+        "claude-sonnet-5-5"
+      ],
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "answer": {
+        "jiraTotal": 30,
+        "chenLiInProgress": [
+          "PAY-107",
+          "PAY-111",
+          "PAY-129"
+        ],
+        "datadogErrors": 22,
+        "slackPay112Mentions": 4
+      }
+    },
+    {
+      "scenario": "incident",
+      "variant": "baseline",
+      "rep": 3,
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.2996775,
+      "turns": 16,
+      "durationMs": 47149,
+      "inputTokens": 26,
+      "cacheWriteTokens": 45255,
+      "cacheReadTokens": 751355,
+      "outputTokens": 4347,
+      "correct": 4,
+      "checks": 4,
+      "modelsUsed": [
+        "claude-sonnet-5-5"
+      ],
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "answer": {
+        "jiraTotal": 30,
+        "chenLiInProgress": [
+          "PAY-107",
+          "PAY-111",
+          "PAY-129"
+        ],
+        "datadogErrors": 22,
+        "slackPay112Mentions": 4
+      }
+    },
+    {
+      "scenario": "incident",
+      "variant": "frugal",
+      "rep": 3,
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.2007064,
+      "turns": 5,
+      "durationMs": 7575,
+      "inputTokens": 6,
+      "cacheWriteTokens": 45552,
+      "cacheReadTokens": 96164,
+      "outputTokens": 887,
+      "correct": 4,
+      "checks": 4,
+      "modelsUsed": [
+        "claude-sonnet-5-5"
+      ],
+      "bytesIn": 140127,
+      "bytesOut": 76537,
+      "answer": {
+        "jiraTotal": 30,
+        "chenLiInProgress": [
+          "PAY-107",
+          "PAY-111",
+          "PAY-129"
+        ],
+        "datadogErrors": 22,
+        "slackPay112Mentions": 4
+      }
+    },
+    {
+      "scenario": "confluence",
+      "variant": "baseline",
+      "rep": 1,
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.1054146,
+      "turns": 3,
+      "durationMs": 4882,
+      "inputTokens": 6,
+      "cacheWriteTokens": 22837,
+      "cacheReadTokens": 95746,
+      "outputTokens": 448,
+      "correct": 15,
+      "checks": 15,
+      "modelsUsed": [
+        "claude-sonnet-5-5"
+      ],
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "answer": {
+        "checkout-api": {
+          "rollback": "kubectl -n payments rollout undo deploy/checkout-api --to-revision=40",
+          "l1Ext": 4100,
+          "maxRetries": 3
+        },
+        "ledger-service": {
+          "rollback": "kubectl -n payments rollout undo deploy/ledger-service --to-revision=41",
+          "l1Ext": 4101,
+          "maxRetries": 4
+        },
+        "refund-worker": {
+          "rollback": "kubectl -n payments rollout undo deploy/refund-worker --to-revision=42",
+          "l1Ext": 4102,
+          "maxRetries": 5
+        },
+        "card-bin-lookup": {
+          "rollback": "kubectl -n payments rollout undo deploy/card-bin-lookup --to-revision=43",
+          "l1Ext": 4103,
+          "maxRetries": 6
+        },
+        "payout-scheduler": {
+          "rollback": "kubectl -n payments rollout undo deploy/payout-scheduler --to-revision=44",
+          "l1Ext": 4104,
+          "maxRetries": 7
+        }
+      }
+    },
+    {
+      "scenario": "confluence",
+      "variant": "frugal",
+      "rep": 1,
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.077208,
+      "turns": 3,
+      "durationMs": 4966,
+      "inputTokens": 6,
+      "cacheWriteTokens": 15781,
+      "cacheReadTokens": 95920,
+      "outputTokens": 448,
+      "correct": 15,
+      "checks": 15,
+      "modelsUsed": [
+        "claude-sonnet-5-5"
+      ],
+      "bytesIn": 30088,
+      "bytesOut": 15982,
+      "answer": {
+        "checkout-api": {
+          "rollback": "kubectl -n payments rollout undo deploy/checkout-api --to-revision=40",
+          "l1Ext": 4100,
+          "maxRetries": 3
+        },
+        "ledger-service": {
+          "rollback": "kubectl -n payments rollout undo deploy/ledger-service --to-revision=41",
+          "l1Ext": 4101,
+          "maxRetries": 4
+        },
+        "refund-worker": {
+          "rollback": "kubectl -n payments rollout undo deploy/refund-worker --to-revision=42",
+          "l1Ext": 4102,
+          "maxRetries": 5
+        },
+        "card-bin-lookup": {
+          "rollback": "kubectl -n payments rollout undo deploy/card-bin-lookup --to-revision=43",
+          "l1Ext": 4103,
+          "maxRetries": 6
+        },
+        "payout-scheduler": {
+          "rollback": "kubectl -n payments rollout undo deploy/payout-scheduler --to-revision=44",
+          "l1Ext": 4104,
+          "maxRetries": 7
+        }
+      }
+    },
+    {
+      "scenario": "confluence",
+      "variant": "frugal",
+      "rep": 2,
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.072255,
+      "turns": 2,
+      "durationMs": 4040,
+      "inputTokens": 4,
+      "cacheWriteTokens": 15574,
+      "cacheReadTokens": 61010,
+      "outputTokens": 385,
+      "correct": 15,
+      "checks": 15,
+      "modelsUsed": [
+        "claude-sonnet-5-5"
+      ],
+      "bytesIn": 30088,
+      "bytesOut": 15982,
+      "answer": {
+        "checkout-api": {
+          "rollback": "kubectl -n payments rollout undo deploy/checkout-api --to-revision=40",
+          "l1Ext": "4100",
+          "maxRetries": 3
+        },
+        "ledger-service": {
+          "rollback": "kubectl -n payments rollout undo deploy/ledger-service --to-revision=41",
+          "l1Ext": "4101",
+          "maxRetries": 4
+        },
+        "refund-worker": {
+          "rollback": "kubectl -n payments rollout undo deploy/refund-worker --to-revision=42",
+          "l1Ext": "4102",
+          "maxRetries": 5
+        },
+        "card-bin-lookup": {
+          "rollback": "kubectl -n payments rollout undo deploy/card-bin-lookup --to-revision=43",
+          "l1Ext": "4103",
+          "maxRetries": 6
+        },
+        "payout-scheduler": {
+          "rollback": "kubectl -n payments rollout undo deploy/payout-scheduler --to-revision=44",
+          "l1Ext": "4104",
+          "maxRetries": 7
+        }
+      }
+    },
+    {
+      "scenario": "confluence",
+      "variant": "baseline",
+      "rep": 2,
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.105394,
+      "turns": 3,
+      "durationMs": 8676,
+      "inputTokens": 6,
+      "cacheWriteTokens": 22832,
+      "cacheReadTokens": 95740,
+      "outputTokens": 448,
+      "correct": 15,
+      "checks": 15,
+      "modelsUsed": [
+        "claude-sonnet-5-5"
+      ],
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "answer": {
+        "checkout-api": {
+          "rollback": "kubectl -n payments rollout undo deploy/checkout-api --to-revision=40",
+          "l1Ext": 4100,
+          "maxRetries": 3
+        },
+        "ledger-service": {
+          "rollback": "kubectl -n payments rollout undo deploy/ledger-service --to-revision=41",
+          "l1Ext": 4101,
+          "maxRetries": 4
+        },
+        "refund-worker": {
+          "rollback": "kubectl -n payments rollout undo deploy/refund-worker --to-revision=42",
+          "l1Ext": 4102,
+          "maxRetries": 5
+        },
+        "card-bin-lookup": {
+          "rollback": "kubectl -n payments rollout undo deploy/card-bin-lookup --to-revision=43",
+          "l1Ext": 4103,
+          "maxRetries": 6
+        },
+        "payout-scheduler": {
+          "rollback": "kubectl -n payments rollout undo deploy/payout-scheduler --to-revision=44",
+          "l1Ext": 4104,
+          "maxRetries": 7
+        }
+      }
+    },
+    {
+      "scenario": "confluence",
+      "variant": "baseline",
+      "rep": 3,
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.1053898,
+      "turns": 3,
+      "durationMs": 4927,
+      "inputTokens": 6,
+      "cacheWriteTokens": 22831,
+      "cacheReadTokens": 95738,
+      "outputTokens": 448,
+      "correct": 15,
+      "checks": 15,
+      "modelsUsed": [
+        "claude-sonnet-5-5"
+      ],
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "answer": {
+        "checkout-api": {
+          "rollback": "kubectl -n payments rollout undo deploy/checkout-api --to-revision=40",
+          "l1Ext": 4100,
+          "maxRetries": 3
+        },
+        "ledger-service": {
+          "rollback": "kubectl -n payments rollout undo deploy/ledger-service --to-revision=41",
+          "l1Ext": 4101,
+          "maxRetries": 4
+        },
+        "refund-worker": {
+          "rollback": "kubectl -n payments rollout undo deploy/refund-worker --to-revision=42",
+          "l1Ext": 4102,
+          "maxRetries": 5
+        },
+        "card-bin-lookup": {
+          "rollback": "kubectl -n payments rollout undo deploy/card-bin-lookup --to-revision=43",
+          "l1Ext": 4103,
+          "maxRetries": 6
+        },
+        "payout-scheduler": {
+          "rollback": "kubectl -n payments rollout undo deploy/payout-scheduler --to-revision=44",
+          "l1Ext": 4104,
+          "maxRetries": 7
+        }
+      }
+    },
+    {
+      "scenario": "confluence",
+      "variant": "frugal",
+      "rep": 3,
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.0771876,
+      "turns": 3,
+      "durationMs": 5068,
+      "inputTokens": 6,
+      "cacheWriteTokens": 15776,
+      "cacheReadTokens": 95916,
+      "outputTokens": 448,
+      "correct": 15,
+      "checks": 15,
+      "modelsUsed": [
+        "claude-sonnet-5-5"
+      ],
+      "bytesIn": 30088,
+      "bytesOut": 15982,
+      "answer": {
+        "checkout-api": {
+          "rollback": "kubectl -n payments rollout undo deploy/checkout-api --to-revision=40",
+          "l1Ext": 4100,
+          "maxRetries": 3
+        },
+        "ledger-service": {
+          "rollback": "kubectl -n payments rollout undo deploy/ledger-service --to-revision=41",
+          "l1Ext": 4101,
+          "maxRetries": 4
+        },
+        "refund-worker": {
+          "rollback": "kubectl -n payments rollout undo deploy/refund-worker --to-revision=42",
+          "l1Ext": 4102,
+          "maxRetries": 5
+        },
+        "card-bin-lookup": {
+          "rollback": "kubectl -n payments rollout undo deploy/card-bin-lookup --to-revision=43",
+          "l1Ext": 4103,
+          "maxRetries": 6
+        },
+        "payout-scheduler": {
+          "rollback": "kubectl -n payments rollout undo deploy/payout-scheduler --to-revision=44",
+          "l1Ext": 4104,
+          "maxRetries": 7
+        }
+      }
+    },
+    {
+      "scenario": "github",
+      "variant": "baseline",
+      "rep": 1,
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.056998299999999995,
+      "turns": 3,
+      "durationMs": 4979,
+      "inputTokens": 6,
+      "cacheWriteTokens": 11478,
+      "cacheReadTokens": 89443,
+      "outputTokens": 213,
+      "correct": 3,
+      "checks": 3,
+      "modelsUsed": [
+        "claude-sonnet-5-5"
+      ],
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "answer": {
+        "open": 2,
+        "closed": 28,
+        "mostComments": 62647
+      }
+    },
+    {
+      "scenario": "github",
+      "variant": "frugal",
+      "rep": 1,
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.0572125,
+      "turns": 3,
+      "durationMs": 7803,
+      "inputTokens": 6,
+      "cacheWriteTokens": 11529,
+      "cacheReadTokens": 89545,
+      "outputTokens": 213,
+      "correct": 3,
+      "checks": 3,
+      "modelsUsed": [
+        "claude-sonnet-5-5"
+      ],
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "answer": {
+        "open": 2,
+        "closed": 28,
+        "mostComments": 62647
+      }
+    },
+    {
+      "scenario": "github",
+      "variant": "frugal",
+      "rep": 2,
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.0571873,
+      "turns": 3,
+      "durationMs": 5029,
+      "inputTokens": 6,
+      "cacheWriteTokens": 11523,
+      "cacheReadTokens": 89533,
+      "outputTokens": 213,
+      "correct": 3,
+      "checks": 3,
+      "modelsUsed": [
+        "claude-sonnet-5-5"
+      ],
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "answer": {
+        "open": 2,
+        "closed": 28,
+        "mostComments": 62647
+      }
+    },
+    {
+      "scenario": "github",
+      "variant": "baseline",
+      "rep": 2,
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.05733510000000001,
+      "turns": 3,
+      "durationMs": 5137,
+      "inputTokens": 6,
+      "cacheWriteTokens": 11475,
+      "cacheReadTokens": 89431,
+      "outputTokens": 248,
+      "correct": 3,
+      "checks": 3,
+      "modelsUsed": [
+        "claude-sonnet-5-5"
+      ],
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "answer": {
+        "open": 2,
+        "closed": 28,
+        "mostComments": 62647
+      }
+    },
+    {
+      "scenario": "github",
+      "variant": "baseline",
+      "rep": 3,
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.0569563,
+      "turns": 3,
+      "durationMs": 5216,
+      "inputTokens": 6,
+      "cacheWriteTokens": 11468,
+      "cacheReadTokens": 89423,
+      "outputTokens": 213,
+      "correct": 3,
+      "checks": 3,
+      "modelsUsed": [
+        "claude-sonnet-5-5"
+      ],
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "answer": {
+        "open": 2,
+        "closed": 28,
+        "mostComments": 62647
+      }
+    },
+    {
+      "scenario": "github",
+      "variant": "frugal",
+      "rep": 3,
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.0571831,
+      "turns": 3,
+      "durationMs": 4138,
+      "inputTokens": 6,
+      "cacheWriteTokens": 11522,
+      "cacheReadTokens": 89531,
+      "outputTokens": 213,
+      "correct": 3,
+      "checks": 3,
+      "modelsUsed": [
+        "claude-sonnet-5-5"
+      ],
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "answer": {
+        "open": 2,
+        "closed": 28,
+        "mostComments": 62647
+      }
+    },
+    {
+      "scenario": "deepwiki",
+      "variant": "baseline",
+      "rep": 1,
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.0627987,
+      "turns": 4,
+      "durationMs": 7246,
+      "inputTokens": 8,
+      "cacheWriteTokens": 11705,
+      "cacheReadTokens": 124227,
+      "outputTokens": 354,
+      "correct": 1,
+      "checks": 1,
+      "modelsUsed": [
+        "claude-sonnet-5-5"
+      ],
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "answer": {
+        "pageCount": 33
+      }
+    },
+    {
+      "scenario": "deepwiki",
+      "variant": "frugal",
+      "rep": 1,
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.0630434,
+      "turns": 4,
+      "durationMs": 7312,
+      "inputTokens": 8,
+      "cacheWriteTokens": 11760,
+      "cacheReadTokens": 124374,
+      "outputTokens": 355,
+      "correct": 1,
+      "checks": 1,
+      "modelsUsed": [
+        "claude-sonnet-5-5"
+      ],
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "answer": {
+        "pageCount": 33
+      }
+    },
+    {
+      "scenario": "deepwiki",
+      "variant": "frugal",
+      "rep": 2,
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.063128,
+      "turns": 4,
+      "durationMs": 7013,
+      "inputTokens": 8,
+      "cacheWriteTokens": 11849,
+      "cacheReadTokens": 124560,
+      "outputTokens": 326,
+      "correct": 1,
+      "checks": 1,
+      "modelsUsed": [
+        "claude-sonnet-5-5"
+      ],
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "answer": {
+        "pageCount": 33
+      }
+    },
+    {
+      "scenario": "deepwiki",
+      "variant": "baseline",
+      "rep": 2,
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.0627987,
+      "turns": 4,
+      "durationMs": 7097,
+      "inputTokens": 8,
+      "cacheWriteTokens": 11705,
+      "cacheReadTokens": 124227,
+      "outputTokens": 354,
+      "correct": 1,
+      "checks": 1,
+      "modelsUsed": [
+        "claude-sonnet-5-5"
+      ],
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "answer": {
+        "pageCount": 33
+      }
+    },
+    {
+      "scenario": "deepwiki",
+      "variant": "baseline",
+      "rep": 3,
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.0628642,
+      "turns": 4,
+      "durationMs": 7093,
+      "inputTokens": 8,
+      "cacheWriteTokens": 11716,
+      "cacheReadTokens": 124242,
+      "outputTokens": 356,
+      "correct": 1,
+      "checks": 1,
+      "modelsUsed": [
+        "claude-sonnet-5-5"
+      ],
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "answer": {
+        "pageCount": 33
+      }
+    },
+    {
+      "scenario": "deepwiki",
+      "variant": "frugal",
+      "rep": 3,
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.0630769,
+      "turns": 4,
+      "durationMs": 7068,
+      "inputTokens": 8,
+      "cacheWriteTokens": 11768,
+      "cacheReadTokens": 124389,
+      "outputTokens": 355,
+      "correct": 1,
+      "checks": 1,
+      "modelsUsed": [
+        "claude-sonnet-5-5"
+      ],
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "answer": {
+        "pageCount": 33
+      }
+    },
+    {
+      "scenario": "research",
+      "variant": "baseline",
+      "rep": 1,
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.0687247,
+      "turns": 4,
+      "durationMs": 14316,
+      "inputTokens": 6,
+      "cacheWriteTokens": 13807,
+      "cacheReadTokens": 92547,
+      "outputTokens": 423,
+      "correct": 4,
+      "checks": 4,
+      "modelsUsed": [
+        "claude-sonnet-5-5"
+      ],
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "answer": {
+        "middlewareOrder": "Express runs matching middleware and route layers in the order they were registered, and each one hands control to the next through next() (or stops the chain by sending a response).",
+        "open": 2,
+        "closed": 28,
+        "mostComments": 6280
+      }
+    },
+    {
+      "scenario": "research",
+      "variant": "frugal",
+      "rep": 1,
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.1098831,
+      "turns": 9,
+      "durationMs": 27482,
+      "inputTokens": 16,
+      "cacheWriteTokens": 16170,
+      "cacheReadTokens": 283011,
+      "outputTokens": 1687,
+      "correct": 4,
+      "checks": 4,
+      "modelsUsed": [
+        "claude-sonnet-5-5"
+      ],
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "answer": {
+        "middlewareOrder": "Express runs middleware and route handlers in the order they were registered, and a handler that doesn't call next() stops the chain.",
+        "open": 2,
+        "closed": 28,
+        "mostComments": 6280
+      }
+    },
+    {
+      "scenario": "research",
+      "variant": "frugal",
+      "rep": 2,
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.068742,
+      "turns": 4,
+      "durationMs": 14514,
+      "inputTokens": 6,
+      "cacheWriteTokens": 13804,
+      "cacheReadTokens": 92640,
+      "outputTokens": 425,
+      "correct": 4,
+      "checks": 4,
+      "modelsUsed": [
+        "claude-sonnet-5-5"
+      ],
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "answer": {
+        "middlewareOrder": "Express runs middleware and routes in the order they were registered (via app.use/app.get etc.), moving to the next matching layer only when a handler calls next().",
+        "open": 2,
+        "closed": 28,
+        "mostComments": 6280
+      }
+    },
+    {
+      "scenario": "research",
+      "variant": "baseline",
+      "rep": 2,
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.06878010000000001,
+      "turns": 4,
+      "durationMs": 14444,
+      "inputTokens": 6,
+      "cacheWriteTokens": 13791,
+      "cacheReadTokens": 92541,
+      "outputTokens": 435,
+      "correct": 4,
+      "checks": 4,
+      "modelsUsed": [
+        "claude-sonnet-5-5"
+      ],
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "answer": {
+        "middlewareOrder": "Middleware and routes run in the order they were registered (via app.use() and route definitions), with path/method matching only deciding whether a layer applies and next() advancing to the next matching layer.",
+        "open": 2,
+        "closed": 28,
+        "mostComments": 6280
+      }
+    },
+    {
+      "scenario": "research",
+      "variant": "baseline",
+      "rep": 3,
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.068853,
+      "turns": 4,
+      "durationMs": 15913,
+      "inputTokens": 6,
+      "cacheWriteTokens": 13854,
+      "cacheReadTokens": 92550,
+      "outputTokens": 417,
+      "correct": 4,
+      "checks": 4,
+      "modelsUsed": [
+        "claude-sonnet-5-5"
+      ],
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "answer": {
+        "middlewareOrder": "Express runs middleware and routes in the order they were registered (via app.use()/route definitions), continuing to the next matching one only when a handler calls next().",
+        "open": 2,
+        "closed": 28,
+        "mostComments": 6280
+      }
+    },
+    {
+      "scenario": "research",
+      "variant": "frugal",
+      "rep": 3,
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.0688425,
+      "turns": 4,
+      "durationMs": 14371,
+      "inputTokens": 6,
+      "cacheWriteTokens": 13824,
+      "cacheReadTokens": 92645,
+      "outputTokens": 427,
+      "correct": 4,
+      "checks": 4,
+      "modelsUsed": [
+        "claude-sonnet-5-5"
+      ],
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "answer": {
+        "middlewareOrder": "Express runs middleware and route handlers in the order they were registered on the app or router, with next() passing control to the next matching layer and no prioritization by path specificity.",
+        "open": 2,
+        "closed": 28,
+        "mostComments": 6280
+      }
+    }
+  ]
+}

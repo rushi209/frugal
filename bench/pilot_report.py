@@ -2,13 +2,13 @@
 Paired by task; separates trials where frugal changed tool output from ones where it didn't."""
 import collections, glob, json, os, statistics as st, sys
 
-D = sys.argv[1] if len(sys.argv) > 1 else "/Users/hiru/frugal-bench-data"
+D = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser("~/frugal-bench-data")
 out = {}
 
 def harbor(prefix):
     res = collections.defaultdict(dict)
-    for j in glob.glob(f"{D}/jobs/{prefix}-*"):
-        _, model, variant = os.path.basename(j).split("-", 2)
+    for j in glob.glob(f"{D}/jobs/{os.environ.get("JOB_PREFIX", "")}{prefix}-*"):
+        _, model, variant = os.path.basename(j)[len(os.environ.get("JOB_PREFIX", "")):].split("-", 2)
         for f in glob.glob(f"{j}/*/*__*/result.json"):
             d = json.load(open(f)); a = d.get("agent_result") or {}; vr = d.get("verifier_result") or {}
             rew = (vr.get("rewards") or {}).get("reward", vr.get("reward"))
@@ -19,7 +19,7 @@ def harbor(prefix):
             changed = []
             mp = f"{tdir}/agent/frugal-data/frugal/metrics.jsonl"
             if os.path.exists(mp): changed = [json.loads(l) for l in open(mp) if l.strip()]
-            task = os.path.basename(tdir).split("__")[0]
+            task = (d.get("task_name") or os.path.basename(tdir).rsplit("__", 1)[0]).split("/")[-1]
             res[(model, variant)][task] = dict(
                 solved=bool(rew and rew >= 1), cost=a.get("cost_usd") or 0,
                 tokens=(a.get("n_input_tokens") or 0) + (a.get("n_output_tokens") or 0),
@@ -30,7 +30,7 @@ def harbor(prefix):
 
 def mcpmark():
     res = collections.defaultdict(dict)
-    for f in glob.glob(f"{D}/mcpmark/results/pilot-*/*/run-1/*/meta.json"):
+    for f in glob.glob(f"{D}/mcpmark/results/{os.environ.get("RUN_PREFIX", "pilot")}-*/*/run-1/*/meta.json"):
         _, model, variant = f.split("/results/")[1].split("/")[0].split("-", 2)
         d = json.load(open(f)); tu = d.get("token_usage") or {}
         svc = f.split("/")[-4].split("__")[1]

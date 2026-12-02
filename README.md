@@ -9,6 +9,10 @@ A local copilot for your AI copilot. frugal plugs into **Claude Code** through i
 
 **No data leaves your machine.** frugal makes no network calls except, optionally, to a local [Ollama](https://ollama.com) on `127.0.0.1`. No telemetry, no update checks, no third-party models.
 
+**Measured** on Claude Code 2.1.334 with Sonnet 5.5 and Opus 5.5: on MCP tasks with noisy payloads (Jira/Datadog/Slack, Confluence HTML) frugal cut cost **17–35% per task** with every answer still correct; across all five MCP scenarios −20% (Sonnet) and −12% (Opus). On MCPMark, Terminal-Bench 2.1 and SWE-bench Verified it solved as many tasks as Claude Code alone, or more. Details, raw data and caveats: [docs/BENCHMARK.md](docs/BENCHMARK.md).
+
+![Mean cost per MCP task, without vs with frugal](docs/benchmark.svg)
+
 It never wraps, launches or patches Claude Code, never blocks a prompt, and never writes to your repo or your Claude Code settings. If frugal fails, Claude Code carries on as if it weren't installed.
 
 ## Install
