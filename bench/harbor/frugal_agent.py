@@ -16,20 +16,34 @@ from harbor.agents.installed.claude_code import ClaudeCode
 
 HERE = Path(__file__).resolve().parent
 TGZ = HERE / "frugal.tgz"
-HOOK_CMD = "sh -c 'echo call >> /logs/agent/frugal-hook-calls.log; exec frugal hook tool-output'"
+HOOK_CMD = "sh -c 'echo call >> /logs/agent/frugal-hook-calls.log; exec /opt/frugal-node/bin/node /opt/frugal/package/dist/cli.js hook tool-output'"
+
+
+NODE_VERSION = "v22.23.5"  # checksums in node-SHASUMS.txt (verified on the host before upload)
+NODE = "/opt/frugal-node/bin/node"
+CLI = "/opt/frugal/package/dist/cli.js"
 
 
 class _WithFrugalInstalled(ClaudeCode):
+    """Both variants get the same pinned Node 22 + frugal under /opt, independent of the task image."""
+
     async def install(self, environment) -> None:
         await super().install(environment)
+        arch = (await environment.exec(command="uname -m", user="root")).stdout or ""
+        node_arch = "arm64" if arch.strip() in ("aarch64", "arm64") else "x64"
+        tarball = HERE / f"node-{NODE_VERSION}-linux-{node_arch}.tar.gz"
+        await self._upload_agent_owned_file(environment, tarball, "/tmp/frugal-node.tar.gz")
         await self._upload_agent_owned_file(environment, TGZ, "/tmp/frugal.tgz")
         await self.exec_as_root(
             environment,
             command=(
-                "set -e; npm install -g --ignore-scripts /tmp/frugal.tgz >/dev/null 2>&1; "
-                "frugal --version; mkdir -p /tmp/frugal-cfg/frugal; "
+                "set -e; mkdir -p /opt/frugal-node /opt/frugal; "
+                "tar -xzf /tmp/frugal-node.tar.gz -C /opt/frugal-node --strip-components=1; "
+                "tar -xzf /tmp/frugal.tgz -C /opt/frugal; "
+                f"{NODE} {CLI} --version; mkdir -p /tmp/frugal-cfg/frugal; "
                 "echo '{\"ollama\":{\"enabled\":false}}' > /tmp/frugal-cfg/frugal/config.json; "
-                "chmod -R a+rwX /tmp/frugal-cfg"
+                "chmod -R a+rX /opt/frugal /opt/frugal-node; chmod -R a+rwX /tmp/frugal-cfg; "
+                "rm -f /tmp/frugal-node.tar.gz /tmp/frugal.tgz"
             ),
         )
 
