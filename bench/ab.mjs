@@ -14,7 +14,8 @@ const { values } = parseArgs({
     reps: { type: "string", default: "3" },
     model: { type: "string", default: "sonnet" },
     scenarios: { type: "string", default: "incident,confluence,github,deepwiki,research" },
-    budget: { type: "string", default: "2" }
+    budget: { type: "string", default: "2" },
+    claude: { type: "string", default: "claude" } // path to a pinned Claude Code binary
   }
 });
 const reps = Number(values.reps);
@@ -176,7 +177,7 @@ function runClaude(scn, variant) {
   ];
   return new Promise((resolve) => {
     const t0 = Date.now();
-    const p = spawn("claude", args, {
+    const p = spawn(values.claude, args, {
       cwd: dir,
       env: { ...process.env, XDG_DATA_HOME: path.join(dir, "data"), XDG_CONFIG_HOME: path.join(dir, "cfg") },
       stdio: ["ignore", "pipe", "pipe"]
@@ -238,6 +239,7 @@ for (const name of values.scenarios.split(",")) {
         correct: checks.filter(Boolean).length,
         checks: checks.length,
         error: r.is_error ? String(r.subtype ?? r.result ?? "error").slice(0, 200) : undefined,
+        modelsUsed: Object.keys(r.modelUsage ?? {}),
         bytesIn: compressEvents.reduce((a, e) => a + (e.bytesIn ?? 0), 0),
         bytesOut: compressEvents.reduce((a, e) => a + (e.bytesOut ?? 0), 0),
         answer
@@ -255,7 +257,7 @@ const outDir = path.join(ROOT, "bench", "results");
 fs.mkdirSync(outDir, { recursive: true });
 const stamp = new Date().toISOString().replace(/[:.]/g, "-");
 const file = path.join(outDir, `ab-${stamp}.json`);
-const claudeVersion = execFileSync("claude", ["--version"], { encoding: "utf8" }).trim();
+const claudeVersion = execFileSync(values.claude, ["--version"], { encoding: "utf8" }).trim();
 fs.writeFileSync(file, JSON.stringify({ claudeVersion, model: values.model, reps, results }, null, 2));
 const total = results.reduce((a, r) => a + (r.costUsd ?? 0), 0);
 console.error(`\nwrote ${path.relative(ROOT, file)}; total spend $${total.toFixed(2)}`);
