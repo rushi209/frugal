@@ -1,11 +1,13 @@
 // A/B benchmark: the same task in headless Claude Code, without and with frugal.
 // Usage: node bench/ab.mjs [--reps 3] [--model sonnet] [--scenarios incident,github]
 // Spends real API money (prints the total). github scenario needs Docker + `gh auth token`.
+// Bash scenarios (bugfix, ci, poll) run in a temp workspace with an allow-list of commands.
 import { spawn, execFileSync } from "node:child_process";
 import * as fs from "node:fs";
 import * as os from "node:os";
 import * as path from "node:path";
 import { parseArgs } from "node:util";
+import { setupBugfix, setupCi, setupPoll } from "./bash-fixtures.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const CLI = path.join(ROOT, "dist", "cli.js");
@@ -147,16 +149,80 @@ const SCENARIOS = {
   }
 };
 
+
+// ---------- Bash scenarios: real local workspaces, scored by checking the result ----------
+const BASH_COMMON = ["Read", "Edit", "Write", "Grep", "Glob", "Bash(node:*)", "Bash(npm test)", "Bash(npm run test)", "Bash(git status:*)", "Bash(git diff:*)", "Bash(git log:*)", "Bash(cat:*)", "Bash(grep:*)", "Bash(ls:*)", "Bash(head:*)", "Bash(tail:*)", "Bash(wc:*)", "Bash(sed -n:*)"];
+const runOk = (cmd, args, cwd) => {
+  try {
+    execFileSync(cmd, args, { cwd, stdio: "ignore", timeout: 60_000 });
+    return true;
+  } catch {
+    return false;
+  }
+};
+const BASH_SCENARIOS = {
+  bugfix: {
+    bash: true,
+    setup: setupBugfix,
+    tools: BASH_COMMON,
+    prompt:
+      "The tests in this repo fail. Fix the bugs in src/ so that `npm test` passes; do not change anything under test/. " +
+      'When done, answer with ONLY a JSON object: {"filesChanged": [<paths you changed>], "testsPassing": <number of passing tests in the final run>}',
+    score: (a, t, dir) => [
+      runOk(process.execPath, ["test/run.js"], dir),
+      fs.readFileSync(path.join(dir, "test/run.js"), "utf8") === t.testsHash,
+      Number(a.testsPassing) === t.total,
+      JSON.stringify([...(a.filesChanged ?? [])].map((f) => String(f).replace(/^\.\//, "")).sort()) === JSON.stringify(["src/cart.js", "src/dates.js", "src/money.js"])
+    ]
+  },
+  ci: {
+    bash: true,
+    setup: setupCi,
+    tools: [...BASH_COMMON, "Bash(./ci.sh)", "Bash(sh ci.sh)"],
+    prompt:
+      "CI fails for this service. Run ./ci.sh, find out why, and fix the cause (configuration only; don't edit ci.js) until ./ci.sh passes. " +
+      'Then answer with ONLY a JSON object: {"file": <the file you fixed>, "timeoutMs": <final value>, "retries": <final value>}',
+    score: (a, t, dir) => {
+      let cfg = {};
+      try {
+        cfg = JSON.parse(fs.readFileSync(path.join(dir, "config/app.json"), "utf8"));
+      } catch {
+        // scored as wrong below
+      }
+      return [runOk("sh", ["ci.sh"], dir), cfg.timeoutMs === 30000, String(a.file ?? "").replace(/^\.\//, "") === "config/app.json", a.timeoutMs === cfg.timeoutMs && a.retries === cfg.retries];
+    }
+  },
+  poll: {
+    bash: true,
+    setup: setupPoll,
+    tools: ["Bash(./deploy-status:*)", "Read"],
+    prompt:
+      'A deploy of the service "checkout" is rolling out. Check it with ./deploy-status; it takes about a minute, so between checks use ./deploy-status --wait 15 (it waits 15 s, then checks). ' +
+      'When it reports COMPLETE, answer with ONLY a JSON object: {"version": <deployed version, e.g. "1.2.3">, "runningPods": <number of pods whose STATUS is Running>, "notRunning": [<names of pods not Running>]}',
+    score: (a, t) => [
+      a.version === t.version,
+      Number(a.runningPods) === t.runningPods,
+      JSON.stringify([...(a.notRunning ?? [])].sort()) === JSON.stringify(["checkout-7f9c05", "checkout-7f9c09", "checkout-7f9c17"])
+    ]
+  }
+};
+
 // ---------- runner ----------
 function runClaude(scn, variant) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), `frugal-ab-${variant}-`));
-  const servers = { ...scn.servers };
+  const work = scn.bash ? path.join(dir, "work") : dir;
+  let truth;
+  if (scn.bash) {
+    fs.mkdirSync(work);
+    truth = scn.setup(work);
+  }
+  const servers = { ...(scn.servers ?? {}) };
   const settings = {};
-  const tools = [...scn.tools, "Read", "Grep", "Glob", "Bash(jq:*)", "Bash(head:*)", "Bash(wc:*)"];
+  const tools = scn.bash ? [...scn.tools] : [...scn.tools, "Read", "Grep", "Glob", "Bash(jq:*)", "Bash(head:*)", "Bash(wc:*)"];
   if (variant === "frugal") {
     servers.frugal = { command: process.execPath, args: [CLI, "mcp"] };
     settings.hooks = {
-      PostToolUse: [{ matcher: "mcp__.*", hooks: [{ type: "command", command: `"${process.execPath}" "${CLI}" hook tool-output`, timeout: 30 }] }]
+      PostToolUse: [{ matcher: scn.bash ? "mcp__.*|Bash" : "mcp__.*", hooks: [{ type: "command", command: `"${process.execPath}" "${CLI}" hook tool-output`, timeout: 30 }] }]
     };
     tools.push("mcp__frugal__frugal_fetch");
   }
@@ -178,7 +244,7 @@ function runClaude(scn, variant) {
   return new Promise((resolve) => {
     const t0 = Date.now();
     const p = spawn(values.claude, args, {
-      cwd: dir,
+      cwd: work,
       env: { ...process.env, XDG_DATA_HOME: path.join(dir, "data"), XDG_CONFIG_HOME: path.join(dir, "cfg") },
       stdio: ["ignore", "pipe", "pipe"]
     });
@@ -198,7 +264,7 @@ function runClaude(scn, variant) {
           return [];
         }
       })();
-      resolve({ r, ms: Date.now() - t0, compressEvents });
+      resolve({ r, ms: Date.now() - t0, compressEvents, work, truth });
     });
   });
 }
@@ -214,15 +280,16 @@ function parseAnswer(text) {
 
 const results = [];
 for (const name of values.scenarios.split(",")) {
-  const scn = SCENARIOS[name];
-  const truth = await scn.truth();
-  console.error(`\n## ${name}  truth=${JSON.stringify(truth)}`);
+  const scn = SCENARIOS[name] ?? BASH_SCENARIOS[name];
+  if (!scn) throw new Error(`unknown scenario ${name}`);
+  const fixedTruth = scn.bash ? undefined : await scn.truth();
+  console.error(`\n## ${name}${fixedTruth ? `  truth=${JSON.stringify(fixedTruth)}` : ""}`);
   for (let i = 0; i < reps; i++) {
     // alternate order to spread any time-of-day / cache effects evenly
     for (const variant of i % 2 ? ["frugal", "baseline"] : ["baseline", "frugal"]) {
-      const { r, ms, compressEvents } = await runClaude(scn, variant);
+      const { r, ms, compressEvents, work, truth } = await runClaude(scn, variant);
       const answer = parseAnswer(r.result);
-      const checks = scn.score(answer, truth);
+      const checks = scn.score(answer, truth ?? fixedTruth, work);
       const u = r.usage ?? {};
       const row = {
         scenario: name,
@@ -242,12 +309,13 @@ for (const name of values.scenarios.split(",")) {
         modelsUsed: Object.keys(r.modelUsage ?? {}),
         bytesIn: compressEvents.reduce((a, e) => a + (e.bytesIn ?? 0), 0),
         bytesOut: compressEvents.reduce((a, e) => a + (e.bytesOut ?? 0), 0),
+        frugalEvents: compressEvents.reduce((a, e) => ({ ...a, [e.tool]: (a[e.tool] ?? 0) + 1 }), {}),
         answer
       };
       results.push(row);
       console.error(
         `${name.padEnd(9)} ${variant.padEnd(8)} rep${row.rep} $${(row.costUsd ?? 0).toFixed(4)} turns=${row.turns} ` +
-          `in+cache=${row.inputTokens + row.cacheWriteTokens + row.cacheReadTokens} out=${row.outputTokens} correct=${row.correct}/${row.checks}${row.error ? " ERR " + row.error : ""}`
+          `in+cache=${row.inputTokens + row.cacheWriteTokens + row.cacheReadTokens} out=${row.outputTokens} correct=${row.correct}/${row.checks} frugal=${JSON.stringify(row.frugalEvents)}${row.error ? " ERR " + row.error : ""}`
       );
     }
   }

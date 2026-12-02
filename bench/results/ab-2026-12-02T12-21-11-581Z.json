@@ -1,0 +1,517 @@
+{
+  "claudeVersion": "2.1.334 (Claude Code)",
+  "model": "claude-sonnet-5-5",
+  "reps": 3,
+  "results": [
+    {
+      "scenario": "bugfix",
+      "variant": "baseline",
+      "rep": 1,
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.07765240000000001,
+      "turns": 8,
+      "durationMs": 13258,
+      "inputTokens": 12,
+      "cacheWriteTokens": 11659,
+      "cacheReadTokens": 207524,
+      "outputTokens": 1024,
+      "correct": 4,
+      "checks": 4,
+      "modelsUsed": [
+        "claude-sonnet-5-5"
+      ],
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "frugalEvents": {},
+      "answer": {
+        "filesChanged": [
+          "src/money.js",
+          "src/dates.js",
+          "src/cart.js"
+        ],
+        "testsPassing": 129
+      }
+    },
+    {
+      "scenario": "bugfix",
+      "variant": "frugal",
+      "rep": 1,
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.09075259999999999,
+      "turns": 8,
+      "durationMs": 13150,
+      "inputTokens": 12,
+      "cacheWriteTokens": 14656,
+      "cacheReadTokens": 216746,
+      "outputTokens": 1043,
+      "correct": 4,
+      "checks": 4,
+      "modelsUsed": [
+        "claude-sonnet-5-5"
+      ],
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "frugalEvents": {},
+      "answer": {
+        "filesChanged": [
+          "src/money.js",
+          "src/dates.js",
+          "src/cart.js"
+        ],
+        "testsPassing": 129
+      }
+    },
+    {
+      "scenario": "bugfix",
+      "variant": "frugal",
+      "rep": 2,
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.078818,
+      "turns": 8,
+      "durationMs": 12862,
+      "inputTokens": 12,
+      "cacheWriteTokens": 11839,
+      "cacheReadTokens": 208080,
+      "outputTokens": 1063,
+      "correct": 4,
+      "checks": 4,
+      "modelsUsed": [
+        "claude-sonnet-5-5"
+      ],
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "frugalEvents": {},
+      "answer": {
+        "filesChanged": [
+          "src/money.js",
+          "src/dates.js",
+          "src/cart.js"
+        ],
+        "testsPassing": 129
+      }
+    },
+    {
+      "scenario": "bugfix",
+      "variant": "baseline",
+      "rep": 2,
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.0781798,
+      "turns": 8,
+      "durationMs": 12991,
+      "inputTokens": 12,
+      "cacheWriteTokens": 11710,
+      "cacheReadTokens": 207558,
+      "outputTokens": 1056,
+      "correct": 4,
+      "checks": 4,
+      "modelsUsed": [
+        "claude-sonnet-5-5"
+      ],
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "frugalEvents": {},
+      "answer": {
+        "filesChanged": [
+          "src/money.js",
+          "src/dates.js",
+          "src/cart.js"
+        ],
+        "testsPassing": 129
+      }
+    },
+    {
+      "scenario": "bugfix",
+      "variant": "baseline",
+      "rep": 3,
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.07762430000000001,
+      "turns": 8,
+      "durationMs": 11771,
+      "inputTokens": 12,
+      "cacheWriteTokens": 11652,
+      "cacheReadTokens": 207523,
+      "outputTokens": 1024,
+      "correct": 4,
+      "checks": 4,
+      "modelsUsed": [
+        "claude-sonnet-5-5"
+      ],
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "frugalEvents": {},
+      "answer": {
+        "filesChanged": [
+          "src/money.js",
+          "src/dates.js",
+          "src/cart.js"
+        ],
+        "testsPassing": 129
+      }
+    },
+    {
+      "scenario": "bugfix",
+      "variant": "frugal",
+      "rep": 3,
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.07834610000000002,
+      "turns": 8,
+      "durationMs": 16332,
+      "inputTokens": 12,
+      "cacheWriteTokens": 11779,
+      "cacheReadTokens": 207961,
+      "outputTokens": 1041,
+      "correct": 4,
+      "checks": 4,
+      "modelsUsed": [
+        "claude-sonnet-5-5"
+      ],
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "frugalEvents": {},
+      "answer": {
+        "filesChanged": [
+          "src/money.js",
+          "src/dates.js",
+          "src/cart.js"
+        ],
+        "testsPassing": 129
+      }
+    },
+    {
+      "scenario": "ci",
+      "variant": "baseline",
+      "rep": 1,
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.08320239999999998,
+      "turns": 8,
+      "durationMs": 13970,
+      "inputTokens": 16,
+      "cacheWriteTokens": 11738,
+      "cacheReadTokens": 283284,
+      "outputTokens": 789,
+      "correct": 4,
+      "checks": 4,
+      "modelsUsed": [
+        "claude-sonnet-5-5"
+      ],
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "frugalEvents": {},
+      "answer": {
+        "file": "config/app.json",
+        "timeoutMs": 30000,
+        "retries": 5
+      }
+    },
+    {
+      "scenario": "ci",
+      "variant": "frugal",
+      "rep": 1,
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.0728405,
+      "turns": 6,
+      "durationMs": 13839,
+      "inputTokens": 12,
+      "cacheWriteTokens": 11521,
+      "cacheReadTokens": 207925,
+      "outputTokens": 594,
+      "correct": 4,
+      "checks": 4,
+      "modelsUsed": [
+        "claude-sonnet-5-5"
+      ],
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "frugalEvents": {},
+      "answer": {
+        "file": "config/app.json",
+        "timeoutMs": 30000,
+        "retries": 5
+      }
+    },
+    {
+      "scenario": "ci",
+      "variant": "frugal",
+      "rep": 2,
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.1336895,
+      "turns": 8,
+      "durationMs": 14250,
+      "inputTokens": 14,
+      "cacheWriteTokens": 23224,
+      "cacheReadTokens": 302255,
+      "outputTokens": 1054,
+      "correct": 4,
+      "checks": 4,
+      "modelsUsed": [
+        "claude-sonnet-5-5"
+      ],
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "frugalEvents": {},
+      "answer": {
+        "file": "config/app.json",
+        "timeoutMs": 30000,
+        "retries": 5
+      }
+    },
+    {
+      "scenario": "ci",
+      "variant": "baseline",
+      "rep": 2,
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.12189459999999999,
+      "turns": 7,
+      "durationMs": 10422,
+      "inputTokens": 12,
+      "cacheWriteTokens": 23111,
+      "cacheReadTokens": 234866,
+      "outputTokens": 594,
+      "correct": 4,
+      "checks": 4,
+      "modelsUsed": [
+        "claude-sonnet-5-5"
+      ],
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "frugalEvents": {},
+      "answer": {
+        "file": "config/app.json",
+        "timeoutMs": 30000,
+        "retries": 5
+      }
+    },
+    {
+      "scenario": "ci",
+      "variant": "baseline",
+      "rep": 3,
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.1358375,
+      "turns": 9,
+      "durationMs": 16900,
+      "inputTokens": 16,
+      "cacheWriteTokens": 23056,
+      "cacheReadTokens": 349915,
+      "outputTokens": 859,
+      "correct": 4,
+      "checks": 4,
+      "modelsUsed": [
+        "claude-sonnet-5-5"
+      ],
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "frugalEvents": {},
+      "answer": {
+        "file": "config/app.json",
+        "timeoutMs": 30000,
+        "retries": 5
+      }
+    },
+    {
+      "scenario": "ci",
+      "variant": "frugal",
+      "rep": 3,
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.1347399,
+      "turns": 8,
+      "durationMs": 13189,
+      "inputTokens": 16,
+      "cacheWriteTokens": 22977,
+      "cacheReadTokens": 350299,
+      "outputTokens": 777,
+      "correct": 4,
+      "checks": 4,
+      "modelsUsed": [
+        "claude-sonnet-5-5"
+      ],
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "frugalEvents": {},
+      "answer": {
+        "file": "config/app.json",
+        "timeoutMs": 30000,
+        "retries": 5
+      }
+    },
+    {
+      "scenario": "poll",
+      "variant": "baseline",
+      "rep": 1,
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.0717286,
+      "turns": 6,
+      "durationMs": 85570,
+      "inputTokens": 12,
+      "cacheWriteTokens": 11499,
+      "cacheReadTokens": 198486,
+      "outputTokens": 586,
+      "correct": 3,
+      "checks": 3,
+      "modelsUsed": [
+        "claude-sonnet-5-5"
+      ],
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "frugalEvents": {},
+      "answer": {
+        "version": "2.7.3",
+        "runningPods": 21,
+        "notRunning": [
+          "checkout-7f9c05",
+          "checkout-7f9c09",
+          "checkout-7f9c17"
+        ]
+      }
+    },
+    {
+      "scenario": "poll",
+      "variant": "frugal",
+      "rep": 1,
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.06917590000000001,
+      "turns": 6,
+      "durationMs": 85021,
+      "inputTokens": 12,
+      "cacheWriteTokens": 11032,
+      "cacheReadTokens": 198939,
+      "outputTokens": 513,
+      "correct": 3,
+      "checks": 3,
+      "modelsUsed": [
+        "claude-sonnet-5-5"
+      ],
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "frugalEvents": {},
+      "answer": {
+        "version": "2.7.3",
+        "runningPods": 21,
+        "notRunning": [
+          "checkout-7f9c05",
+          "checkout-7f9c09",
+          "checkout-7f9c17"
+        ]
+      }
+    },
+    {
+      "scenario": "poll",
+      "variant": "frugal",
+      "rep": 2,
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.06910409999999999,
+      "turns": 7,
+      "durationMs": 87852,
+      "inputTokens": 12,
+      "cacheWriteTokens": 11115,
+      "cacheReadTokens": 199101,
+      "outputTokens": 471,
+      "correct": 3,
+      "checks": 3,
+      "modelsUsed": [
+        "claude-sonnet-5-5"
+      ],
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "frugalEvents": {},
+      "answer": {
+        "version": "2.7.3",
+        "runningPods": 21,
+        "notRunning": [
+          "checkout-7f9c05",
+          "checkout-7f9c09",
+          "checkout-7f9c17"
+        ]
+      }
+    },
+    {
+      "scenario": "poll",
+      "variant": "baseline",
+      "rep": 2,
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.0679194,
+      "turns": 7,
+      "durationMs": 88026,
+      "inputTokens": 12,
+      "cacheWriteTokens": 10808,
+      "cacheReadTokens": 198134,
+      "outputTokens": 485,
+      "correct": 3,
+      "checks": 3,
+      "modelsUsed": [
+        "claude-sonnet-5-5"
+      ],
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "frugalEvents": {},
+      "answer": {
+        "version": "2.7.3",
+        "runningPods": 21,
+        "notRunning": [
+          "checkout-7f9c05",
+          "checkout-7f9c09",
+          "checkout-7f9c17"
+        ]
+      }
+    },
+    {
+      "scenario": "poll",
+      "variant": "baseline",
+      "rep": 3,
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.07556770000000002,
+      "turns": 7,
+      "durationMs": 87437,
+      "inputTokens": 14,
+      "cacheWriteTokens": 11754,
+      "cacheReadTokens": 234237,
+      "outputTokens": 510,
+      "correct": 3,
+      "checks": 3,
+      "modelsUsed": [
+        "claude-sonnet-5-5"
+      ],
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "frugalEvents": {},
+      "answer": {
+        "version": "2.7.3",
+        "runningPods": 21,
+        "notRunning": [
+          "checkout-7f9c05",
+          "checkout-7f9c09",
+          "checkout-7f9c17"
+        ]
+      }
+    },
+    {
+      "scenario": "poll",
+      "variant": "frugal",
+      "rep": 3,
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.0675241,
+      "turns": 6,
+      "durationMs": 86525,
+      "inputTokens": 12,
+      "cacheWriteTokens": 10788,
+      "cacheReadTokens": 198581,
+      "outputTokens": 449,
+      "correct": 3,
+      "checks": 3,
+      "modelsUsed": [
+        "claude-sonnet-5-5"
+      ],
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "frugalEvents": {},
+      "answer": {
+        "version": "2.7.3",
+        "runningPods": 21,
+        "notRunning": [
+          "checkout-7f9c05",
+          "checkout-7f9c09",
+          "checkout-7f9c17"
+        ]
+      }
+    }
+  ]
+}

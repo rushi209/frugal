@@ -1,5 +1,5 @@
 // Turn the raw benchmark results into docs/BENCHMARK.md, docs/benchmark.svg and docs/benchmark-public.svg.
-// Usage: node bench/report.mjs [--public bench/results/public-*.json] bench/results/ab-*.json ...
+// Usage: node bench/report.mjs [--public public.json] [--bash ab-bash.json ...] bench/results/ab-*.json ...
 import * as fs from "node:fs";
 import * as path from "node:path";
 
@@ -7,8 +7,10 @@ const ROOT = path.resolve(import.meta.dirname, "..");
 const args = process.argv.slice(2);
 let publicFile;
 const files = [];
+const bashFiles = [];
 for (let i = 0; i < args.length; i++) {
   if (args[i] === "--public") publicFile = args[++i];
+  else if (args[i] === "--bash") bashFiles.push(args[++i]);
   else files.push(args[i]);
 }
 if (!files.length) {
@@ -21,12 +23,17 @@ const SCENARIO_LABEL = {
   confluence: "Runbook lookup (Confluence fixture, HTML)",
   github: "GitHub issue search (real GitHub MCP)",
   deepwiki: "Large docs read (real DeepWiki MCP)",
-  research: "Research (real DeepWiki + GitHub MCP)"
+  research: "Research (real DeepWiki + GitHub MCP)",
+  bugfix: "Fix 3 bugs until the test suite passes (git repo, 129 tests)",
+  ci: "Fix a CI failure buried in a 27 KB build log",
+  poll: "Wait for a deploy by polling a 3 KB status command"
 };
 const SHORT = { incident: "Incident triage", confluence: "Runbook lookup", github: "GitHub search", deepwiki: "Large docs read", research: "Research" };
 const ORDER = ["incident", "confluence", "github", "deepwiki", "research"];
+const BASH_ORDER = ["bugfix", "ci", "poll"];
 
 const runs = files.map((f) => JSON.parse(fs.readFileSync(f, "utf8")));
+const bashRuns = bashFiles.map((f) => JSON.parse(fs.readFileSync(f, "utf8")));
 const mean = (a) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0);
 const median = (a) => {
   if (!a.length) return 0;
@@ -40,9 +47,9 @@ const modelLabel = (m) =>
     .replace(/-(\d+)-(\d+)$/, " $1.$2")
     .replace(/^./, (c) => c.toUpperCase());
 
-function summarize(results) {
+function summarize(results, order = ORDER) {
   const out = {};
-  for (const s of ORDER) {
+  for (const s of order) {
     const rows = results.filter((r) => r.scenario === s);
     if (!rows.length) continue;
     out[s] = {};
@@ -116,6 +123,11 @@ md.push(
       .join("; ") +
     ".",
   "- **Where outputs are already lean, frugal stands aside.** On the real GitHub and DeepWiki servers it changed nothing (the payloads were under its 10% threshold or are left to Claude Code's own size limit), so those rows differ only by run-to-run noise.",
+  ...(bashRuns.length
+    ? [
+        "- **Bash: no accuracy cost, little saving with current models.** On three local Bash tasks (36 runs, both models) every run was correct. Modern models already trim their own command output, so frugal's repeat-skip fired only when Opus re-printed a full status output (2 of 18 Opus runs). See section 3."
+      ]
+    : []),
   "- **On public agent benchmarks (MCPMark, Terminal-Bench 2.1, SWE-bench Verified) frugal never cost accuracy.** It solved as many tasks as the baseline, or more, on both models. These suites rarely produce the kind of output frugal trims (it changed 2 of about 680 tool outputs, both Bash terminal-noise cleanups), so their cost differences are noise, not savings, and we don't count them.",
   ""
 );
@@ -126,27 +138,30 @@ md.push(
   ""
 );
 md.push("![Mean cost per task, baseline vs frugal](benchmark.svg)", "");
-for (const run of runs) {
-  const s = summarize(run.results);
-  md.push(`### ${modelLabel(run.model)} (${run.reps} runs per variant)`, "");
-  md.push("| Scenario | Mean cost baseline → frugal | Median change | Input tokens (incl. cache) | Turns | Correct baseline / frugal | Tool output frugal sent |");
-  md.push("|---|---|---|---|---|---|---|");
-  let tb = 0;
-  let tf = 0;
-  for (const k of ORDER) {
-    const x = s[k];
-    if (!x) continue;
-    const b = x.baseline;
-    const f = x.frugal;
-    tb += b.cost;
-    tf += f.cost;
-    const touched = f.acted ? `${kt(f.bytesIn)}B → ${kt(f.bytesOut)}B (changed in ${f.acted}/${f.n} runs)` : "left untouched";
-    md.push(
-      `| ${SCENARIO_LABEL[k]} | ${money(b.cost)} → ${money(f.cost)} (**${delta(b.cost, f.cost)}**) | ${delta(b.medianCost, f.medianCost)} | ${kt(b.tokens)} → ${kt(f.tokens)} | ${b.turns.toFixed(1)} → ${f.turns.toFixed(1)} | ${pct(b.correct, b.checks)} / ${pct(f.correct, f.checks)} | ${touched} |`
-    );
+function abTables(list, order) {
+  for (const run of list) {
+    const s = summarize(run.results, order);
+    md.push(`### ${modelLabel(run.model)} (${run.reps} runs per variant)`, "");
+    md.push("| Scenario | Mean cost baseline → frugal | Median change | Input tokens (incl. cache) | Turns | Correct baseline / frugal | Tool output frugal changed |");
+    md.push("|---|---|---|---|---|---|---|");
+    let tb = 0;
+    let tf = 0;
+    for (const k of order) {
+      const x = s[k];
+      if (!x) continue;
+      const b = x.baseline;
+      const f = x.frugal;
+      tb += b.cost;
+      tf += f.cost;
+      const touched = f.acted ? `${kt(f.bytesIn)}B → ${kt(f.bytesOut)}B (in ${f.acted}/${f.n} runs)` : "nothing changed";
+      md.push(
+        `| ${SCENARIO_LABEL[k]} | ${money(b.cost)} → ${money(f.cost)} (**${delta(b.cost, f.cost)}**) | ${delta(b.medianCost, f.medianCost)} | ${kt(b.tokens)} → ${kt(f.tokens)} | ${b.turns.toFixed(1)} → ${f.turns.toFixed(1)} | ${pct(b.correct, b.checks)} / ${pct(f.correct, f.checks)} | ${touched} |`
+      );
+    }
+    md.push(`| **All scenarios** | ${money(tb)} → ${money(tf)} (**${delta(tb, tf)}**) | | | | | |`, "");
   }
-  md.push(`| **All scenarios** | ${money(tb)} → ${money(tf)} (**${delta(tb, tf)}**) | | | | | |`, "");
 }
+abTables(runs, ORDER);
 md.push(
   "Notes:",
   "",
@@ -235,14 +250,34 @@ if (publicFile) {
   }
 }
 
+if (bashRuns.length) {
+  md.push("## 3. Bash-heavy tasks (own A/B harness)", "");
+  md.push(
+    "Three local coding and ops tasks with Claude Code's Bash tool, scored by checking the result (tests pass and test files untouched, CI passes with the right config, reported version and pod states correct). " +
+      "Each run gets a fresh workspace (`bench/bash-fixtures.mjs`); Bash is limited to an allow-list of read, test and git commands. The frugal variant registers the hook for `mcp__.*|Bash`, the product default. " +
+      "Reproduce with `node bench/ab.mjs --model <id> --reps 3 --scenarios bugfix,ci,poll`.",
+    ""
+  );
+  abTables(bashRuns, BASH_ORDER);
+  md.push(
+    "What this shows:",
+    "",
+    "- **Accuracy held: 36 of 36 runs fully correct.**",
+    "- **Repeat-skip works when it gets the chance, but current models rarely give it one.** Sonnet 5.5 and Opus 5.5 usually re-check with `| head`, `| grep` or `| tail`, so repeated outputs are short (under the 1 KB floor) and frugal leaves them alone. Only Opus on the polling task re-printed the full status, in 2 of 3 runs; frugal replaced those two repeats (6 KB → 0.3 KB per run) and the answers stayed correct.",
+    "- **The cost differences are mostly noise.** frugal changed nothing in the bugfix and CI runs, so their gaps are run-to-run variance. Bash repeat-skip is a small, safe saving that shows up in long sessions with repeated full outputs (re-running unchanged test suites, `git status`, re-reading files), not a headline number. Replayed over one developer's 1,020 real sessions it would have removed 13% of Bash output *bytes*, which is a much smaller share of total cost because cached context dominates the bill.",
+    ""
+  );
+}
+
 md.push("## Reproduce", "");
 md.push(
   "```bash",
   "npm ci && npm run build",
   "node bench/ab.mjs --model claude-sonnet-5-5 --reps 3   # MCP A/B; GitHub scenarios need bench/github-mcp.sh",
+  "node bench/ab.mjs --model claude-sonnet-5-5 --reps 3 --scenarios bugfix,ci,poll   # Bash A/B",
   "bench/rerun-local.sh                                  # MCPMark (needs an MCPMark checkout, see the script)",
   "bench/rerun-harbor.sh                                 # Terminal-Bench 2.1 + SWE-bench Verified via Harbor",
-  `node bench/report.mjs --public bench/results/public-2026-12-02.json ${files.map((f) => path.relative(ROOT, path.resolve(f))).join(" ")}`,
+  `node bench/report.mjs --public bench/results/public-2026-12-02.json ${bashFiles.map((f) => `--bash ${path.relative(ROOT, path.resolve(f))}`).join(" ")} ${files.map((f) => path.relative(ROOT, path.resolve(f))).join(" ")}`,
   "```",
   "",
   "Earlier runs made with an older Claude Code, whose `sonnet`/`opus` aliases resolved to older models, are kept in `bench/results/superseded/` and are not used here.",

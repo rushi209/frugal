@@ -1,0 +1,521 @@
+{
+  "claudeVersion": "2.1.334 (Claude Code)",
+  "model": "claude-opus-5-5",
+  "reps": 3,
+  "results": [
+    {
+      "scenario": "bugfix",
+      "variant": "baseline",
+      "rep": 1,
+      "model": "claude-opus-5-5",
+      "costUsd": 0.1870754,
+      "turns": 11,
+      "durationMs": 18074,
+      "inputTokens": 12,
+      "cacheWriteTokens": 13589,
+      "cacheReadTokens": 210477,
+      "outputTokens": 1811,
+      "correct": 4,
+      "checks": 4,
+      "modelsUsed": [
+        "claude-opus-5-5"
+      ],
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "frugalEvents": {},
+      "answer": {
+        "filesChanged": [
+          "src/money.js",
+          "src/dates.js",
+          "src/cart.js"
+        ],
+        "testsPassing": 129
+      }
+    },
+    {
+      "scenario": "bugfix",
+      "variant": "frugal",
+      "rep": 1,
+      "model": "claude-opus-5-5",
+      "costUsd": 0.1658216,
+      "turns": 8,
+      "durationMs": 14108,
+      "inputTokens": 10,
+      "cacheWriteTokens": 12860,
+      "cacheReadTokens": 172508,
+      "outputTokens": 1420,
+      "correct": 4,
+      "checks": 4,
+      "modelsUsed": [
+        "claude-opus-5-5"
+      ],
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "frugalEvents": {},
+      "answer": {
+        "filesChanged": [
+          "src/money.js",
+          "src/dates.js",
+          "src/cart.js"
+        ],
+        "testsPassing": 129
+      }
+    },
+    {
+      "scenario": "bugfix",
+      "variant": "frugal",
+      "rep": 2,
+      "model": "claude-opus-5-5",
+      "costUsd": 0.18845340000000002,
+      "turns": 11,
+      "durationMs": 16805,
+      "inputTokens": 12,
+      "cacheWriteTokens": 13921,
+      "cacheReadTokens": 211887,
+      "outputTokens": 1733,
+      "correct": 4,
+      "checks": 4,
+      "modelsUsed": [
+        "claude-opus-5-5"
+      ],
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "frugalEvents": {},
+      "answer": {
+        "filesChanged": [
+          "src/money.js",
+          "src/dates.js",
+          "src/cart.js"
+        ],
+        "testsPassing": 129
+      }
+    },
+    {
+      "scenario": "bugfix",
+      "variant": "baseline",
+      "rep": 2,
+      "model": "claude-opus-5-5",
+      "costUsd": 0.1865814,
+      "turns": 11,
+      "durationMs": 18568,
+      "inputTokens": 12,
+      "cacheWriteTokens": 13651,
+      "cacheReadTokens": 210927,
+      "outputTokens": 1757,
+      "correct": 4,
+      "checks": 4,
+      "modelsUsed": [
+        "claude-opus-5-5"
+      ],
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "frugalEvents": {},
+      "answer": {
+        "filesChanged": [
+          "src/money.js",
+          "src/dates.js",
+          "src/cart.js"
+        ],
+        "testsPassing": 129
+      }
+    },
+    {
+      "scenario": "bugfix",
+      "variant": "baseline",
+      "rep": 3,
+      "model": "claude-opus-5-5",
+      "costUsd": 0.17260399999999998,
+      "turns": 8,
+      "durationMs": 13585,
+      "inputTokens": 12,
+      "cacheWriteTokens": 12827,
+      "cacheReadTokens": 211100,
+      "outputTokens": 1386,
+      "correct": 4,
+      "checks": 4,
+      "modelsUsed": [
+        "claude-opus-5-5"
+      ],
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "frugalEvents": {},
+      "answer": {
+        "filesChanged": [
+          "src/money.js",
+          "src/dates.js",
+          "src/cart.js"
+        ],
+        "testsPassing": 129
+      }
+    },
+    {
+      "scenario": "bugfix",
+      "variant": "frugal",
+      "rep": 3,
+      "model": "claude-opus-5-5",
+      "costUsd": 0.1859202,
+      "turns": 11,
+      "durationMs": 16572,
+      "inputTokens": 12,
+      "cacheWriteTokens": 13591,
+      "cacheReadTokens": 210721,
+      "outputTokens": 1750,
+      "correct": 4,
+      "checks": 4,
+      "modelsUsed": [
+        "claude-opus-5-5"
+      ],
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "frugalEvents": {},
+      "answer": {
+        "filesChanged": [
+          "src/money.js",
+          "src/dates.js",
+          "src/cart.js"
+        ],
+        "testsPassing": 129
+      }
+    },
+    {
+      "scenario": "ci",
+      "variant": "baseline",
+      "rep": 1,
+      "model": "claude-opus-5-5",
+      "costUsd": 0.20086700000000005,
+      "turns": 8,
+      "durationMs": 15291,
+      "inputTokens": 14,
+      "cacheWriteTokens": 15601,
+      "cacheReadTokens": 264415,
+      "outputTokens": 1156,
+      "correct": 4,
+      "checks": 4,
+      "modelsUsed": [
+        "claude-opus-5-5"
+      ],
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "frugalEvents": {},
+      "answer": {
+        "file": "config/app.json",
+        "timeoutMs": 30000,
+        "retries": 5
+      }
+    },
+    {
+      "scenario": "ci",
+      "variant": "frugal",
+      "rep": 1,
+      "model": "claude-opus-5-5",
+      "costUsd": 0.1866794,
+      "turns": 8,
+      "durationMs": 13570,
+      "inputTokens": 12,
+      "cacheWriteTokens": 15426,
+      "cacheReadTokens": 217917,
+      "outputTokens": 982,
+      "correct": 4,
+      "checks": 4,
+      "modelsUsed": [
+        "claude-opus-5-5"
+      ],
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "frugalEvents": {},
+      "answer": {
+        "file": "config/app.json",
+        "timeoutMs": 30000,
+        "retries": 5
+      }
+    },
+    {
+      "scenario": "ci",
+      "variant": "frugal",
+      "rep": 2,
+      "model": "claude-opus-5-5",
+      "costUsd": 0.2188878,
+      "turns": 9,
+      "durationMs": 17367,
+      "inputTokens": 16,
+      "cacheWriteTokens": 16802,
+      "cacheReadTokens": 298939,
+      "outputTokens": 1231,
+      "correct": 4,
+      "checks": 4,
+      "modelsUsed": [
+        "claude-opus-5-5"
+      ],
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "frugalEvents": {},
+      "answer": {
+        "file": "config/app.json",
+        "timeoutMs": 30000,
+        "retries": 5
+      }
+    },
+    {
+      "scenario": "ci",
+      "variant": "baseline",
+      "rep": 2,
+      "model": "claude-opus-5-5",
+      "costUsd": 0.2022356,
+      "turns": 8,
+      "durationMs": 17810,
+      "inputTokens": 14,
+      "cacheWriteTokens": 15269,
+      "cacheReadTokens": 262538,
+      "outputTokens": 1376,
+      "correct": 4,
+      "checks": 4,
+      "modelsUsed": [
+        "claude-opus-5-5"
+      ],
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "frugalEvents": {},
+      "answer": {
+        "file": "config/app.json",
+        "timeoutMs": 30000,
+        "retries": 5
+      }
+    },
+    {
+      "scenario": "ci",
+      "variant": "baseline",
+      "rep": 3,
+      "model": "claude-opus-5-5",
+      "costUsd": 0.20730259999999998,
+      "turns": 9,
+      "durationMs": 16590,
+      "inputTokens": 14,
+      "cacheWriteTokens": 16371,
+      "cacheReadTokens": 254893,
+      "outputTokens": 1265,
+      "correct": 4,
+      "checks": 4,
+      "modelsUsed": [
+        "claude-opus-5-5"
+      ],
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "frugalEvents": {},
+      "answer": {
+        "file": "config/app.json",
+        "timeoutMs": 30000,
+        "retries": 5
+      }
+    },
+    {
+      "scenario": "ci",
+      "variant": "frugal",
+      "rep": 3,
+      "model": "claude-opus-5-5",
+      "costUsd": 0.20343640000000002,
+      "turns": 8,
+      "durationMs": 15747,
+      "inputTokens": 14,
+      "cacheWriteTokens": 15816,
+      "cacheReadTokens": 260362,
+      "outputTokens": 1239,
+      "correct": 4,
+      "checks": 4,
+      "modelsUsed": [
+        "claude-opus-5-5"
+      ],
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "frugalEvents": {},
+      "answer": {
+        "file": "config/app.json",
+        "timeoutMs": 30000,
+        "retries": 5
+      }
+    },
+    {
+      "scenario": "poll",
+      "variant": "baseline",
+      "rep": 1,
+      "model": "claude-opus-5-5",
+      "costUsd": 0.15373540000000002,
+      "turns": 7,
+      "durationMs": 55285,
+      "inputTokens": 14,
+      "cacheWriteTokens": 11701,
+      "cacheReadTokens": 234157,
+      "outputTokens": 662,
+      "correct": 3,
+      "checks": 3,
+      "modelsUsed": [
+        "claude-opus-5-5"
+      ],
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "frugalEvents": {},
+      "answer": {
+        "version": "2.7.3",
+        "runningPods": 21,
+        "notRunning": [
+          "checkout-7f9c05",
+          "checkout-7f9c09",
+          "checkout-7f9c17"
+        ]
+      }
+    },
+    {
+      "scenario": "poll",
+      "variant": "frugal",
+      "rep": 1,
+      "model": "claude-opus-5-5",
+      "costUsd": 0.1481388,
+      "turns": 6,
+      "durationMs": 56531,
+      "inputTokens": 12,
+      "cacheWriteTokens": 11627,
+      "cacheReadTokens": 199074,
+      "outputTokens": 763,
+      "correct": 3,
+      "checks": 3,
+      "modelsUsed": [
+        "claude-opus-5-5"
+      ],
+      "bytesIn": 6008,
+      "bytesOut": 280,
+      "frugalEvents": {
+        "Bash.repeat": 2
+      },
+      "answer": {
+        "version": "2.7.3",
+        "runningPods": 21,
+        "notRunning": [
+          "checkout-7f9c05",
+          "checkout-7f9c09",
+          "checkout-7f9c17"
+        ]
+      }
+    },
+    {
+      "scenario": "poll",
+      "variant": "frugal",
+      "rep": 2,
+      "model": "claude-opus-5-5",
+      "costUsd": 0.131761,
+      "turns": 5,
+      "durationMs": 53765,
+      "inputTokens": 10,
+      "cacheWriteTokens": 11275,
+      "cacheReadTokens": 163305,
+      "outputTokens": 443,
+      "correct": 3,
+      "checks": 3,
+      "modelsUsed": [
+        "claude-opus-5-5"
+      ],
+      "bytesIn": 6008,
+      "bytesOut": 280,
+      "frugalEvents": {
+        "Bash.repeat": 2
+      },
+      "answer": {
+        "version": "2.7.3",
+        "runningPods": 21,
+        "notRunning": [
+          "checkout-7f9c05",
+          "checkout-7f9c09",
+          "checkout-7f9c17"
+        ]
+      }
+    },
+    {
+      "scenario": "poll",
+      "variant": "baseline",
+      "rep": 2,
+      "model": "claude-opus-5-5",
+      "costUsd": 0.1680924,
+      "turns": 7,
+      "durationMs": 56285,
+      "inputTokens": 14,
+      "cacheWriteTokens": 13126,
+      "cacheReadTokens": 239742,
+      "outputTokens": 754,
+      "correct": 3,
+      "checks": 3,
+      "modelsUsed": [
+        "claude-opus-5-5"
+      ],
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "frugalEvents": {},
+      "answer": {
+        "version": "2.7.3",
+        "runningPods": 21,
+        "notRunning": [
+          "checkout-7f9c05",
+          "checkout-7f9c09",
+          "checkout-7f9c17"
+        ]
+      }
+    },
+    {
+      "scenario": "poll",
+      "variant": "baseline",
+      "rep": 3,
+      "model": "claude-opus-5-5",
+      "costUsd": 0.16288619999999998,
+      "turns": 6,
+      "durationMs": 55678,
+      "inputTokens": 12,
+      "cacheWriteTokens": 13598,
+      "cacheReadTokens": 203371,
+      "outputTokens": 669,
+      "correct": 3,
+      "checks": 3,
+      "modelsUsed": [
+        "claude-opus-5-5"
+      ],
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "frugalEvents": {},
+      "answer": {
+        "version": "2.7.3",
+        "runningPods": 21,
+        "notRunning": [
+          "checkout-7f9c05",
+          "checkout-7f9c09",
+          "checkout-7f9c17"
+        ]
+      }
+    },
+    {
+      "scenario": "poll",
+      "variant": "frugal",
+      "rep": 3,
+      "model": "claude-opus-5-5",
+      "costUsd": 0.1566728,
+      "turns": 7,
+      "durationMs": 57793,
+      "inputTokens": 14,
+      "cacheWriteTokens": 11871,
+      "cacheReadTokens": 234844,
+      "outputTokens": 734,
+      "correct": 3,
+      "checks": 3,
+      "modelsUsed": [
+        "claude-opus-5-5"
+      ],
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "frugalEvents": {},
+      "answer": {
+        "version": "2.7.3",
+        "runningPods": 21,
+        "notRunning": [
+          "checkout-7f9c05",
+          "checkout-7f9c09",
+          "checkout-7f9c17"
+        ]
+      }
+    }
+  ]
+}
