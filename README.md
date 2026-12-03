@@ -21,14 +21,30 @@ Requires **Node 22 or later**. (Node 20 reached end of life in April 2026.)
 
 ```bash
 npm install -g @frugalhq/frugal
-frugal init      # prints snippets to paste; edits nothing
+frugal init      # prints the exact commands to run; edits nothing itself
 frugal doctor    # checks config, permissions, Ollama and your Claude Code setup
 ```
 
-`frugal init` prints three things for you to paste:
+`frugal init` reads your Claude Code settings and prints up to two commands to copy and run:
+
+```text
+1) Add to ~/.claude/settings.json (a backup goes to settings.json.bak-frugal):
+     + PostToolUse hook (shrinks MCP and Bash output)
+     + UserPromptSubmit hook (drift and context warnings)
+     + status line (spend and context meter)
+
+   ( mkdir -p "$HOME/.claude" && cd "$HOME/.claude" && frugal init --settings > settings.json.frugal-new && cp settings.json settings.json.bak-frugal && mv settings.json.frugal-new settings.json )
+
+2) Add the frugal_fetch MCP server (lets Claude get full output back when it needs it):
+
+   claude mcp add --scope user frugal -- frugal mcp
+```
+
+`frugal init --settings` prints your current `settings.json` with frugal's entries merged in. Everything else in the file is kept, and steps that are already done are skipped. If you already have a status line, it is kept and shown next to frugal's. frugal never writes the file itself: you run the command, and the backup lets you undo it.
+
+What gets added:
 
 ```jsonc
-// ~/.claude/settings.json (or $CLAUDE_CONFIG_DIR/settings.json)
 {
   "hooks": {
     "PostToolUse": [
@@ -41,12 +57,6 @@ frugal doctor    # checks config, permissions, Ollama and your Claude Code setup
   "statusLine": { "type": "command", "command": "frugal statusline", "padding": 0 }
 }
 ```
-
-```bash
-claude mcp add --scope user frugal -- frugal mcp   # provides frugal_fetch
-```
-
-If you already have a status line, `frugal init` prints a one-line `sh -c` command that runs both.
 
 ## How it works
 
@@ -139,7 +149,7 @@ frugal handoff --session <id>
 |---|---|
 | `frugal report [--days 30]` | Spend per day, and bytes saved per MCP tool |
 | `frugal doctor` | Read-only checks: Node version, config, permissions, Ollama, hooks/status line/MCP registration, managed-settings locks, Vertex/Bedrock |
-| `frugal init` | Prints snippets to paste |
+| `frugal init` | Prints ready-to-run setup commands (`--settings`: your settings.json with frugal merged in) |
 | `frugal purge --yes` | Deletes all frugal data |
 
 ## Using frugal behind a company wrapper
@@ -148,7 +158,7 @@ Many companies launch Claude Code through a wrapper that injects settings and cr
 
 - **`CLAUDE_CONFIG_DIR`**: if the wrapper moves Claude Code's config, run `frugal init` and `frugal doctor` *inside a wrapper session* so they look at the right directory. frugal reads transcript paths from Claude Code's hook input and never guesses them.
 - **Managed settings** (`allowManagedHooksOnly`, `disableAllHooks`, `allowedMcpServers`, `managed-mcp.json`): if your admins lock these, ask them to allow frugal's hooks or the `frugal` MCP server. Compression keeps working even if `frugal_fetch` is blocked.
-- **The wrapper's own `--settings` file** can't be inspected by frugal. If the wrapper sets a `statusLine`, use the chaining command from `frugal init`.
+- **The wrapper's own `--settings` file** can't be inspected by frugal. If the wrapper sets a `statusLine`, chain it with frugal's (see `CHAIN` in `src/init.ts`).
 - **Pricing on Vertex**: Claude Code's cost figure is a list-price estimate. Set `costSource: "transcript"` and your rate card in `prices`.
 - **Other agents** (opencode, Codex CLI, …) on the same key are not counted. The meter shows Claude Code spend only.
 

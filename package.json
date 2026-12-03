@@ -1,6 +1,6 @@
 {
   "name": "@frugalhq/frugal",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Local-only copilot for Claude Code: shrinks MCP tool output, shows spend, flags topic drift. No data leaves your machine.",
   "license": "MIT",
   "type": "module",

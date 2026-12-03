@@ -17,7 +17,8 @@ Usage:
   frugal handoff [--session <id>] [--transcript <path>]
   frugal report [--days 30]
   frugal doctor               check config, Ollama, permissions, Claude Code setup
-  frugal init                 print config snippets to paste (never edits files)
+  frugal init                 print ready-to-run setup commands (never edits files)
+  frugal init --settings      print your settings.json with frugal added (stdout only)
   frugal purge --yes          delete all frugal data (${"$"}XDG_DATA_HOME/frugal)
   frugal --version
 `;
@@ -81,7 +82,13 @@ async function main(argv: string[]): Promise<number> {
       return r.ok ? 0 : 1;
     }
     case "init": {
-      const { initText } = await import("./init.js");
+      const { values } = parseArgs({ args: rest, options: { settings: { type: "boolean", default: false } } });
+      const { initText, mergedSettingsText } = await import("./init.js");
+      if (values.settings) {
+        const r = mergedSettingsText();
+        (r.ok ? process.stdout : process.stderr).write(r.text + "\n");
+        return r.ok ? 0 : 1;
+      }
       process.stdout.write(initText() + "\n");
       return 0;
     }

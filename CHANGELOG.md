@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1 (2026-12-03)
+
+- `frugal init` now reads your settings and prints ready-to-run commands instead of snippets to paste: one command merges frugal into `settings.json` (with a backup, keeping an existing status line alongside frugal's), one adds the MCP server. Steps already done are skipped. New `frugal init --settings` prints the merged file. frugal still never writes Claude Code's config itself (S9).
+
 ## 0.1.0 (2026-12-02)
 
 First release. Benchmarks on Claude Code 2.1.334 with Sonnet 5.5 and Opus 5.5 (MCP and Bash A/B, MCPMark, Terminal-Bench 2.1, SWE-bench Verified): [docs/BENCHMARK.md](docs/BENCHMARK.md).
