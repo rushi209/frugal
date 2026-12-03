@@ -8,6 +8,7 @@ import * as os from "node:os";
 import * as path from "node:path";
 import { parseArgs } from "node:util";
 import { setupBugfix, setupCi, setupPoll } from "./bash-fixtures.mjs";
+import { chatSearch, issueSearch } from "./mcp-fixtures.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const CLI = path.join(ROOT, "dist", "cli.js");
@@ -17,7 +18,9 @@ const { values } = parseArgs({
     model: { type: "string", default: "sonnet" },
     scenarios: { type: "string", default: "incident,confluence,github,deepwiki,research" },
     budget: { type: "string", default: "2" },
-    claude: { type: "string", default: "claude" } // path to a pinned Claude Code binary
+    claude: { type: "string", default: "claude" }, // path to a pinned Claude Code binary
+    // baseline = no frugal; frugal = default (lossless); caps / rank / both = opt-in per-tool rules
+    variants: { type: "string", default: "baseline,frugal" }
   }
 });
 const reps = Number(values.reps);
@@ -89,7 +92,53 @@ const DEEPWIKI = "https://mcp.deepwiki.com/mcp";
 const RESEARCH_GH = { query: "repo:expressjs/express is:issue label:bug", perPage: 30 };
 const GH_ARGS = { query: "repo:nodejs/node is:issue label:flaky-test", perPage: 30 };
 
+// Opt-in per-tool rules for the 0.2.0 variants (tool names from fake-mcp.mjs).
+const CHAT = "mcp__incident__chat_search";
+const ISSUES = "mcp__incident__issue_search";
+const VARIANT_CONFIG = {
+  frugal: { ollama: { enabled: false } },
+  caps: { ollama: { enabled: false }, compress: { tools: { [CHAT]: { itemMaxChars: 400 }, [ISSUES]: { itemMaxChars: 200 } } } },
+  rank: { ollama: { chatModel: process.env.FRUGAL_CHAT_MODEL ?? "qwen3:4b" }, compress: { tools: { [CHAT]: { route: "rank" }, [ISSUES]: { route: "rank" } } } },
+  both: {
+    ollama: { chatModel: process.env.FRUGAL_CHAT_MODEL ?? "qwen3:4b" },
+    routing: { summarizeMinChars: 600 },
+    compress: { tools: { [CHAT]: { route: "both", itemMaxChars: 400 }, [ISSUES]: { route: "both" } } }
+  }
+};
+
 const SCENARIOS = {
+  chat: {
+    servers: { incident: { command: process.execPath, args: [path.join(ROOT, "bench", "fake-mcp.mjs")] } },
+    tools: [CHAT],
+    prompt:
+      'Call chat_search once with query "checkout incident". Then answer with ONLY a JSON object: ' +
+      '{"incCheckoutCount": <number of results posted in #inc-checkout>, "rollbackBuild": <the build version the team rolled back to>, ' +
+      '"rollbackPermalink": <permalink of the message announcing the rollback>, "pay219Author": <full name of the person who opened PAY-219>, ' +
+      '"agreed": <one sentence: what did the team agree to do until the gateway team confirms their fix?>}',
+    truth: async () => chatSearch().truth,
+    score: (a, t) => [
+      Number(a.incCheckoutCount) === t.incCheckoutCount,
+      String(a.rollbackBuild ?? "").replace(/^v/, "") === t.rollbackBuild,
+      a.rollbackPermalink === t.rollbackPermalink,
+      a.pay219Author === t.pay219Author,
+      /redirect/i.test(a.agreed ?? "") && /\b(off|disabled?|switched off|turned off)\b/i.test(a.agreed ?? "")
+    ]
+  },
+  issues: {
+    servers: { incident: { command: process.execPath, args: [path.join(ROOT, "bench", "fake-mcp.mjs")] } },
+    tools: [ISSUES],
+    prompt:
+      'Call issue_search once with query "project = PAY". Then answer with ONLY a JSON object: ' +
+      '{"total": <total issues>, "highestOpen": [<sorted keys of issues with priority Highest and status Open>], ' +
+      '"idempotencyKey": <key of the issue whose description says the fix is to send an idempotency key>, "assigneeOf1234": <assignee display name of PAY-1234>}',
+    truth: async () => issueSearch().truth,
+    score: (a, t) => [
+      Number(a.total) === t.total,
+      JSON.stringify([...(a.highestOpen ?? [])].sort()) === JSON.stringify(t.highestOpen),
+      a.idempotencyKey === t.idempotencyKey,
+      a.assigneeOf1234 === t.assigneeOf1234
+    ]
+  },
   incident: {
     servers: { incident: { command: process.execPath, args: [path.join(ROOT, "bench", "fake-mcp.mjs")] } },
     tools: ["mcp__incident__jira_search", "mcp__incident__datadog_logs", "mcp__incident__slack_history"],
@@ -219,7 +268,7 @@ function runClaude(scn, variant) {
   const servers = { ...(scn.servers ?? {}) };
   const settings = {};
   const tools = scn.bash ? [...scn.tools] : [...scn.tools, "Read", "Grep", "Glob", "Bash(jq:*)", "Bash(head:*)", "Bash(wc:*)"];
-  if (variant === "frugal") {
+  if (variant !== "baseline") {
     servers.frugal = { command: process.execPath, args: [CLI, "mcp"] };
     settings.hooks = {
       PostToolUse: [{ matcher: scn.bash ? "mcp__.*|Bash" : "mcp__.*", hooks: [{ type: "command", command: `"${process.execPath}" "${CLI}" hook tool-output`, timeout: 30 }] }]
@@ -229,7 +278,7 @@ function runClaude(scn, variant) {
   fs.writeFileSync(path.join(dir, "mcp.json"), JSON.stringify({ mcpServers: servers }));
   fs.writeFileSync(path.join(dir, "settings.json"), JSON.stringify(settings));
   fs.mkdirSync(path.join(dir, "cfg", "frugal"), { recursive: true });
-  fs.writeFileSync(path.join(dir, "cfg", "frugal", "config.json"), JSON.stringify({ ollama: { enabled: false } }));
+  fs.writeFileSync(path.join(dir, "cfg", "frugal", "config.json"), JSON.stringify(VARIANT_CONFIG[variant] ?? VARIANT_CONFIG.frugal));
   const args = [
     "-p", scn.prompt,
     "--model", values.model,
@@ -286,7 +335,8 @@ for (const name of values.scenarios.split(",")) {
   console.error(`\n## ${name}${fixedTruth ? `  truth=${JSON.stringify(fixedTruth)}` : ""}`);
   for (let i = 0; i < reps; i++) {
     // alternate order to spread any time-of-day / cache effects evenly
-    for (const variant of i % 2 ? ["frugal", "baseline"] : ["baseline", "frugal"]) {
+    const vs = values.variants.split(",");
+    for (const variant of i % 2 ? [...vs].reverse() : vs) {
       const { r, ms, compressEvents, work, truth } = await runClaude(scn, variant);
       const answer = parseAnswer(r.result);
       const checks = scn.score(answer, truth ?? fixedTruth, work);
@@ -307,9 +357,14 @@ for (const name of values.scenarios.split(",")) {
         checks: checks.length,
         error: r.is_error ? String(r.subtype ?? r.result ?? "error").slice(0, 200) : undefined,
         modelsUsed: Object.keys(r.modelUsage ?? {}),
-        bytesIn: compressEvents.reduce((a, e) => a + (e.bytesIn ?? 0), 0),
-        bytesOut: compressEvents.reduce((a, e) => a + (e.bytesOut ?? 0), 0),
-        frugalEvents: compressEvents.reduce((a, e) => ({ ...a, [e.tool]: (a[e.tool] ?? 0) + 1 }), {}),
+        // tool output the model actually saw (changed and left-alone calls; not frugal_fetch)
+        bytesIn: compressEvents.filter((e) => e.kind !== "fetch" && e.kind !== "cost").reduce((a, e) => a + (e.bytesIn ?? 0), 0),
+        bytesOut: compressEvents.filter((e) => e.kind !== "fetch" && e.kind !== "cost").reduce((a, e) => a + ((e.kind === "seen" ? e.bytesIn : e.bytesOut) ?? 0), 0),
+        frugalEvents: compressEvents.reduce((a, e) => {
+          const k = `${e.kind}${e.outcome ? ":" + e.outcome : ""}`;
+          return { ...a, [k]: (a[k] ?? 0) + 1 };
+        }, {}),
+        fetchBacks: compressEvents.filter((e) => e.kind === "fetch").length,
         answer
       };
       results.push(row);

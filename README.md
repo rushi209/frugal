@@ -31,6 +31,8 @@ frugal doctor    # checks config, permissions, Ollama and your Claude Code setup
 1) Add to ~/.claude/settings.json (a backup goes to settings.json.bak-frugal):
      + PostToolUse hook (shrinks MCP and Bash output)
      + UserPromptSubmit hook (drift and context warnings)
+     + PreCompact hook (keeps key facts through compaction)
+     + SessionStart hook (restores saved facts after compaction, if you turn it on)
      + status line (spend and context meter)
 
    ( mkdir -p "$HOME/.claude" && cd "$HOME/.claude" && frugal init --settings > settings.json.frugal-new && cp settings.json settings.json.bak-frugal && mv settings.json.frugal-new settings.json )
@@ -76,9 +78,26 @@ By default frugal is **lossless about content**: it removes noise and never shor
 4. Apply the per-tool `keepFields` allow list, if you configure one.
 5. Strip ANSI codes, collapse whitespace and write JSON compactly.
 
-If the result isn't at least 10% smaller, frugal leaves the output untouched.
+frugal changes a result only if that saves at least 10% (`minSavingPct`) **or** at least 4 KB (`minSavingBytes`); on large results a small percentage is still many tokens. Otherwise the result is left untouched, and `frugal report` says so (see below).
 
-Shortening is **opt-in**. Set `maxBytes` and optionally `maxArrayItems` above 0 and frugal fits the JSON under that size by shortening long strings first, then keeping as many whole records as fit (marked `…N more`). Every record then still has its ids and titles. With a cap set, `summarize: true` makes the local model summarize instead.
+Always left exact, whatever the config:
+
+- **Results of write tools** (`create…`, `update…`, `delete…`, `send…`, `add…Comment`, `transition…`, …): they are confirmations, and ids in them get used next.
+- **File contents** (`read_file`, `get_file_contents`, …): Claude copies exact text from them into edits.
+- `frugal_fetch` itself.
+
+**Repeats.** If an MCP tool returns exactly the same result again in a session while the first copy is still in context, Claude gets a one-line pointer to it instead (same rules as Bash repeat-skip below; `compress.dedupe`).
+
+**Shortening is opt-in, per tool** (`compress.tools`, matched by name or `prefix*`):
+
+| Rule | What it does | Good for |
+|---|---|---|
+| `keepFields: [...]` | keep only these fields per record | dense JSON (issue search) |
+| `itemMaxChars: 400` | cap the **prose** in each record to N chars. Lines with ids, URLs, dates, numbers with units, errors, stack traces or code are always kept whole. Inside one long text (e.g. a chat search returning markdown in JSON) every record gets its own budget, so later results never disappear. | chat search, wiki excerpts |
+| `maxItems: 30` | keep the first N items of each list, mark the rest `…N more` | very long lists |
+| `route: "rank" \| "summarize" \| "both"` | local-model routing, see below | search results, long pages |
+
+The global `maxBytes` cap still exists, but a per-item cap is safer: a single size cap on a whole result cuts it from the end, so the last records vanish. When a cap is set and pruning can't get under it, `summarize: true` makes the local model summarize instead.
 
 Measured with the default lossless settings:
 
@@ -92,15 +111,47 @@ Measured with the default lossless settings:
 
 Savings depend on how much noise a server sends. Raw REST passthroughs (typical of Jira and Confluence tools) shrink a lot. Servers that already trim their output (like GitHub's official one) shrink little, and frugal leaves them alone. Servers that pretty-print JSON gain another 30–45% from compact JSON.
 
-When frugal changes an output, it adds one line:
+When frugal changes an output, it adds one line saying what changed:
 
 ```
-[frugal: compressed 116.6KB → 25.9KB. Full output: call frugal_fetch with id "<sha256>"]
+[frugal: compressed 41.2KB → 12.9KB (−69%); removed 212 empty/noise fields; shortened prose in 20 texts (ids, links, dates, errors and code kept). Some content is shortened (marked …); if you need every item or the full text, Full output: call frugal_fetch with id "<sha256>"]
 ```
+
+**Round-trip budget.** Every `frugal_fetch` is counted per tool. If the model fetches a tool's full output back more than 30% of the time (at least 5 shortened results in the last 7 days), frugal stops applying that tool's lossy rules and falls back to lossless pruning, because saved tokens that are re-read are not savings. `frugal report` flags it.
 
 `frugal_fetch` is served by `frugal mcp`, a tiny stdio MCP server. It returns the original output, paged for large outputs. Originals are kept for 24 h (`cache.ttlHours`), up to 200 MB.
 
 Secrets are redacted before anything is cached, so `frugal_fetch` returns the original with secrets replaced by `[REDACTED:…]`. The compressed view the model sees is redacted too.
+
+### Local-model routing (opt-in, `route`)
+
+> **Experimental.** Measured in [docs/BENCHMARK-0.2.md](docs/BENCHMARK-0.2.md): ranking cut chat and issue search output by 55–62% with no accuracy loss, but when a question covers *every* item the model often fetched the full result back, which made the task cost more. Use `rank` for tools where you ask about a few items, and watch the fetch-back column in `frugal report` (frugal switches a tool's lossy rules off by itself above 30%). For chat search, `itemMaxChars` was the measured win (−8% Sonnet, −11% Opus per task, no fetch-backs).
+
+Local tokens cost nothing and never leave the machine, so frugal can use a small local model for work that rules can't do. Each step is cheaper than the next, and each falls back to the step before it:
+
+1. **Rules** (always): noise pruning above. Free and exact.
+2. **Rank** (`route: "rank"`, embeddings): frugal embeds what was asked (the tool's query fields plus your latest prompt) and each result item. The `routing.topK` (5) most relevant items stay in full; the others become **headlines**: their ids, title, status, dates and links, marked as such. Items keep their original order and none disappear.
+3. **Summarize** (`route: "summarize"`, ~4B chat model): long prose items (over `routing.summarizeMinChars`, 1,500 chars) become 3–5 bullets. **Verify before replace:** every URL, issue key, hash, number and quoted or code string in the original must appear in the summary, or the original is kept. Code, stack traces and structured data are never summarized.
+4. The paid model gets the result.
+
+`route: "both"` ranks, then summarizes what is still long. Safety rules:
+
+- Loopback only; Ollama cloud models and local aliases of them are refused (S1). Input is redacted first (S2).
+- A time budget (`routing.budgetMs`, 12 s) for the whole step, inside the hook's own limit. If the model is slow, missing or wrong, the rules output is used.
+- Results under `minBytes` never reach the model.
+
+Get the models and time them on your machine:
+
+```bash
+frugal setup-local          # checks Ollama, memory and models, then times embeddings and a summary
+frugal setup-local --yes    # also asks your local Ollama to download missing models (several GB)
+```
+
+On machines with under 12 GB of memory it suggests ranking only. Then try a rule on a real result before turning it on:
+
+```bash
+frugal explain result.json --tool mcp__slack__slack_search_messages --local --query "what did the payments team decide"
+```
 
 ### Bash output (same hook)
 
@@ -132,11 +183,18 @@ The first prompt of a session becomes its goal. Later prompts are compared to th
 - **With Ollama:** cosine similarity of `nomic-embed-text` embeddings, threshold `driftThreshold`.
 - **Without Ollama:** keyword Jaccard similarity, threshold `jaccardThreshold`.
 
-Short follow-ups ("yes do it"), slash commands and `!` commands are ignored. A drift note shows at most once every 30 minutes. A bloat note shows when context passes `contextWarnTokens`, and again only after it grows by another 20%. The hook never blocks: it always exits 0 within its time budget (300 ms without Ollama, 1.5 s with it).
+Short follow-ups ("yes do it"), slash commands and `!` commands are ignored. A drift note shows at most once every 30 minutes. A bloat note shows when context passes `contextWarnTokens`, and again only after it grows by another 20%. It says what is large, for example `Largest: 3 mcp__slack__search results ≈ 41%`. The hook never blocks: it always exits 0 within its time budget (300 ms without Ollama, 1.5 s with it).
 
-### Handoff (`frugal handoff`)
+### Handoff and compaction (`frugal handoff`, `frugal hook pre-compact`)
 
-Prints a short summary of the current project's latest session: goal, files changed, open TODOs, recent progress and last error. With Ollama, the summary is at most 15 lines. It prints to stdout only.
+`frugal handoff` prints a fixed-template summary of the current project's latest session, ready to paste into a fresh one: goal, last request, files changed, commands that worked, links and ids, open TODOs, recent progress and last error. These come straight from the transcript. With Ollama, a local model adds **Decisions** and **Open questions**, and any line whose ids, numbers or links don't appear in the facts is dropped. It prints to stdout only.
+
+Before Claude Code compacts a session, the `PreCompact` hook:
+
+- tells the compaction summary which facts to keep verbatim (goal, files, open TODOs, commands that worked, ids and links, last error) and to drop raw tool output that has already been used. Claude Code uses a PreCompact hook's output as extra instructions for its summary.
+- saves a handoff draft for the session in frugal's data dir (expires with the cache TTL).
+
+With `compaction.reinject: true`, the `SessionStart` hook puts those saved facts back into context right after compaction (off by default: it adds up to 4 KB).
 
 ```bash
 frugal handoff                  # latest session for the current directory
@@ -147,7 +205,10 @@ frugal handoff --session <id>
 
 | Command | What it does |
 |---|---|
-| `frugal report [--days 30]` | Spend per day, and bytes saved per MCP tool |
+| `frugal report [--days 30]` | Spend per day, and **every** MCP and Bash tool seen: calls, how many were changed, bytes in and out, how many were left alone and why (small, saving under threshold, write result, file contents, paused…), and how often the full output was fetched back |
+| `frugal explain <file\|-> [--tool name] [--id id] [--query text] [--local] [--print]` | Dry run on one saved result (raw text, MCP content, or a hook payload): what each stage would remove and how much, and whether the hook would replace it. Changes nothing. Use it as an A/B on a single result |
+| `frugal pause [--minutes N]` / `frugal resume` | Pass all output through unchanged, without editing settings (a flag in frugal's data dir; the status line shows `paused`) |
+| `frugal setup-local [--yes]` | Check, pull and time the local models |
 | `frugal doctor` | Read-only checks: Node version, config, permissions, Ollama, hooks/status line/MCP registration, managed-settings locks, Vertex/Bedrock |
 | `frugal init` | Prints ready-to-run setup commands (`--settings`: your settings.json with frugal merged in) |
 | `frugal purge --yes` | Deletes all frugal data |
@@ -181,8 +242,14 @@ Many companies launch Claude Code through a wrapper that injects settings and cr
   "ollama": { "url": "http://127.0.0.1:11434", "chatModel": "qwen3:4b", "embedModel": "nomic-embed-text", "enabled": true },
   "compress": {
     "minBytes": 2048, "maxBytes": 0, "maxArrayItems": 0, "summarize": false, "denyKeys": [],
-    "tools": { "mcp__jira__*": { "keepFields": ["key", "summary", "status", "name", "assignee", "displayName", "updated"] } }
+    "minSavingPct": 10, "minSavingBytes": 4096, "dedupe": true,
+    "tools": {
+      "mcp__jira__*": { "keepFields": ["key", "summary", "status", "name", "assignee", "displayName", "updated"] },
+      "mcp__slack__*": { "itemMaxChars": 600, "route": "rank" }
+    }
   },
+  "routing": { "topK": 5, "budgetMs": 12000, "summarizeMinChars": 1500, "maxSummaries": 6 },
+  "compaction": { "instructions": true, "reinject": false },
   "cache": { "ttlHours": 24, "maxMB": 200 },
   "bash": { "enabled": true, "dedupe": true, "cleanup": true, "minBytes": 1024, "maxAgeMinutes": 60 }
 }
@@ -191,7 +258,8 @@ Many companies launch Claude Code through a wrapper that injects settings and cr
 - Price keys match the model id by longest prefix, with `default` as the fallback. Prices default to 0, and frugal never ships guessed prices.
 - `ollama.url` must be a loopback address, or frugal refuses to start.
 - `ollama.chatModel` and `ollama.embedModel` can be any **local** Ollama model. Ollama cloud models (names like `gpt-oss:120b-cloud`) are refused, because the local Ollama sends their prompts to ollama.com. Local aliases of cloud models are detected and refused too, and `frugal doctor` reports them.
-- `compress.tools` keys are exact MCP tool names or prefixes ending in `*`. `{"skip": true}` turns compression off for that tool.
+- `compress.tools` keys are exact MCP tool names or prefixes ending in `*` (the longest matching prefix wins). `{"skip": true}` turns compression off for that tool.
+- **A/B without restarting:** in our testing, edits to hooks in `settings.json` were picked up by a running Claude Code session. Claude Code doesn't document this, so check with `/hooks`. `frugal pause` / `frugal resume` is the supported way to compare with and without frugal mid-session.
 
 ## Data and privacy
 
@@ -200,9 +268,13 @@ Stored in `~/.local/share/frugal/` (`$XDG_DATA_HOME` is honoured). Directories a
 | Path | Contents |
 |---|---|
 | `cache/<sha256>.json` | Redacted original tool outputs for `frugal_fetch` (TTL plus size cap) |
-| `sessions/<id>.json` | Session goal (redacted), keywords and embedding (TTL) |
+| `sessions/<id>.json` | Session goal (redacted), keywords and embedding; hashes of results already shown, for repeat-skip (TTL) |
+| `handoffs/<id>.md` | Handoff draft saved before compaction (redacted, TTL) |
+| `paused.json` | Present while `frugal pause` is on |
 | `spend.json` | Per-session and per-day cost totals |
-| `metrics.jsonl` | Numbers only: timestamp, kind, tool name, bytes, tokens, cost. No prompt or tool content. |
+| `metrics.jsonl` | Numbers only: timestamp, kind, outcome (from a fixed list), tool name, bytes, counts of removed fields/items/texts, tokens, cost, durations. No prompt or tool content. |
+
+`frugal setup-local --yes` asks your local Ollama to download models; the download is done by the Ollama daemon, not by frugal, which still only talks to loopback.
 
 Secret patterns (AWS keys, GitHub/GitLab/Slack tokens, Google API keys, JWTs, `Bearer`/`Basic` auth, private key blocks, `password=`/`api_key=`/`secret=` values) are redacted before anything is cached, logged or sent to Ollama.
 

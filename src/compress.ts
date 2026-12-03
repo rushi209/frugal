@@ -8,7 +8,15 @@ export type CompressOptions = {
   maxArrayItems: number;
   denyKeys: string[];
   keepFields?: string[];
+  /** Opt-in, per tool: cap the prose in each long string (or each record inside it) to this many chars.
+   *  Lines that carry facts (ids, URLs, dates, errors, code) are always kept. 0 = off. */
+  itemMaxChars?: number;
+  /** Filled in with counts of what was removed or shortened. */
+  stats?: Stats;
 };
+
+export type Stats = { fields: number; items: number; strings: number };
+export const newStats = (): Stats => ({ fields: 0, items: 0, strings: 0 });
 
 export const DEFAULT_DENY = ["avatarUrls", "self", "_links", "iconUrl", "expand", "node_id"];
 
@@ -36,8 +44,10 @@ function isAllZero(v: unknown): boolean {
 function prune(v: unknown, o: CompressOptions, deny: Set<string>, keep: Set<string> | undefined): unknown {
   if (Array.isArray(v)) {
     const items = v.map((x) => prune(x, o, deny, keep)).filter((x) => !isEmpty(x));
+    if (o.stats) o.stats.items += v.length - items.length;
     if (o.maxArrayItems > 0 && items.length > o.maxArrayItems) {
       const extra = items.length - o.maxArrayItems;
+      if (o.stats) o.stats.items += extra;
       return [...items.slice(0, o.maxArrayItems), `…${extra} more`];
     }
     return items;
@@ -48,21 +58,103 @@ function prune(v: unknown, o: CompressOptions, deny: Set<string>, keep: Set<stri
     // A human-readable identifier makes a numeric surrogate id redundant (GitHub number/login, Jira key).
     const hasHumanId = ["number", "key", "login", "slug"].some((k) => typeof src[k] === "string" || typeof src[k] === "number");
     const out: Record<string, unknown> = {};
+    const drop = () => {
+      if (o.stats) o.stats.fields++;
+    };
     for (const [k, x] of Object.entries(src)) {
-      if (deny.has(k)) continue;
-      if (hasHtmlUrl && k !== "html_url" && (k.endsWith("_url") || k === "url")) continue;
-      if (hasHumanId && k === "id" && (typeof x === "number" || (typeof x === "string" && /^\d+$/.test(x)))) continue;
+      if (deny.has(k)) { drop(); continue; }
+      if (hasHtmlUrl && k !== "html_url" && (k.endsWith("_url") || k === "url")) { drop(); continue; }
+      if (hasHumanId && k === "id" && (typeof x === "number" || (typeof x === "string" && /^\d+$/.test(x)))) { drop(); continue; }
       const isContainer = typeof x === "object" && x !== null;
-      if (keep && !keep.has(k) && !isContainer) continue;
+      if (keep && !keep.has(k) && !isContainer) { drop(); continue; }
       const p = prune(x, o, deny, keep);
-      if (keep && !keep.has(k) && isContainer && isEmpty(p)) continue;
-      if (isEmpty(p) || isAllZero(p)) continue;
+      if (keep && !keep.has(k) && isContainer && isEmpty(p)) { drop(); continue; }
+      if (isEmpty(p) || isAllZero(p)) { drop(); continue; }
       out[k] = p;
     }
     return out;
   }
-  if (typeof v === "string") return cleanText(looksLikeHtml(v) ? htmlToText(v) : v);
+  if (typeof v === "string") return capProseItems(cleanText(looksLikeHtml(v) ? htmlToText(v) : v), o);
   return v;
+}
+
+// ---- accuracy guard + per-item caps (opt-in) ----
+
+/** A line that carries facts the model may need verbatim: never shortened. */
+const FACT_LINE =
+  /https?:\/\/|\b[A-Z][A-Z0-9_]+-\d+\b|\b[0-9a-f]{7,40}\b|\b\d{4}-\d{2}-\d{2}|\b\d{9,}(?:\.\d+)?\b|\b(?:error|exception|failed|failure|fatal|traceback|panic)\b|^\s+at\s|`|^\s*[{}[\]]|^\s*[-*]?\s*\**(?:id|key|ts|channel|user|author|from|date|time|status|state|url|link|permalink|assignee|priority|version)\**\s*[:=]|\b\d+(?:\.\d+)?\s?(?:ms|s|kb|mb|gb|%|usd|\$)\b|\bv?\d+\.\d+\.\d+\b|\b\d{1,2}:\d{2}\b|#\d{2,}\b/i;
+
+export function isFactLine(line: string): boolean {
+  return FACT_LINE.test(line);
+}
+
+/** Lines that start a new record inside a long text result (search hits, messages, pages). */
+const RECORD_START = /^(?:#{1,4}\s|-{3,}\s*$|={3,}\s*$|\*\*\d+[.)]|\d+[.)]\s|\[\d+\]\s|(?:result|message|match|hit|page)\s*#?\d+\b)/i;
+
+export function splitRecords(text: string): string[] {
+  const lines = text.split("\n");
+  const out: string[][] = [[]];
+  let inFence = false;
+  for (const l of lines) {
+    if (/^\s*```/.test(l)) inFence = !inFence;
+    if (!inFence && RECORD_START.test(l) && out[out.length - 1]!.some((x) => x.trim())) out.push([]);
+    out[out.length - 1]!.push(l);
+  }
+  return out.map((r) => r.join("\n"));
+}
+
+/**
+ * Keep every fact line and code block; spend at most `budget` chars on prose lines, cutting the
+ * line that crosses the budget at a word boundary. Returns the text and how many chars were cut.
+ */
+export function capProse(text: string, budget: number): { text: string; cut: number } {
+  const out: string[] = [];
+  let used = 0;
+  let cut = 0;
+  let inFence = false;
+  for (const l of text.split("\n")) {
+    const fence = /^\s*```/.test(l);
+    if (fence) inFence = !inFence;
+    if (fence || inFence || !l.trim() || isFactLine(l) || /^#{1,6}\s/.test(l)) {
+      out.push(l);
+      continue;
+    }
+    if (used >= budget) {
+      cut += l.length + 1;
+      continue;
+    }
+    if (used + l.length <= budget) {
+      out.push(l);
+      used += l.length;
+      continue;
+    }
+    let keep = l.slice(0, budget - used);
+    const sp = keep.lastIndexOf(" ");
+    if (sp > keep.length * 0.6) keep = keep.slice(0, sp);
+    cut += l.length - keep.length;
+    used = budget;
+    out.push(keep);
+  }
+  let t = out.join("\n").replace(/\n{3,}/g, "\n\n");
+  if (cut > 0) t += ` …[+${cut} chars]`;
+  return { text: t, cut };
+}
+
+/** Per-item cap: each record inside a long string gets its own prose budget, so later records never vanish. */
+function capProseItems(s: string, o: CompressOptions): string {
+  const max = o.itemMaxChars ?? 0;
+  if (max <= 0 || s.length <= max) return s;
+  let changed = false;
+  const recs = splitRecords(s).map((r) => {
+    if (r.length <= max) return r;
+    const c = capProse(r, max);
+    if (c.cut > 0) {
+      changed = true;
+      if (o.stats) o.stats.strings++;
+    }
+    return c.text;
+  });
+  return changed ? recs.join("\n") : s;
 }
 
 /**
@@ -102,12 +194,15 @@ export function pruneText(text: string, o: CompressOptions): string {
       // not JSON, fall through
     }
   }
-  return cleanText(looksLikeHtml(text) ? htmlToText(text) : text);
+  return capProseItems(cleanText(looksLikeHtml(text) ? htmlToText(text) : text), o);
 }
 
 function shrink(v: unknown, maxStr: number, maxItems: number): unknown {
   if (typeof v === "string") {
-    return v.length > maxStr ? `${v.slice(0, maxStr)}…[+${v.length - maxStr} chars]` : v;
+    if (v.length <= maxStr) return v;
+    // Multi-record text: cap each record's prose instead of cutting the string head-first.
+    if (splitRecords(v).length >= 3) return capProseItems(v, { maxBytes: 0, maxArrayItems: 0, denyKeys: [], itemMaxChars: Math.max(maxStr, 200) });
+    return `${v.slice(0, maxStr)}…[+${v.length - maxStr} chars]`;
   }
   if (Array.isArray(v)) {
     const isMarker = (x: unknown) => typeof x === "string" && /^…\d+ more$/.test(x);

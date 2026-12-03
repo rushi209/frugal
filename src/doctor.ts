@@ -103,17 +103,20 @@ export async function doctor(cwd = process.cwd()): Promise<{ text: string; ok: b
   const settingsFiles = [path.join(ccDir, "settings.json"), path.join(cwd, ".claude", "settings.json"), path.join(cwd, ".claude", "settings.local.json")];
   let hasPrompt = false;
   let hasTool = false;
+  let hasCompact = false;
   let statusCmd: string | undefined;
   for (const f of settingsFiles) {
     const s = readJson(f);
     if (!s) continue;
     if (hookCommands(s, "UserPromptSubmit").some((c) => c.includes("frugal") && c.includes("hook prompt"))) hasPrompt = true;
     if (hookCommands(s, "PostToolUse").some((c) => c.includes("frugal") && c.includes("tool-output"))) hasTool = true;
+    if (hookCommands(s, "PreCompact").some((c) => c.includes("frugal") && c.includes("pre-compact"))) hasCompact = true;
     const sl = s.statusLine as { command?: unknown } | undefined;
     if (typeof sl?.command === "string") statusCmd = sl.command;
   }
   L.push(hasTool ? { level: "ok", msg: "PostToolUse hook registered (MCP compression)" } : { level: "warn", msg: "PostToolUse hook not found in settings: run `frugal init`" });
   L.push(hasPrompt ? { level: "ok", msg: "UserPromptSubmit hook registered (drift/bloat)" } : { level: "warn", msg: "UserPromptSubmit hook not found in settings: run `frugal init`" });
+  L.push(hasCompact ? { level: "ok", msg: "PreCompact hook registered (keeps key facts through compaction)" } : { level: "info", msg: "PreCompact hook not found: run `frugal init` to keep key facts through compaction (optional)" });
   if (!statusCmd) L.push({ level: "warn", msg: "no statusLine configured: run `frugal init`" });
   else if (!statusCmd.includes("frugal")) L.push({ level: "warn", msg: "another statusLine command is configured: see `frugal init` for how to chain both" });
   else L.push({ level: "ok", msg: "statusLine uses frugal" });

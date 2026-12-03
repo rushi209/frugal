@@ -1,0 +1,997 @@
+{
+  "claudeVersion": "2.1.334 (Claude Code)",
+  "model": "claude-opus-5-5",
+  "reps": 3,
+  "results": [
+    {
+      "scenario": "chat",
+      "variant": "baseline",
+      "rep": 1,
+      "model": "claude-opus-5-5",
+      "costUsd": 0.2235074,
+      "turns": 3,
+      "durationMs": 6410,
+      "inputTokens": 6,
+      "cacheWriteTokens": 24432,
+      "cacheReadTokens": 96037,
+      "outputTokens": 441,
+      "correct": 5,
+      "checks": 5,
+      "modelsUsed": [
+        "claude-opus-5-5"
+      ],
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "frugalEvents": {},
+      "fetchBacks": 0,
+      "answer": {
+        "incCheckoutCount": 22,
+        "rollbackBuild": "4.11.7",
+        "rollbackPermalink": "https://acme.slack.com/archives/C05RELTRN1/p1764358666004222",
+        "pay219Author": "Omar Haddad",
+        "agreed": "Keep the new card redirect switched off until the gateway team confirms their fix, and tell support that refunds go through the old flow in the meantime."
+      }
+    },
+    {
+      "scenario": "chat",
+      "variant": "frugal",
+      "rep": 1,
+      "model": "claude-opus-5-5",
+      "costUsd": 0.22433679999999998,
+      "turns": 3,
+      "durationMs": 5227,
+      "inputTokens": 6,
+      "cacheWriteTokens": 24514,
+      "cacheReadTokens": 96204,
+      "outputTokens": 448,
+      "correct": 5,
+      "checks": 5,
+      "modelsUsed": [
+        "claude-opus-5-5"
+      ],
+      "bytesIn": 43668,
+      "bytesOut": 43668,
+      "frugalEvents": {
+        "seen:low-gain": 1
+      },
+      "fetchBacks": 0,
+      "answer": {
+        "incCheckoutCount": 22,
+        "rollbackBuild": "4.11.7",
+        "rollbackPermalink": "https://acme.slack.com/archives/C05RELTRN1/p1764358666004222",
+        "pay219Author": "Omar Haddad",
+        "agreed": "The team agreed to keep the new card redirect switched off until the gateway team confirms their fix, and to tell support that refunds go through the old flow in the meantime."
+      }
+    },
+    {
+      "scenario": "chat",
+      "variant": "caps",
+      "rep": 1,
+      "model": "claude-opus-5-5",
+      "costUsd": 0.200834,
+      "turns": 3,
+      "durationMs": 5519,
+      "inputTokens": 6,
+      "cacheWriteTokens": 21602,
+      "cacheReadTokens": 96470,
+      "outputTokens": 435,
+      "correct": 5,
+      "checks": 5,
+      "modelsUsed": [
+        "claude-opus-5-5"
+      ],
+      "bytesIn": 43668,
+      "bytesOut": 32227,
+      "frugalEvents": {
+        "compress:capped": 1
+      },
+      "fetchBacks": 0,
+      "answer": {
+        "incCheckoutCount": 22,
+        "rollbackBuild": "4.11.7",
+        "rollbackPermalink": "https://acme.slack.com/archives/C05RELTRN1/p1764358666004222",
+        "pay219Author": "Omar Haddad",
+        "agreed": "They agreed to keep the new card redirect switched off until the gateway team confirms their fix, and to tell support that refunds go through the old flow in the meantime."
+      }
+    },
+    {
+      "scenario": "chat",
+      "variant": "rank",
+      "rep": 1,
+      "model": "claude-opus-5-5",
+      "costUsd": 0.30024339999999994,
+      "turns": 4,
+      "durationMs": 7878,
+      "inputTokens": 8,
+      "cacheWriteTokens": 32525,
+      "cacheReadTokens": 139257,
+      "outputTokens": 608,
+      "correct": 5,
+      "checks": 5,
+      "modelsUsed": [
+        "claude-opus-5-5"
+      ],
+      "bytesIn": 43668,
+      "bytesOut": 16343,
+      "frugalEvents": {
+        "compress:ranked": 1,
+        "fetch": 1
+      },
+      "fetchBacks": 1,
+      "answer": {
+        "incCheckoutCount": 22,
+        "rollbackBuild": "4.11.7",
+        "rollbackPermalink": "https://acme.slack.com/archives/C05RELTRN1/p1764358666004222",
+        "pay219Author": "Omar Haddad",
+        "agreed": "Keep the new card redirect switched off until the gateway team confirms their fix, and tell support that refunds go through the old flow in the meantime."
+      }
+    },
+    {
+      "scenario": "chat",
+      "variant": "both",
+      "rep": 1,
+      "model": "claude-opus-5-5",
+      "costUsd": 0.3106476,
+      "turns": 5,
+      "durationMs": 20901,
+      "inputTokens": 10,
+      "cacheWriteTokens": 32439,
+      "cacheReadTokens": 181378,
+      "outputTokens": 741,
+      "correct": 5,
+      "checks": 5,
+      "modelsUsed": [
+        "claude-opus-5-5"
+      ],
+      "bytesIn": 43668,
+      "bytesOut": 15341,
+      "frugalEvents": {
+        "compress:ranked": 1,
+        "fetch": 1
+      },
+      "fetchBacks": 1,
+      "answer": {
+        "incCheckoutCount": 22,
+        "rollbackBuild": "4.11.7",
+        "rollbackPermalink": "https://acme.slack.com/archives/C05RELTRN1/p1764358666004222",
+        "pay219Author": "Omar Haddad",
+        "agreed": "They agreed to keep the new card redirect switched off until the gateway team confirms its fix, and to tell support that refunds go through the old flow in the meantime."
+      }
+    },
+    {
+      "scenario": "chat",
+      "variant": "both",
+      "rep": 2,
+      "model": "claude-opus-5-5",
+      "costUsd": 0.2978162,
+      "turns": 4,
+      "durationMs": 19462,
+      "inputTokens": 8,
+      "cacheWriteTokens": 32246,
+      "cacheReadTokens": 138981,
+      "outputTokens": 601,
+      "correct": 5,
+      "checks": 5,
+      "modelsUsed": [
+        "claude-opus-5-5"
+      ],
+      "bytesIn": 43668,
+      "bytesOut": 15341,
+      "frugalEvents": {
+        "compress:ranked": 1,
+        "fetch": 1
+      },
+      "fetchBacks": 1,
+      "answer": {
+        "incCheckoutCount": 22,
+        "rollbackBuild": "4.11.7",
+        "rollbackPermalink": "https://acme.slack.com/archives/C05RELTRN1/p1764358666004222",
+        "pay219Author": "Omar Haddad",
+        "agreed": "The team agreed to keep the new card redirect switched off until the gateway team confirms their fix, and to tell support that refunds go through the old flow in the meantime."
+      }
+    },
+    {
+      "scenario": "chat",
+      "variant": "rank",
+      "rep": 2,
+      "model": "claude-opus-5-5",
+      "costUsd": 0.311304,
+      "turns": 5,
+      "durationMs": 9797,
+      "inputTokens": 10,
+      "cacheWriteTokens": 32654,
+      "cacheReadTokens": 181860,
+      "outputTokens": 683,
+      "correct": 5,
+      "checks": 5,
+      "modelsUsed": [
+        "claude-opus-5-5"
+      ],
+      "bytesIn": 43668,
+      "bytesOut": 16343,
+      "frugalEvents": {
+        "compress:ranked": 1,
+        "fetch": 1
+      },
+      "fetchBacks": 1,
+      "answer": {
+        "incCheckoutCount": 22,
+        "rollbackBuild": "4.11.7",
+        "rollbackPermalink": "https://acme.slack.com/archives/C05RELTRN1/p1764358666004222",
+        "pay219Author": "Omar Haddad",
+        "agreed": "The team agreed to keep the new card redirect switched off until the gateway team confirms their fix, and to tell support that refunds go through the old flow in the meantime."
+      }
+    },
+    {
+      "scenario": "chat",
+      "variant": "caps",
+      "rep": 2,
+      "model": "claude-opus-5-5",
+      "costUsd": 0.198975,
+      "turns": 3,
+      "durationMs": 5626,
+      "inputTokens": 6,
+      "cacheWriteTokens": 21336,
+      "cacheReadTokens": 96215,
+      "outputTokens": 451,
+      "correct": 5,
+      "checks": 5,
+      "modelsUsed": [
+        "claude-opus-5-5"
+      ],
+      "bytesIn": 43668,
+      "bytesOut": 32227,
+      "frugalEvents": {
+        "compress:capped": 1
+      },
+      "fetchBacks": 0,
+      "answer": {
+        "incCheckoutCount": 22,
+        "rollbackBuild": "4.11.7",
+        "rollbackPermalink": "https://acme.slack.com/archives/C05RELTRN1/p1764358666004222",
+        "pay219Author": "Omar Haddad",
+        "agreed": "The team agreed to keep the new card redirect switched off until the gateway team confirms their fix, and to tell support that refunds go through the old flow in the meantime."
+      }
+    },
+    {
+      "scenario": "chat",
+      "variant": "frugal",
+      "rep": 2,
+      "model": "claude-opus-5-5",
+      "costUsd": 0.224373,
+      "turns": 3,
+      "durationMs": 5342,
+      "inputTokens": 6,
+      "cacheWriteTokens": 24516,
+      "cacheReadTokens": 96205,
+      "outputTokens": 449,
+      "correct": 5,
+      "checks": 5,
+      "modelsUsed": [
+        "claude-opus-5-5"
+      ],
+      "bytesIn": 43668,
+      "bytesOut": 43668,
+      "frugalEvents": {
+        "seen:low-gain": 1
+      },
+      "fetchBacks": 0,
+      "answer": {
+        "incCheckoutCount": 22,
+        "rollbackBuild": "4.11.7",
+        "rollbackPermalink": "https://acme.slack.com/archives/C05RELTRN1/p1764358666004222",
+        "pay219Author": "Omar Haddad",
+        "agreed": "Until the gateway team confirms their fix, the team agreed to keep the new card redirect switched off and to tell support that refunds go through the old flow."
+      }
+    },
+    {
+      "scenario": "chat",
+      "variant": "baseline",
+      "rep": 2,
+      "model": "claude-opus-5-5",
+      "costUsd": 0.22524740000000001,
+      "turns": 3,
+      "durationMs": 5811,
+      "inputTokens": 6,
+      "cacheWriteTokens": 24432,
+      "cacheReadTokens": 96037,
+      "outputTokens": 528,
+      "correct": 5,
+      "checks": 5,
+      "modelsUsed": [
+        "claude-opus-5-5"
+      ],
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "frugalEvents": {},
+      "fetchBacks": 0,
+      "answer": {
+        "incCheckoutCount": 22,
+        "rollbackBuild": "4.11.7",
+        "rollbackPermalink": "https://acme.slack.com/archives/C05RELTRN1/p1764358666004222",
+        "pay219Author": "Omar Haddad",
+        "agreed": "They agreed to keep the new card redirect switched off until the gateway team confirms their fix, and to tell support that refunds go through the old flow in the meantime."
+      }
+    },
+    {
+      "scenario": "chat",
+      "variant": "baseline",
+      "rep": 3,
+      "model": "claude-opus-5-5",
+      "costUsd": 0.22523959999999998,
+      "turns": 3,
+      "durationMs": 5877,
+      "inputTokens": 6,
+      "cacheWriteTokens": 24426,
+      "cacheReadTokens": 96038,
+      "outputTokens": 530,
+      "correct": 5,
+      "checks": 5,
+      "modelsUsed": [
+        "claude-opus-5-5"
+      ],
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "frugalEvents": {},
+      "fetchBacks": 0,
+      "answer": {
+        "incCheckoutCount": 22,
+        "rollbackBuild": "4.11.7",
+        "rollbackPermalink": "https://acme.slack.com/archives/C05RELTRN1/p1764358666004222",
+        "pay219Author": "Omar Haddad",
+        "agreed": "Keep the new card redirect switched off until the gateway team confirms their fix, and tell support that refunds go through the old flow in the meantime."
+      }
+    },
+    {
+      "scenario": "chat",
+      "variant": "frugal",
+      "rep": 3,
+      "model": "claude-opus-5-5",
+      "costUsd": 0.22884979999999996,
+      "turns": 3,
+      "durationMs": 6040,
+      "inputTokens": 6,
+      "cacheWriteTokens": 24791,
+      "cacheReadTokens": 96489,
+      "outputTokens": 560,
+      "correct": 5,
+      "checks": 5,
+      "modelsUsed": [
+        "claude-opus-5-5"
+      ],
+      "bytesIn": 43668,
+      "bytesOut": 43668,
+      "frugalEvents": {
+        "seen:low-gain": 1
+      },
+      "fetchBacks": 0,
+      "answer": {
+        "incCheckoutCount": 22,
+        "rollbackBuild": "4.11.7",
+        "rollbackPermalink": "https://acme.slack.com/archives/C05RELTRN1/p1764358666004222",
+        "pay219Author": "Omar Haddad",
+        "agreed": "They agreed to keep the new card redirect switched off until the gateway team confirms its fix, and to tell support that refunds go through the old flow in the meantime."
+      }
+    },
+    {
+      "scenario": "chat",
+      "variant": "caps",
+      "rep": 3,
+      "model": "claude-opus-5-5",
+      "costUsd": 0.1992008,
+      "turns": 3,
+      "durationMs": 5874,
+      "inputTokens": 6,
+      "cacheWriteTokens": 21332,
+      "cacheReadTokens": 96204,
+      "outputTokens": 464,
+      "correct": 5,
+      "checks": 5,
+      "modelsUsed": [
+        "claude-opus-5-5"
+      ],
+      "bytesIn": 43668,
+      "bytesOut": 32227,
+      "frugalEvents": {
+        "compress:capped": 1
+      },
+      "fetchBacks": 0,
+      "answer": {
+        "incCheckoutCount": 22,
+        "rollbackBuild": "4.11.7",
+        "rollbackPermalink": "https://acme.slack.com/archives/C05RELTRN1/p1764358666004222",
+        "pay219Author": "Omar Haddad",
+        "agreed": "The team agreed to keep the new card redirect switched off until the gateway team confirms their fix, and to tell support that refunds go through the old flow in the meantime."
+      }
+    },
+    {
+      "scenario": "chat",
+      "variant": "rank",
+      "rep": 3,
+      "model": "claude-opus-5-5",
+      "costUsd": 0.3126546,
+      "turns": 5,
+      "durationMs": 9063,
+      "inputTokens": 10,
+      "cacheWriteTokens": 32704,
+      "cacheReadTokens": 181913,
+      "outputTokens": 730,
+      "correct": 5,
+      "checks": 5,
+      "modelsUsed": [
+        "claude-opus-5-5"
+      ],
+      "bytesIn": 43668,
+      "bytesOut": 16343,
+      "frugalEvents": {
+        "compress:ranked": 1,
+        "fetch": 1
+      },
+      "fetchBacks": 1,
+      "answer": {
+        "incCheckoutCount": 22,
+        "rollbackBuild": "4.11.7",
+        "rollbackPermalink": "https://acme.slack.com/archives/C05RELTRN1/p1764358666004222",
+        "pay219Author": "Omar Haddad",
+        "agreed": "Keep the new card redirect switched off until the gateway team confirms their fix, and tell support that refunds go through the old flow in the meantime."
+      }
+    },
+    {
+      "scenario": "chat",
+      "variant": "both",
+      "rep": 3,
+      "model": "claude-opus-5-5",
+      "costUsd": 0.3142788,
+      "turns": 5,
+      "durationMs": 21836,
+      "inputTokens": 10,
+      "cacheWriteTokens": 32570,
+      "cacheReadTokens": 181494,
+      "outputTokens": 869,
+      "correct": 5,
+      "checks": 5,
+      "modelsUsed": [
+        "claude-opus-5-5"
+      ],
+      "bytesIn": 43668,
+      "bytesOut": 15341,
+      "frugalEvents": {
+        "compress:ranked": 1,
+        "fetch": 1
+      },
+      "fetchBacks": 1,
+      "answer": {
+        "incCheckoutCount": 22,
+        "rollbackBuild": "4.11.7",
+        "rollbackPermalink": "https://acme.slack.com/archives/C05RELTRN1/p1764358666004222",
+        "pay219Author": "Omar Haddad",
+        "agreed": "The team agreed to keep the new card redirect switched off until the gateway team confirms their fix, and to tell support that refunds go through the old flow in the meantime."
+      }
+    },
+    {
+      "scenario": "issues",
+      "variant": "baseline",
+      "rep": 1,
+      "model": "claude-opus-5-5",
+      "costUsd": 0.2165846,
+      "turns": 3,
+      "durationMs": 5227,
+      "inputTokens": 6,
+      "cacheWriteTokens": 23951,
+      "cacheReadTokens": 95963,
+      "outputTokens": 288,
+      "correct": 4,
+      "checks": 4,
+      "modelsUsed": [
+        "claude-opus-5-5"
+      ],
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "frugalEvents": {},
+      "fetchBacks": 0,
+      "answer": {
+        "total": 50,
+        "highestOpen": [
+          "PAY-1204",
+          "PAY-1228",
+          "PAY-1240",
+          "PAY-1244"
+        ],
+        "idempotencyKey": "PAY-1241",
+        "assigneeOf1234": "Lena Novak"
+      }
+    },
+    {
+      "scenario": "issues",
+      "variant": "frugal",
+      "rep": 1,
+      "model": "claude-opus-5-5",
+      "costUsd": 0.21733959999999997,
+      "turns": 3,
+      "durationMs": 4834,
+      "inputTokens": 6,
+      "cacheWriteTokens": 24041,
+      "cacheReadTokens": 96138,
+      "outputTokens": 288,
+      "correct": 4,
+      "checks": 4,
+      "modelsUsed": [
+        "claude-opus-5-5"
+      ],
+      "bytesIn": 36873,
+      "bytesOut": 36369,
+      "frugalEvents": {
+        "seen:low-gain": 1
+      },
+      "fetchBacks": 0,
+      "answer": {
+        "total": 50,
+        "highestOpen": [
+          "PAY-1204",
+          "PAY-1228",
+          "PAY-1240",
+          "PAY-1244"
+        ],
+        "idempotencyKey": "PAY-1241",
+        "assigneeOf1234": "Lena Novak"
+      }
+    },
+    {
+      "scenario": "issues",
+      "variant": "caps",
+      "rep": 1,
+      "model": "claude-opus-5-5",
+      "costUsd": 0.2198042,
+      "turns": 3,
+      "durationMs": 4803,
+      "inputTokens": 6,
+      "cacheWriteTokens": 24305,
+      "cacheReadTokens": 96401,
+      "outputTokens": 303,
+      "correct": 4,
+      "checks": 4,
+      "modelsUsed": [
+        "claude-opus-5-5"
+      ],
+      "bytesIn": 36873,
+      "bytesOut": 33377,
+      "frugalEvents": {
+        "seen:low-gain": 1
+      },
+      "fetchBacks": 0,
+      "answer": {
+        "total": 50,
+        "highestOpen": [
+          "PAY-1204",
+          "PAY-1228",
+          "PAY-1240",
+          "PAY-1244"
+        ],
+        "idempotencyKey": "PAY-1241",
+        "assigneeOf1234": "Lena Novak"
+      }
+    },
+    {
+      "scenario": "issues",
+      "variant": "rank",
+      "rep": 1,
+      "model": "claude-opus-5-5",
+      "costUsd": 0.2930884,
+      "turns": 4,
+      "durationMs": 6964,
+      "inputTokens": 8,
+      "cacheWriteTokens": 32191,
+      "cacheReadTokens": 139442,
+      "outputTokens": 382,
+      "correct": 4,
+      "checks": 4,
+      "modelsUsed": [
+        "claude-opus-5-5"
+      ],
+      "bytesIn": 36873,
+      "bytesOut": 16597,
+      "frugalEvents": {
+        "compress:ranked": 1,
+        "fetch": 1
+      },
+      "fetchBacks": 1,
+      "answer": {
+        "total": 50,
+        "highestOpen": [
+          "PAY-1204",
+          "PAY-1228",
+          "PAY-1240",
+          "PAY-1244"
+        ],
+        "idempotencyKey": "PAY-1241",
+        "assigneeOf1234": "Lena Novak"
+      }
+    },
+    {
+      "scenario": "issues",
+      "variant": "both",
+      "rep": 1,
+      "model": "claude-opus-5-5",
+      "costUsd": 0.29319700000000004,
+      "turns": 4,
+      "durationMs": 7277,
+      "inputTokens": 8,
+      "cacheWriteTokens": 32172,
+      "cacheReadTokens": 139445,
+      "outputTokens": 395,
+      "correct": 4,
+      "checks": 4,
+      "modelsUsed": [
+        "claude-opus-5-5"
+      ],
+      "bytesIn": 36873,
+      "bytesOut": 16597,
+      "frugalEvents": {
+        "compress:ranked": 1,
+        "fetch": 1
+      },
+      "fetchBacks": 1,
+      "answer": {
+        "total": 50,
+        "highestOpen": [
+          "PAY-1204",
+          "PAY-1228",
+          "PAY-1240",
+          "PAY-1244"
+        ],
+        "idempotencyKey": "PAY-1241",
+        "assigneeOf1234": "Lena Novak"
+      }
+    },
+    {
+      "scenario": "issues",
+      "variant": "both",
+      "rep": 2,
+      "model": "claude-opus-5-5",
+      "costUsd": 0.3038358,
+      "turns": 5,
+      "durationMs": 9567,
+      "inputTokens": 10,
+      "cacheWriteTokens": 32295,
+      "cacheReadTokens": 182679,
+      "outputTokens": 445,
+      "correct": 4,
+      "checks": 4,
+      "modelsUsed": [
+        "claude-opus-5-5"
+      ],
+      "bytesIn": 36873,
+      "bytesOut": 16597,
+      "frugalEvents": {
+        "compress:ranked": 1,
+        "fetch": 1
+      },
+      "fetchBacks": 1,
+      "answer": {
+        "total": 50,
+        "highestOpen": [
+          "PAY-1204",
+          "PAY-1228",
+          "PAY-1240",
+          "PAY-1244"
+        ],
+        "idempotencyKey": "PAY-1241",
+        "assigneeOf1234": "Lena Novak"
+      }
+    },
+    {
+      "scenario": "issues",
+      "variant": "rank",
+      "rep": 2,
+      "model": "claude-opus-5-5",
+      "costUsd": 0.2929686,
+      "turns": 4,
+      "durationMs": 7231,
+      "inputTokens": 8,
+      "cacheWriteTokens": 32188,
+      "cacheReadTokens": 139463,
+      "outputTokens": 377,
+      "correct": 4,
+      "checks": 4,
+      "modelsUsed": [
+        "claude-opus-5-5"
+      ],
+      "bytesIn": 36873,
+      "bytesOut": 16597,
+      "frugalEvents": {
+        "compress:ranked": 1,
+        "fetch": 1
+      },
+      "fetchBacks": 1,
+      "answer": {
+        "total": 50,
+        "highestOpen": [
+          "PAY-1204",
+          "PAY-1228",
+          "PAY-1240",
+          "PAY-1244"
+        ],
+        "idempotencyKey": "PAY-1241",
+        "assigneeOf1234": "Lena Novak"
+      }
+    },
+    {
+      "scenario": "issues",
+      "variant": "caps",
+      "rep": 2,
+      "model": "claude-opus-5-5",
+      "costUsd": 0.22059259999999997,
+      "turns": 3,
+      "durationMs": 5617,
+      "inputTokens": 6,
+      "cacheWriteTokens": 24306,
+      "cacheReadTokens": 96403,
+      "outputTokens": 342,
+      "correct": 4,
+      "checks": 4,
+      "modelsUsed": [
+        "claude-opus-5-5"
+      ],
+      "bytesIn": 36873,
+      "bytesOut": 33377,
+      "frugalEvents": {
+        "seen:low-gain": 1
+      },
+      "fetchBacks": 0,
+      "answer": {
+        "total": 50,
+        "highestOpen": [
+          "PAY-1204",
+          "PAY-1228",
+          "PAY-1240",
+          "PAY-1244"
+        ],
+        "idempotencyKey": "PAY-1241",
+        "assigneeOf1234": "Lena Novak"
+      }
+    },
+    {
+      "scenario": "issues",
+      "variant": "frugal",
+      "rep": 2,
+      "model": "claude-opus-5-5",
+      "costUsd": 0.2198378,
+      "turns": 3,
+      "durationMs": 5190,
+      "inputTokens": 6,
+      "cacheWriteTokens": 24309,
+      "cacheReadTokens": 96409,
+      "outputTokens": 303,
+      "correct": 4,
+      "checks": 4,
+      "modelsUsed": [
+        "claude-opus-5-5"
+      ],
+      "bytesIn": 36873,
+      "bytesOut": 36369,
+      "frugalEvents": {
+        "seen:low-gain": 1
+      },
+      "fetchBacks": 0,
+      "answer": {
+        "total": 50,
+        "highestOpen": [
+          "PAY-1204",
+          "PAY-1228",
+          "PAY-1240",
+          "PAY-1244"
+        ],
+        "idempotencyKey": "PAY-1241",
+        "assigneeOf1234": "Lena Novak"
+      }
+    },
+    {
+      "scenario": "issues",
+      "variant": "baseline",
+      "rep": 2,
+      "model": "claude-opus-5-5",
+      "costUsd": 0.216614,
+      "turns": 3,
+      "durationMs": 4504,
+      "inputTokens": 6,
+      "cacheWriteTokens": 23957,
+      "cacheReadTokens": 95970,
+      "outputTokens": 287,
+      "correct": 4,
+      "checks": 4,
+      "modelsUsed": [
+        "claude-opus-5-5"
+      ],
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "frugalEvents": {},
+      "fetchBacks": 0,
+      "answer": {
+        "total": 50,
+        "highestOpen": [
+          "PAY-1204",
+          "PAY-1228",
+          "PAY-1240",
+          "PAY-1244"
+        ],
+        "idempotencyKey": "PAY-1241",
+        "assigneeOf1234": "Lena Novak"
+      }
+    },
+    {
+      "scenario": "issues",
+      "variant": "baseline",
+      "rep": 3,
+      "model": "claude-opus-5-5",
+      "costUsd": 0.2172952,
+      "turns": 3,
+      "durationMs": 5338,
+      "inputTokens": 6,
+      "cacheWriteTokens": 23945,
+      "cacheReadTokens": 95956,
+      "outputTokens": 326,
+      "correct": 4,
+      "checks": 4,
+      "modelsUsed": [
+        "claude-opus-5-5"
+      ],
+      "bytesIn": 0,
+      "bytesOut": 0,
+      "frugalEvents": {},
+      "fetchBacks": 0,
+      "answer": {
+        "total": 50,
+        "highestOpen": [
+          "PAY-1204",
+          "PAY-1228",
+          "PAY-1240",
+          "PAY-1244"
+        ],
+        "idempotencyKey": "PAY-1241",
+        "assigneeOf1234": "Lena Novak"
+      }
+    },
+    {
+      "scenario": "issues",
+      "variant": "frugal",
+      "rep": 3,
+      "model": "claude-opus-5-5",
+      "costUsd": 0.2198164,
+      "turns": 3,
+      "durationMs": 5651,
+      "inputTokens": 6,
+      "cacheWriteTokens": 24304,
+      "cacheReadTokens": 96402,
+      "outputTokens": 304,
+      "correct": 4,
+      "checks": 4,
+      "modelsUsed": [
+        "claude-opus-5-5"
+      ],
+      "bytesIn": 36873,
+      "bytesOut": 36369,
+      "frugalEvents": {
+        "seen:low-gain": 1
+      },
+      "fetchBacks": 0,
+      "answer": {
+        "total": 50,
+        "highestOpen": [
+          "PAY-1204",
+          "PAY-1228",
+          "PAY-1240",
+          "PAY-1244"
+        ],
+        "idempotencyKey": "PAY-1241",
+        "assigneeOf1234": "Lena Novak"
+      }
+    },
+    {
+      "scenario": "issues",
+      "variant": "caps",
+      "rep": 3,
+      "model": "claude-opus-5-5",
+      "costUsd": 0.2172154,
+      "turns": 3,
+      "durationMs": 5047,
+      "inputTokens": 6,
+      "cacheWriteTokens": 24026,
+      "cacheReadTokens": 96117,
+      "outputTokens": 288,
+      "correct": 4,
+      "checks": 4,
+      "modelsUsed": [
+        "claude-opus-5-5"
+      ],
+      "bytesIn": 36873,
+      "bytesOut": 33377,
+      "frugalEvents": {
+        "seen:low-gain": 1
+      },
+      "fetchBacks": 0,
+      "answer": {
+        "total": 50,
+        "highestOpen": [
+          "PAY-1204",
+          "PAY-1228",
+          "PAY-1240",
+          "PAY-1244"
+        ],
+        "idempotencyKey": "PAY-1241",
+        "assigneeOf1234": "Lena Novak"
+      }
+    },
+    {
+      "scenario": "issues",
+      "variant": "rank",
+      "rep": 3,
+      "model": "claude-opus-5-5",
+      "costUsd": 0.2933154,
+      "turns": 4,
+      "durationMs": 7908,
+      "inputTokens": 8,
+      "cacheWriteTokens": 32184,
+      "cacheReadTokens": 139457,
+      "outputTokens": 396,
+      "correct": 4,
+      "checks": 4,
+      "modelsUsed": [
+        "claude-opus-5-5"
+      ],
+      "bytesIn": 36873,
+      "bytesOut": 16597,
+      "frugalEvents": {
+        "compress:ranked": 1,
+        "fetch": 1
+      },
+      "fetchBacks": 1,
+      "answer": {
+        "total": 50,
+        "highestOpen": [
+          "PAY-1204",
+          "PAY-1228",
+          "PAY-1240",
+          "PAY-1244"
+        ],
+        "idempotencyKey": "PAY-1241",
+        "assigneeOf1234": "Lena Novak"
+      }
+    },
+    {
+      "scenario": "issues",
+      "variant": "both",
+      "rep": 3,
+      "model": "claude-opus-5-5",
+      "costUsd": 0.2930364,
+      "turns": 4,
+      "durationMs": 7427,
+      "inputTokens": 8,
+      "cacheWriteTokens": 32167,
+      "cacheReadTokens": 139442,
+      "outputTokens": 389,
+      "correct": 4,
+      "checks": 4,
+      "modelsUsed": [
+        "claude-opus-5-5"
+      ],
+      "bytesIn": 36873,
+      "bytesOut": 16597,
+      "frugalEvents": {
+        "compress:ranked": 1,
+        "fetch": 1
+      },
+      "fetchBacks": 1,
+      "answer": {
+        "total": 50,
+        "highestOpen": [
+          "PAY-1204",
+          "PAY-1228",
+          "PAY-1240",
+          "PAY-1244"
+        ],
+        "idempotencyKey": "PAY-1241",
+        "assigneeOf1234": "Lena Novak"
+      }
+    }
+  ]
+}

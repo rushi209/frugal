@@ -10,7 +10,17 @@ export type Price = {
   cacheWritePerMTok: number;
 };
 
-export type ToolRule = { keepFields?: string[]; skip?: boolean };
+/** Per-tool rule, matched by exact name or a trailing-* prefix. Everything here is opt-in. */
+export type ToolRule = {
+  keepFields?: string[];
+  skip?: boolean;
+  /** Cap prose per string / per record inside a string; fact lines are always kept. */
+  itemMaxChars?: number;
+  /** Keep at most this many items per list (the rest are counted in a "…N more" marker). */
+  maxItems?: number;
+  /** Local-model routing: rank items by relevance to the request, summarize long prose items, or both. */
+  route?: "rank" | "summarize" | "both";
+};
 
 export type Config = {
   monthlyCap: number;
@@ -29,7 +39,17 @@ export type Config = {
     summarize: boolean;
     denyKeys: string[];
     tools: Record<string, ToolRule>;
+    /** Leave output untouched unless frugal saves at least this % ... */
+    minSavingPct: number;
+    /** ... or at least this many bytes (large results: a small % is still many tokens). */
+    minSavingBytes: number;
+    /** Identical MCP result already in context this session: replace with a pointer. */
+    dedupe: boolean;
   };
+  /** Local-model routing (opt-in per tool via compress.tools[...].route). */
+  routing: { topK: number; budgetMs: number; summarizeMinChars: number; maxSummaries: number };
+  /** PreCompact / SessionStart(compact) hooks. */
+  compaction: { instructions: boolean; reinject: boolean };
   cache: { ttlHours: number; maxMB: number };
   /** Bash output: repeat-skip + light terminal cleanup. File contents are never rewritten. */
   bash: { enabled: boolean; dedupe: boolean; cleanup: boolean; minBytes: number; maxAgeMinutes: number };
@@ -45,7 +65,9 @@ export const DEFAULTS: Config = {
   jaccardThreshold: 0.08,
   ollama: { url: "http://127.0.0.1:11434", chatModel: "qwen3:4b", embedModel: "nomic-embed-text", enabled: true },
   // Lossless-by-default: no caps. Set maxBytes / maxArrayItems > 0 to opt in to shortening.
-  compress: { minBytes: 2048, maxBytes: 0, maxArrayItems: 0, summarize: false, denyKeys: [], tools: {} },
+  compress: { minBytes: 2048, maxBytes: 0, maxArrayItems: 0, summarize: false, denyKeys: [], tools: {}, minSavingPct: 10, minSavingBytes: 4096, dedupe: true },
+  routing: { topK: 5, budgetMs: 12000, summarizeMinChars: 1500, maxSummaries: 6 },
+  compaction: { instructions: true, reinject: false },
   cache: { ttlHours: 24, maxMB: 200 },
   bash: { enabled: true, dedupe: true, cleanup: true, minBytes: 1024, maxAgeMinutes: 60 }
 };
@@ -71,8 +93,13 @@ const SCHEMA: Shape = {
     maxArrayItems: "number",
     summarize: "boolean",
     denyKeys: "string[]",
-    tools: ["record", { keepFields: "string[]", skip: "boolean" }]
+    tools: ["record", { keepFields: "string[]", skip: "boolean", itemMaxChars: "number", maxItems: "number", route: ["enum", ["rank", "summarize", "both"]] }],
+    minSavingPct: "number",
+    minSavingBytes: "number",
+    dedupe: "boolean"
   },
+  routing: { topK: "number", budgetMs: "number", summarizeMinChars: "number", maxSummaries: "number" },
+  compaction: { instructions: "boolean", reinject: "boolean" },
   cache: { ttlHours: "number", maxMB: "number" },
   bash: { enabled: "boolean", dedupe: "boolean", cleanup: "boolean", minBytes: "number", maxAgeMinutes: "number" }
 };
@@ -124,6 +151,12 @@ export function validateConfig(raw: unknown): Config {
     if (isRemoteOllamaModel(cfg.ollama[k]))
       throw new ConfigError(`config.ollama.${k}: "${cfg.ollama[k]}" is an Ollama cloud model, which sends data to ollama.com. Use a local model.`);
   }
+  if (cfg.compress.minSavingPct > 100) throw new ConfigError("config.compress.minSavingPct must be between 0 and 100");
+  for (const [k, r] of Object.entries(cfg.compress.tools)) {
+    if (r.itemMaxChars !== undefined && r.itemMaxChars !== 0 && r.itemMaxChars < 80)
+      throw new ConfigError(`config.compress.tools.${k}.itemMaxChars must be 0 (off) or at least 80`);
+  }
+  if (cfg.routing.budgetMs > 25000) throw new ConfigError("config.routing.budgetMs must be at most 25000 (the hook's own time limit)");
   if (cfg.driftThreshold > 1 || cfg.jaccardThreshold > 1) throw new ConfigError("config: thresholds must be between 0 and 1");
   if (cfg.compress.maxBytes !== 0 && cfg.compress.maxBytes < 512)
     throw new ConfigError("config.compress.maxBytes must be 0 (no cap) or at least 512");

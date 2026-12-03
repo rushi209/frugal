@@ -4,18 +4,15 @@
 //  2. Light cleanup (not for file-reading commands): apply carriage-return overwrites the way a
 //     terminal would, strip ANSI codes and trailing spaces, fold runs of identical lines.
 // Observed tool_response shape (Claude Code 2.1.x): {stdout, stderr, interrupted, isImage, noOutputExpected}.
-import * as fs from "node:fs";
 import * as path from "node:path";
-import { createHash } from "node:crypto";
 import type { Config } from "../config.js";
 import { byteLen, fmtKB } from "../compress.js";
-import { dataPath, readPrivateJson, writePrivateFile } from "../paths.js";
+import { checkRepeat, contentKey } from "../seen.js";
 import { redact } from "../redact.js";
-import { record } from "../metrics.js";
+import { recordSafe } from "../metrics.js";
 import { faultPoint, obj, str } from "../io.js";
+import { isPaused } from "../pause.js";
 
-const SESSION_RE = /^[A-Za-z0-9_-]{1,128}$/;
-const MAX_SEEN = 300;
 
 // Commands whose output is file content Claude may copy into an edit: never rewrite their text.
 const FILE_READERS = new Set(["cat", "bat", "sed", "awk", "head", "tail", "nl", "less", "more", "xxd", "od", "strings", "tac", "cut"]);
@@ -69,43 +66,8 @@ export function cleanTerminalText(text: string): string {
   return out.join("\n");
 }
 
-type Seen = { cmd: string; ts: number; at: number };
-type BashState = { v: 1; seen: Record<string, Seen> };
-
-const CLEARED_MARKERS = ["compact_boundary", "Old tool result content cleared"];
-
-/** Was the transcript compacted, or were old tool results cleared, after byte offset `at`? */
-function contextChangedSince(transcript: string | undefined, at: number): boolean {
-  if (!transcript) return true;
-  let fd: number;
-  try {
-    fd = fs.openSync(transcript, "r");
-  } catch {
-    return true;
-  }
-  try {
-    const size = fs.fstatSync(fd).size;
-    if (size < at) return true; // rewritten
-    const len = Math.min(size - at, 64 * 1024 * 1024);
-    const buf = Buffer.alloc(len);
-    fs.readSync(fd, buf, 0, len, at);
-    const s = buf.toString("utf8");
-    return CLEARED_MARKERS.some((m) => s.includes(m));
-  } finally {
-    fs.closeSync(fd);
-  }
-}
-
-function transcriptSize(transcript: string | undefined): number {
-  try {
-    return transcript ? fs.statSync(transcript).size : 0;
-  } catch {
-    return 0;
-  }
-}
-
 export async function handleBashOutput(input: Record<string, unknown>, cfg: Config, now = Date.now()): Promise<string | undefined> {
-  if (!cfg.bash.enabled) return undefined;
+  if (!cfg.bash.enabled || isPaused(now)) return undefined;
   const resp = obj(input.tool_response);
   const stdout = str(resp?.stdout);
   if (!resp || stdout === undefined) return undefined;
@@ -121,24 +83,16 @@ export async function handleBashOutput(input: Record<string, unknown>, cfg: Conf
   const started = Date.now();
 
   // ---- 1. repeat-skip ----
-  if (cfg.bash.dedupe && session && SESSION_RE.test(session)) {
-    const file = path.join(dataPath("sessions"), `${session}.bash.json`);
-    const st = readPrivateJson<BashState>(file);
-    const state: BashState = st && st.v === 1 && typeof st.seen === "object" ? st : { v: 1, seen: {} };
-    const key = createHash("sha256").update(stdout).update("\u0000").update(stderr).digest("hex");
-    const prev = state.seen[key];
-    const fresh = prev && now - prev.ts <= cfg.bash.maxAgeMinutes * 60_000 && !contextChangedSince(transcript, prev.at);
-    if (fresh) {
-      const stub = `[frugal: identical to the output of an earlier command in this session (\`${prev.cmd}\`, ${fmtKB(bytesIn)}). That result is still above; refer to it.]`;
-      recordSafe("Bash.repeat", bytesIn, byteLen(stub), started);
+  if (cfg.bash.dedupe) {
+    const label = redact(cmd).replace(/\s+/g, " ").slice(0, 120);
+    const prev = checkRepeat("bash", session, transcript, contentKey(stdout, stderr), label, cfg.bash.maxAgeMinutes * 60_000, now);
+    if (prev) {
+      const stub = `[frugal: identical to the output of an earlier command in this session (\`${prev.label}\`, ${fmtKB(bytesIn)}). That result is still above; refer to it.]`;
+      recordSafe({ ts: Date.now(), kind: "compress", outcome: "repeat", tool: "Bash", bytesIn, bytesOut: byteLen(stub), durationMs: Date.now() - started });
       return JSON.stringify({
         hookSpecificOutput: { hookEventName: "PostToolUse", updatedToolOutput: { ...resp, stdout: stub, stderr: "" } }
       });
     }
-    state.seen[key] = { cmd: redact(cmd).replace(/\s+/g, " ").slice(0, 120), ts: now, at: transcriptSize(transcript) };
-    const keys = Object.keys(state.seen);
-    if (keys.length > MAX_SEEN) for (const k of keys.slice(0, keys.length - MAX_SEEN)) delete state.seen[k];
-    writePrivateFile(file, JSON.stringify(state));
   }
 
   // ---- 2. light cleanup (never for file contents) ----
@@ -147,16 +101,8 @@ export async function handleBashOutput(input: Record<string, unknown>, cfg: Conf
   const err = cleanTerminalText(stderr);
   const bytesOut = byteLen(out) + byteLen(err);
   if (bytesOut > bytesIn * 0.9) return undefined; // not worth changing
-  recordSafe("Bash.clean", bytesIn, bytesOut, started);
+  recordSafe({ ts: Date.now(), kind: "compress", outcome: "lossless", tool: "Bash", bytesIn, bytesOut, durationMs: Date.now() - started });
   return JSON.stringify({
     hookSpecificOutput: { hookEventName: "PostToolUse", updatedToolOutput: { ...resp, stdout: out, stderr: err } }
   });
-}
-
-function recordSafe(tool: string, bytesIn: number, bytesOut: number, started: number): void {
-  try {
-    record({ ts: Date.now(), kind: "compress", tool, bytesIn, bytesOut, durationMs: Date.now() - started });
-  } catch {
-    // best-effort
-  }
 }

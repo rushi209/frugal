@@ -1,0 +1,209 @@
+{
+  "claudeVersion": "2.1.334 (Claude Code)",
+  "model": "claude-sonnet-5-5",
+  "reps": 3,
+  "results": [
+    {
+      "scenario": "chat",
+      "variant": "rank",
+      "rep": 1,
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.08294270000000001,
+      "turns": 3,
+      "durationMs": 7098,
+      "inputTokens": 6,
+      "cacheWriteTokens": 16608,
+      "cacheReadTokens": 96487,
+      "outputTokens": 685,
+      "correct": 5,
+      "checks": 5,
+      "modelsUsed": [
+        "claude-sonnet-5-5"
+      ],
+      "bytesIn": 43668,
+      "bytesOut": 16343,
+      "frugalEvents": {
+        "compress:ranked": 1
+      },
+      "fetchBacks": 0,
+      "answer": {
+        "incCheckoutCount": 22,
+        "rollbackBuild": "4.11.7",
+        "rollbackPermalink": "https://acme.slack.com/archives/C05RELTRN1/p1764358666004222",
+        "pay219Author": "Omar Haddad",
+        "agreed": "The team agreed to keep the new card redirect switched off until the gateway team confirms their fix, and to tell support that refunds go through the old flow in the meantime."
+      }
+    },
+    {
+      "scenario": "chat",
+      "variant": "rank",
+      "rep": 2,
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.0826247,
+      "turns": 3,
+      "durationMs": 6586,
+      "inputTokens": 6,
+      "cacheWriteTokens": 16540,
+      "cacheReadTokens": 96427,
+      "outputTokens": 681,
+      "correct": 5,
+      "checks": 5,
+      "modelsUsed": [
+        "claude-sonnet-5-5"
+      ],
+      "bytesIn": 43668,
+      "bytesOut": 16343,
+      "frugalEvents": {
+        "compress:ranked": 1
+      },
+      "fetchBacks": 0,
+      "answer": {
+        "incCheckoutCount": 22,
+        "rollbackBuild": "4.11.7",
+        "rollbackPermalink": "https://acme.slack.com/archives/C05RELTRN1/p1764358666004222",
+        "pay219Author": "Omar Haddad",
+        "agreed": "The team agreed to keep the new card redirect switched off until the gateway team confirms their fix, and to tell support that refunds go through the old flow in the meantime."
+      }
+    },
+    {
+      "scenario": "chat",
+      "variant": "rank",
+      "rep": 3,
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.1504743,
+      "turns": 4,
+      "durationMs": 6624,
+      "inputTokens": 8,
+      "cacheWriteTokens": 32591,
+      "cacheReadTokens": 139443,
+      "outputTokens": 615,
+      "correct": 5,
+      "checks": 5,
+      "modelsUsed": [
+        "claude-sonnet-5-5"
+      ],
+      "bytesIn": 43668,
+      "bytesOut": 16343,
+      "frugalEvents": {
+        "compress:ranked": 1,
+        "fetch": 1
+      },
+      "fetchBacks": 1,
+      "answer": {
+        "incCheckoutCount": 22,
+        "rollbackBuild": "4.11.7",
+        "rollbackPermalink": "https://acme.slack.com/archives/C05RELTRN1/p1764358666004222",
+        "pay219Author": "Omar Haddad",
+        "agreed": "The team agreed to keep the new card redirect switched off until the gateway team confirms their fix, and to tell support that refunds go through the old flow in the meantime."
+      }
+    },
+    {
+      "scenario": "issues",
+      "variant": "rank",
+      "rep": 1,
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.1469256,
+      "turns": 4,
+      "durationMs": 5562,
+      "inputTokens": 8,
+      "cacheWriteTokens": 32205,
+      "cacheReadTokens": 139296,
+      "outputTokens": 416,
+      "correct": 4,
+      "checks": 4,
+      "modelsUsed": [
+        "claude-sonnet-5-5"
+      ],
+      "bytesIn": 36873,
+      "bytesOut": 16597,
+      "frugalEvents": {
+        "compress:ranked": 1,
+        "fetch": 1
+      },
+      "fetchBacks": 1,
+      "answer": {
+        "total": 50,
+        "highestOpen": [
+          "PAY-1204",
+          "PAY-1228",
+          "PAY-1240",
+          "PAY-1244"
+        ],
+        "idempotencyKey": "PAY-1241",
+        "assigneeOf1234": "Lena Novak"
+      }
+    },
+    {
+      "scenario": "issues",
+      "variant": "rank",
+      "rep": 2,
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.1470756,
+      "turns": 4,
+      "durationMs": 5435,
+      "inputTokens": 8,
+      "cacheWriteTokens": 32145,
+      "cacheReadTokens": 139296,
+      "outputTokens": 455,
+      "correct": 4,
+      "checks": 4,
+      "modelsUsed": [
+        "claude-sonnet-5-5"
+      ],
+      "bytesIn": 36873,
+      "bytesOut": 16597,
+      "frugalEvents": {
+        "compress:ranked": 1,
+        "fetch": 1
+      },
+      "fetchBacks": 1,
+      "answer": {
+        "total": 50,
+        "highestOpen": [
+          "PAY-1204",
+          "PAY-1228",
+          "PAY-1240",
+          "PAY-1244"
+        ],
+        "idempotencyKey": "PAY-1241",
+        "assigneeOf1234": "Lena Novak"
+      }
+    },
+    {
+      "scenario": "issues",
+      "variant": "rank",
+      "rep": 3,
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.14675760000000002,
+      "turns": 4,
+      "durationMs": 5693,
+      "inputTokens": 8,
+      "cacheWriteTokens": 32143,
+      "cacheReadTokens": 139296,
+      "outputTokens": 424,
+      "correct": 4,
+      "checks": 4,
+      "modelsUsed": [
+        "claude-sonnet-5-5"
+      ],
+      "bytesIn": 36873,
+      "bytesOut": 16597,
+      "frugalEvents": {
+        "compress:ranked": 1,
+        "fetch": 1
+      },
+      "fetchBacks": 1,
+      "answer": {
+        "total": 50,
+        "highestOpen": [
+          "PAY-1204",
+          "PAY-1228",
+          "PAY-1240",
+          "PAY-1244"
+        ],
+        "idempotencyKey": "PAY-1241",
+        "assigneeOf1234": "Lena Novak"
+      }
+    }
+  ]
+}

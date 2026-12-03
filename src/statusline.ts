@@ -2,6 +2,7 @@
 // Documented fields used (all optional): session_id, transcript_path, model.id,
 // cost.total_cost_usd, context_window.current_usage.*, context_window.used_percentage,
 // context_window.context_window_size.
+import { isPaused } from "./pause.js";
 import type { Config } from "./config.js";
 import { priceFor } from "./config.js";
 import { applySessionTotal, loadLedger, saveLedger, totals } from "./spend.js";
@@ -121,5 +122,6 @@ export function renderStatus(input: Record<string, unknown>, cfg: Config, now = 
     parts.push(ctx >= cfg.contextWarnTokens ? color(95, s, useColor) : s);
   }
   if (parts.length === 0) return "frugal ▸ waiting for usage";
+  if (isPaused(now)) parts.push("paused");
   return `frugal ▸ ${parts.join(" · ")}`;
 }

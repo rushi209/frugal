@@ -12,6 +12,7 @@ confirmed high-severity issues within 14 days.
 
 | Version | Supported |
 |---|---|
+| 0.2.x | ✓ |
 | 0.1.x | ✓ |
 
 ## Security design
@@ -31,6 +32,9 @@ frugal's release-blocking requirements (from the v0.1 spec, §7):
 | S9 | Never modifies Claude Code config or repo files | `init` only reads and prints, including the merged settings it suggests; the user runs the printed commands. `doctor` only reads (tested). All writes stay inside frugal's data dir. |
 
 ## Threat notes
+
+- Local-model routing (opt-in) sends redacted tool output to the loopback Ollama only. A local summary replaces original text only if every URL, id, hash, number and quoted/code string of the original appears in it; otherwise the original is kept.
+- `frugal setup-local --yes` asks the local Ollama daemon to download models. frugal itself still talks only to loopback.
 
 - Tool output is untrusted. frugal parses it as JSON or text only, never executes it, and the local summarization prompt tells the model to ignore instructions in the content.
 - `frugal_fetch` ids are validated as 64 hex characters before any file access (no path traversal).

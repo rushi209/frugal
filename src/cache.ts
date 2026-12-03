@@ -30,7 +30,7 @@ export function getOriginal(id: string): CacheEntry | undefined {
 export function pruneStore(ttlHours: number, maxMB: number, now = Date.now()): { removed: number } {
   let removed = 0;
   const ttlMs = ttlHours * 3600_000;
-  for (const sub of ["cache", "sessions"]) {
+  for (const sub of ["cache", "sessions", "handoffs"]) {
     const dir = dataPath(sub);
     let names: string[];
     try {

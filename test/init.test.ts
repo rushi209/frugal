@@ -29,7 +29,7 @@ describe("frugal init", () => {
       statusLine: { type: "command", command: "mine", padding: 2 }
     };
     const { settings, changes } = mergeSettings(input);
-    expect(changes).toHaveLength(3);
+    expect(changes).toHaveLength(5);
     expect(settings.model).toBe("x");
     expect((settings.hooks as { PostToolUse: unknown[] }).PostToolUse).toHaveLength(2);
     expect((settings.statusLine as { padding: number }).padding).toBe(2);

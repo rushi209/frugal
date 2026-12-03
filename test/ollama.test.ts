@@ -99,12 +99,12 @@ describe("with Ollama (fake, loopback)", () => {
     for (const s of seen) expect(s.body).not.toContain("ghp_abcdefghijklmnop");
   });
 
-  it("handoff uses the local model and keeps ≤ 15 lines", async () => {
+  it("handoff asks the local model but keeps the transcript facts; unusable model output is dropped", async () => {
     env = tmpEnv({ ollama: { url } });
     const r = await runAsync(["handoff", "--transcript", path.join(FIX, "transcript-basic.jsonl")], "");
     expect(r.status).toBe(0);
-    expect(r.stdout.trim().split("\n").length).toBeLessThanOrEqual(16);
-    expect(r.stdout).toContain("Goal: fix retries");
+    expect(r.stdout).toContain("Goal: Fix the checkout retry bug in the ledger client");
+    expect(r.stdout).not.toContain("Goal: fix retries"); // mock reply has no Decisions/Open questions bullets
     const chatReq = seen.find((s) => s.path === "/api/chat")!;
     expect(chatReq.body).not.toContain("ghp_abcdefghijklmnop");
   });

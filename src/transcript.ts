@@ -66,6 +66,32 @@ export function lastContextTokens(file: string, tailBytes = 1024 * 1024): number
   }
 }
 
+/** The user's latest real prompt (main thread), reading only the tail of the transcript. */
+export function lastUserPrompt(file: string, tailBytes = 2 * 1024 * 1024): string | undefined {
+  let fd: number;
+  try {
+    fd = fs.openSync(file, "r");
+  } catch {
+    return undefined;
+  }
+  try {
+    const size = fs.fstatSync(fd).size;
+    const start = Math.max(0, size - tailBytes);
+    const buf = Buffer.alloc(size - start);
+    fs.readSync(fd, buf, 0, buf.length, start);
+    const lines = buf.toString("utf8").split("\n");
+    for (let i = lines.length - 1; i >= 0; i--) {
+      const e = parseLine(lines[i]!);
+      if (!e || e.type !== "user" || e.isSidechain === true || e.isMeta === true) continue;
+      const t = textOfContent(obj(e.message)?.content);
+      if (t && isRealPrompt(t)) return t.trim();
+    }
+    return undefined;
+  } finally {
+    fs.closeSync(fd);
+  }
+}
+
 export type CostState = { offset: number; total: number; lastId?: string; lastCost: number; tokens: number; lastTokens: number };
 
 export function emptyCostState(): CostState {
@@ -134,6 +160,10 @@ export type HandoffFacts = {
   openTodos: string[];
   lastError?: string;
   recentNotes: string[];
+  /** Bash commands whose result was not an error (latest last, de-duplicated). */
+  commandsOk: string[];
+  /** URLs and issue keys mentioned by the user or the assistant (latest last). */
+  links: string[];
   cwd?: string;
 };
 
@@ -157,7 +187,13 @@ function isRealPrompt(t: string): boolean {
 const EDIT_TOOLS = new Set(["Edit", "Write", "MultiEdit", "NotebookEdit"]);
 
 export function extractFacts(file: string): HandoffFacts {
-  const facts: HandoffFacts = { prompts: 0, filesTouched: [], openTodos: [], recentNotes: [] };
+  const facts: HandoffFacts = { prompts: 0, filesTouched: [], openTodos: [], recentNotes: [], commandsOk: [], links: [] };
+  const pendingBash = new Map<string, string>();
+  const cmds: string[] = [];
+  const links: string[] = [];
+  const noteLinks = (t: string) => {
+    for (const m of t.matchAll(/https?:\/\/[^\s)>\]"'`]+|\b[A-Z][A-Z0-9]+-\d+\b/g)) links.push(m[0].replace(/[.,;:]+$/, ""));
+  };
   const text = fs.readFileSync(file, "utf8");
   const files = new Set<string>();
   const notes: string[] = [];
@@ -173,24 +209,34 @@ export function extractFacts(file: string): HandoffFacts {
         facts.prompts++;
         if (!facts.goal) facts.goal = t.trim();
         facts.lastPrompt = t.trim();
+        noteLinks(t);
       }
       if (Array.isArray(msg.content)) {
         for (const b of msg.content) {
           const o = obj(b);
-          if (o?.type === "tool_result" && o.is_error === true) {
+          if (o?.type !== "tool_result") continue;
+          const id = str(o.tool_use_id);
+          if (o.is_error === true) {
             const et = textOfContent(o.content) ?? "";
             if (et.trim()) facts.lastError = et.trim();
-          }
+          } else if (id && pendingBash.has(id)) cmds.push(pendingBash.get(id)!);
+          if (id) pendingBash.delete(id);
         }
       }
     } else if (e.type === "assistant" && Array.isArray(msg.content)) {
       for (const b of msg.content) {
         const o = obj(b);
         if (!o) continue;
-        if (o.type === "text" && typeof o.text === "string" && o.text.trim()) notes.push(o.text.trim());
+        if (o.type === "text" && typeof o.text === "string" && o.text.trim()) {
+          notes.push(o.text.trim());
+          noteLinks(o.text);
+        }
         if (o.type === "tool_use") {
           const name = str(o.name) ?? "";
           const input = obj(o.input) ?? {};
+          const id = str(o.id);
+          const c = str(input.command);
+          if (name === "Bash" && id && c) pendingBash.set(id, c.replace(/\s+/g, " ").trim().slice(0, 160));
           if (EDIT_TOOLS.has(name)) {
             const p = str(input.file_path) ?? str(input.notebook_path);
             if (p) files.add(p);
@@ -208,7 +254,71 @@ export function extractFacts(file: string): HandoffFacts {
   const cwd = facts.cwd;
   facts.filesTouched = [...files].map((f) => (cwd && f.startsWith(cwd + path.sep) ? path.relative(cwd, f) : f));
   facts.recentNotes = notes.slice(-3);
+  const lastUnique = (xs: string[], n: number) => [...new Set(xs.reverse())].slice(0, n).reverse();
+  facts.commandsOk = lastUnique(cmds, 8);
+  facts.links = lastUnique(links, 15);
   return facts;
+}
+
+export type ContextPart = { tool: string; results: number; bytes: number };
+
+/**
+ * What fills the context since the last compaction: tool results by tool, plus the total bytes of
+ * all message content. Bytes, not tokens: used for shares ("3 results = 41% of context").
+ */
+export function contextBreakdown(file: string, maxBytes = 32 * 1024 * 1024): { total: number; parts: ContextPart[] } | undefined {
+  let text: string;
+  try {
+    const fd = fs.openSync(file, "r");
+    try {
+      const size = fs.fstatSync(fd).size;
+      const start = Math.max(0, size - maxBytes);
+      const buf = Buffer.alloc(size - start);
+      fs.readSync(fd, buf, 0, buf.length, start);
+      text = buf.toString("utf8");
+    } finally {
+      fs.closeSync(fd);
+    }
+  } catch {
+    return undefined;
+  }
+  const lines = text.split("\n");
+  let from = 0;
+  for (let i = lines.length - 1; i >= 0; i--) {
+    if (lines[i]!.includes("compact_boundary")) {
+      from = i + 1;
+      break;
+    }
+  }
+  const names = new Map<string, string>();
+  const per = new Map<string, ContextPart>();
+  let total = 0;
+  for (const line of lines.slice(from)) {
+    const e = parseLine(line);
+    if (!e || e.isSidechain === true) continue;
+    const content = obj(e.message)?.content;
+    if (!Array.isArray(content)) {
+      if (typeof content === "string") total += content.length;
+      continue;
+    }
+    for (const b of content) {
+      const o = obj(b);
+      if (!o) continue;
+      const size = JSON.stringify(o.type === "tool_result" ? o.content ?? "" : o.type === "tool_use" ? o.input ?? "" : o.text ?? "").length;
+      total += size;
+      if (o.type === "tool_use") {
+        const id = str(o.id);
+        if (id) names.set(id, str(o.name) ?? "?");
+      } else if (o.type === "tool_result") {
+        const tool = names.get(str(o.tool_use_id) ?? "") ?? "?";
+        const p = per.get(tool) ?? { tool, results: 0, bytes: 0 };
+        p.results++;
+        p.bytes += size;
+        per.set(tool, p);
+      }
+    }
+  }
+  return { total, parts: [...per.values()].sort((a, b) => b.bytes - a.bytes) };
 }
 
 /** Claude Code's projects dir naming: non-alphanumerics become "-". */

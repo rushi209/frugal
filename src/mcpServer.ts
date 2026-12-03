@@ -3,6 +3,7 @@
 import * as readline from "node:readline";
 import { getOriginal, sliceText } from "./cache.js";
 import { VERSION } from "./version.js";
+import { recordSafe } from "./metrics.js";
 
 const SUPPORTED = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 const PAGE = 50_000;
@@ -59,6 +60,8 @@ export function handleRpc(req: Req): object | undefined {
           content: [{ type: "text", text: `frugal: no cached output for id "${id}" (expired, purged, or wrong id).` }]
         });
       }
+      // Fetch-back rate per tool: saved tokens that get re-read are not savings.
+      if (offset === 0) recordSafe({ ts: Date.now(), kind: "fetch", tool: entry.tool, bytesOut: entry.text.length });
       const { chunk, next, total } = sliceText(entry.text, offset, limit);
       const tail = next !== undefined ? `\n[frugal: showing ${offset}-${next} of ${total} chars; call frugal_fetch with offset ${next} for more]` : "";
       return reply({ content: [{ type: "text", text: chunk + tail }] });

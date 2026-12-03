@@ -4,9 +4,10 @@ import type { Config } from "../config.js";
 import { dataPath, readPrivateJson, writePrivateFile } from "../paths.js";
 import { redact } from "../redact.js";
 import { cosine, embed } from "../ollama.js";
-import { lastContextTokens } from "../transcript.js";
+import { contextBreakdown, lastContextTokens } from "../transcript.js";
 import { faultPoint, str } from "../io.js";
 import { ktok } from "../statusline.js";
+import { isPaused } from "../pause.js";
 
 const SESSION_RE = /^[A-Za-z0-9_-]{1,128}$/;
 const RECENT = 3;
@@ -58,15 +59,23 @@ function sessionFile(id: string): string {
 export const DRIFT_NOTE =
   'frugal: this looks like a new topic. Run "frugal handoff" and start a fresh session to save context.';
 
-export function bloatNote(tokens: number): string {
-  return `frugal: context is ${ktok(tokens)} tokens. Consider "frugal handoff" and a fresh session (or /compact).`;
+/** "3 mcp__slack__search results ≈ 41% of context" for the biggest tool(s), when they matter. */
+export function bloatReason(b: { total: number; parts: { tool: string; results: number; bytes: number }[] } | undefined): string {
+  if (!b || b.total <= 0) return "";
+  const top = b.parts.filter((p) => p.bytes / b.total >= 0.1).slice(0, 2);
+  if (!top.length) return "";
+  return ` Largest: ${top.map((p) => `${p.results} ${p.tool} result${p.results === 1 ? "" : "s"} ≈ ${Math.round((p.bytes / b.total) * 100)}%`).join(", ")}.`;
+}
+
+export function bloatNote(tokens: number, reason = ""): string {
+  return `frugal: context is ${ktok(tokens)} tokens.${reason} Consider "frugal handoff" and a fresh session (or /compact).`;
 }
 
 export async function handlePrompt(input: Record<string, unknown>, cfg: Config, now = Date.now()): Promise<string | undefined> {
   faultPoint("prompt");
   const session = str(input.session_id);
   const prompt = str(input.prompt);
-  if (!session || !SESSION_RE.test(session) || !prompt) return undefined;
+  if (!session || !SESSION_RE.test(session) || !prompt || isPaused(now)) return undefined;
   const trimmed = prompt.trim();
   if (!trimmed || trimmed.startsWith("/") || trimmed.startsWith("!")) return undefined;
 
@@ -122,8 +131,9 @@ export async function handlePrompt(input: Record<string, unknown>, cfg: Config, 
   if (tokens !== undefined && tokens > cfg.contextWarnTokens) {
     const last = st.lastBloatWarnTokens ?? 0;
     if (tokens > last * 1.2) {
-      notes.push(bloatNote(tokens));
-      ctxNotes.push(`frugal (local cost tool) note: ${bloatNote(tokens).slice(8)}`);
+      const note = bloatNote(tokens, bloatReason(contextBreakdown(tp!)));
+      notes.push(note);
+      ctxNotes.push(`frugal (local cost tool) note: ${note.slice(8)}`);
       st.lastBloatWarnTokens = tokens;
     }
   }

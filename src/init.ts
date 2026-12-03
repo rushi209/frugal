@@ -7,6 +7,8 @@ import { claudeConfigDir, configPath } from "./paths.js";
 
 const TOOL_CMD = "frugal hook tool-output";
 const PROMPT_CMD = "frugal hook prompt";
+const COMPACT_CMD = "frugal hook pre-compact";
+const START_CMD = "frugal hook session-start";
 const STATUS_CMD = "frugal statusline";
 
 export const CHAIN =
@@ -52,6 +54,8 @@ export function mergeSettings(input: Obj): MergeResult {
   };
   addHook("PostToolUse", { matcher: "mcp__.*|Bash", hooks: [{ type: "command", command: TOOL_CMD, timeout: 30 }] }, TOOL_CMD, "PostToolUse hook (shrinks MCP and Bash output)");
   addHook("UserPromptSubmit", { hooks: [{ type: "command", command: PROMPT_CMD, timeout: 5 }] }, PROMPT_CMD, "UserPromptSubmit hook (drift and context warnings)");
+  addHook("PreCompact", { hooks: [{ type: "command", command: COMPACT_CMD, timeout: 30 }] }, COMPACT_CMD, "PreCompact hook (keeps key facts through compaction)");
+  addHook("SessionStart", { matcher: "compact", hooks: [{ type: "command", command: START_CMD, timeout: 5 }] }, START_CMD, "SessionStart hook (restores saved facts after compaction, if you turn it on)");
 
   const sl = s.statusLine as { command?: unknown } | undefined;
   const cur = typeof sl?.command === "string" ? sl.command.trim() : "";
